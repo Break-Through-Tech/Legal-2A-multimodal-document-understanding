@@ -4,68 +4,6 @@
     "object"
   ],
   "properties": {
-    "overallStatus": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "properties": {
-        "nextInspectionDue": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "passedInspection": {
-          "type": [
-            "boolean",
-            "null"
-          ]
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
-    "equipmentInfo": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "properties": {
-        "model": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "department": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "equipmentId": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "inspectionDate": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "inspector": {
-          "type": [
-            "null",
-            "string"
-          ]
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
     "checkpoints": {
       "type": [
         "array",
@@ -88,13 +26,13 @@
                 "object"
               ],
               "properties": {
-                "notes": {
+                "checkpoint": {
                   "type": [
                     "null",
                     "string"
                   ]
                 },
-                "checkpoint": {
+                "notes": {
                   "type": [
                     "null",
                     "string"
@@ -106,12 +44,13 @@
                     "string"
                   ],
                   "enum": [
-                    "defective",
-                    "fail",
                     "functional",
-                    "na",
                     "needsService",
-                    "pass"
+                    "defective",
+                    "pass",
+                    "fail",
+                    "na",
+                    null
                   ]
                 }
               },
@@ -129,6 +68,68 @@
         "required": [],
         "additionalProperties": false
       }
+    },
+    "equipmentInfo": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "department": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "equipmentId": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "model": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "inspector": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "inspectionDate": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "overallStatus": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "passedInspection": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "nextInspectionDue": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
     }
   },
   "required": [],

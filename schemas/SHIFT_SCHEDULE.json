@@ -4,24 +4,6 @@
     "object"
   ],
   "properties": {
-    "weekStartDate": {
-      "type": [
-        "null",
-        "string"
-      ]
-    },
-    "facility": {
-      "type": [
-        "null",
-        "string"
-      ]
-    },
-    "title": {
-      "type": [
-        "null",
-        "string"
-      ]
-    },
     "employees": {
       "type": [
         "array",
@@ -44,25 +26,26 @@
                 "object"
               ],
               "properties": {
-                "hours": {
-                  "type": [
-                    "null",
-                    "string"
-                  ],
-                  "description": "Shift hours, ex. 07:00-15:00. Only required for Morning, Afternoon, and Night."
-                },
                 "type": {
                   "type": [
                     "null",
                     "string"
                   ],
                   "enum": [
-                    "Afternoon",
-                    "Leave",
                     "Morning",
+                    "Afternoon",
                     "Night",
-                    "empty"
+                    "Leave",
+                    "empty",
+                    null
                   ]
+                },
+                "hours": {
+                  "type": [
+                    "null",
+                    "string"
+                  ],
+                  "description": "Shift hours, ex. 07:00-15:00. Only required for Morning, Afternoon, and Night."
                 },
                 "notes": {
                   "type": [
@@ -76,13 +59,13 @@
               "additionalProperties": false
             }
           },
-          "employeeId": {
+          "employeeName": {
             "type": [
               "null",
               "string"
             ]
           },
-          "employeeName": {
+          "employeeId": {
             "type": [
               "null",
               "string"
@@ -98,6 +81,24 @@
         "required": [],
         "additionalProperties": false
       }
+    },
+    "facility": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "title": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "weekStartDate": {
+      "type": [
+        "null",
+        "string"
+      ]
     }
   },
   "required": [],

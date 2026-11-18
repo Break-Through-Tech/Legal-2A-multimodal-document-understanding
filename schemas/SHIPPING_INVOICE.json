@@ -4,6 +4,20 @@
     "object"
   ],
   "properties": {
+    "issueDate": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Date the invoice was issued"
+    },
+    "clientNumber": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Unique identifier for the client"
+    },
     "documentNumber": {
       "type": [
         "null",
@@ -18,19 +32,43 @@
       ],
       "description": "Shipment with the most recent date (closest to today's date), always the last item in the list",
       "properties": {
-        "referenceNumber": {
+        "recipient": {
           "type": [
             "null",
-            "string"
+            "object"
           ],
-          "description": "Reference number for the shipment, must return null if not provided"
-        },
-        "baseCharge": {
-          "type": [
-            "null",
-            "number"
-          ],
-          "description": "Base charge for the shipment"
+          "properties": {
+            "zipCode": {
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Zip code of the recipient as it appears"
+            },
+            "address": {
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Street address of the recipient as it appears, only including number and street"
+            },
+            "city": {
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "City of the recipient as it appears, excluding zip code"
+            },
+            "company": {
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Recipient's company name as it appears"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
         },
         "serviceType": {
           "type": [
@@ -39,64 +77,12 @@
           ],
           "description": "Type of shipping service used as it appears"
         },
-        "shipmentNumber": {
+        "referenceNumber": {
           "type": [
             "null",
             "string"
           ],
-          "description": "Unique identifier for the shipment"
-        },
-        "numberOfShipments": {
-          "type": [
-            "null",
-            "number"
-          ],
-          "description": "Total number of shipments"
-        },
-        "date": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Date of the shipment"
-        },
-        "sender": {
-          "type": [
-            "null",
-            "object"
-          ],
-          "properties": {
-            "company": {
-              "type": [
-                "null",
-                "string"
-              ],
-              "description": "Sender's company name as it appears"
-            },
-            "address": {
-              "type": [
-                "null",
-                "string"
-              ],
-              "description": "Street address of the sender as it appears, only including number and street"
-            },
-            "zipCode": {
-              "type": [
-                "null",
-                "string"
-              ],
-              "description": "Zip code of the sender as it appears"
-            },
-            "city": {
-              "type": [
-                "null",
-                "string"
-              ],
-              "description": "City of the sender as it appears, excluding zip code"
-            }
-          },
-          "required": [],
-          "additionalProperties": false
+          "description": "Reference number for the shipment, must return null if not provided"
         },
         "additionalCharges": {
           "type": [
@@ -124,19 +110,19 @@
                 ],
                 "description": "Gross value of the charge, including VAT"
               },
-              "description": {
-                "type": [
-                  "null",
-                  "string"
-                ],
-                "description": "Description of the additional charge as it appears"
-              },
               "amount": {
                 "type": [
                   "null",
                   "number"
                 ],
                 "description": "Amount of the additional charge"
+              },
+              "description": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "Description of the additional charge as it appears"
               }
             },
             "required": [],
@@ -150,61 +136,75 @@
           ],
           "description": "Weight of the shipment in kilograms"
         },
-        "recipient": {
+        "date": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Date of the shipment"
+        },
+        "sender": {
           "type": [
             "null",
             "object"
           ],
           "properties": {
-            "company": {
+            "zipCode": {
               "type": [
                 "null",
                 "string"
               ],
-              "description": "Recipient's company name as it appears"
+              "description": "Zip code of the sender as it appears"
             },
             "address": {
               "type": [
                 "null",
                 "string"
               ],
-              "description": "Street address of the recipient as it appears, only including number and street"
-            },
-            "zipCode": {
-              "type": [
-                "null",
-                "string"
-              ],
-              "description": "Zip code of the recipient as it appears"
+              "description": "Street address of the sender as it appears, only including number and street"
             },
             "city": {
               "type": [
                 "null",
                 "string"
               ],
-              "description": "City of the recipient as it appears, excluding zip code"
+              "description": "City of the sender as it appears, excluding zip code"
+            },
+            "company": {
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Sender's company name as it appears"
             }
           },
           "required": [],
           "additionalProperties": false
+        },
+        "baseCharge": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "Base charge for the shipment"
+        },
+        "numberOfShipments": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "Total number of shipments"
+        },
+        "shipmentNumber": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Unique identifier for the shipment"
         }
       },
       "required": [],
       "additionalProperties": false
-    },
-    "clientNumber": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Unique identifier for the client"
-    },
-    "issueDate": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Date the invoice was issued"
     }
   },
   "required": [],

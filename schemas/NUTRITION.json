@@ -4,6 +4,515 @@
     "object"
   ],
   "properties": {
+    "burgers": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "List of the menu items and nutrition facts in the Burgers category",
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "description": "Information on menu item and its nutrition",
+        "properties": {
+          "nutritionalFacts": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "description": "Nutrition facts for the menu item",
+            "properties": {
+              "totalFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Total fat (g)"
+              },
+              "carbs": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Carbs (g)"
+              },
+              "protein": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Protein (g)"
+              },
+              "saturatedFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Saturated fat (g)"
+              },
+              "transFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Trans fat (g)"
+              },
+              "fiber": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Fiber (g)"
+              },
+              "sugar": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Sugar (g)"
+              },
+              "caloriesFromFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Calories from fat"
+              },
+              "sodium": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Sodium (mg)"
+              },
+              "cholesterol": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Cholesterol (mg)"
+              },
+              "calories": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Calories"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the menu item"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "sides": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "List of the menu items and nutrition facts in the Sides category",
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "description": "Information on menu item and its nutrition",
+        "properties": {
+          "nutritionalFacts": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "description": "Nutrition facts for the menu item",
+            "properties": {
+              "totalFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Total fat (g)"
+              },
+              "protein": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Protein (g)"
+              },
+              "transFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Trans fat (g)"
+              },
+              "sodium": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Sodium (mg)"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the menu item"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "salads": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "List of the menu items and nutrition facts in the Salads category",
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "description": "Information on menu item and its nutrition",
+        "properties": {
+          "nutritionalFacts": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "description": "Nutrition facts for the menu item",
+            "properties": {
+              "transFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Trans fat (g)"
+              },
+              "protein": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Protein (g)"
+              },
+              "saturatedFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Saturated fat (g)"
+              },
+              "sugar": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Sugar (g)"
+              },
+              "caloriesFromFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Calories from fat"
+              },
+              "cholesterol": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Cholesterol (mg)"
+              },
+              "sodium": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Sodium (mg)"
+              },
+              "calories": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Calories"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the menu item"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "wraps": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "List of the menu items and nutrition facts in the Wraps category",
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "description": "Information on menu item and its nutrition",
+        "properties": {
+          "nutritionalFacts": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "description": "Nutrition facts for the menu item",
+            "properties": {
+              "carbs": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Carbs (g)"
+              },
+              "transFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Trans fat (g)"
+              },
+              "saturatedFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Saturated fat (g)"
+              },
+              "protein": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Protein (g)"
+              },
+              "sugar": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Sugar (g)"
+              },
+              "caloriesFromFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Calories from fat"
+              },
+              "sodium": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Sodium (mg)"
+              },
+              "cholesterol": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Cholesterol (mg)"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the menu item"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "sandwiches": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "required": [],
+        "properties": {
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the menu item"
+          },
+          "nutritionalFacts": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "properties": {},
+            "description": "Nutrition facts for the menu item",
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "description": "Information on menu item and its nutrition",
+        "additionalProperties": false
+      },
+      "description": "List of the menu items and nutrition facts in the Sandwiches category"
+    },
+    "drinks": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "List of the menu items and nutrition facts in the Drinks category",
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "description": "Information on menu item and its nutrition",
+        "properties": {
+          "nutritionalFacts": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "description": "Nutrition facts for the menu item",
+            "properties": {
+              "totalFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Total fat (g)"
+              },
+              "carbs": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Carbs (g)"
+              },
+              "protein": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Protein (g)"
+              },
+              "transFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Trans fat (g)"
+              },
+              "saturatedFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Saturated fat (g)"
+              },
+              "fiber": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Fiber (g)"
+              },
+              "sugar": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Sugar (g)"
+              },
+              "caloriesFromFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Calories from fat"
+              },
+              "sodium": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Sodium (mg)"
+              },
+              "cholesterol": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Cholesterol (mg)"
+              },
+              "calories": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Calories"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the menu item"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
     "dressings": {
       "type": [
         "array",
@@ -68,211 +577,6 @@
       },
       "description": "List of the menu items and nutrition facts in the Dressings category"
     },
-    "burgers": {
-      "type": [
-        "array",
-        "null"
-      ],
-      "description": "List of the menu items and nutrition facts in the Burgers category",
-      "items": {
-        "type": [
-          "null",
-          "object"
-        ],
-        "description": "Information on menu item and its nutrition",
-        "properties": {
-          "name": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Name of the menu item"
-          },
-          "nutritionalFacts": {
-            "type": [
-              "null",
-              "object"
-            ],
-            "description": "Nutrition facts for the menu item",
-            "properties": {
-              "carbs": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Carbs (g)"
-              },
-              "fiber": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Fiber (g)"
-              },
-              "calories": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Calories"
-              },
-              "totalFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Total fat (g)"
-              },
-              "saturatedFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Saturated fat (g)"
-              },
-              "sugar": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Sugar (g)"
-              },
-              "sodium": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Sodium (mg)"
-              },
-              "protein": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Protein (g)"
-              },
-              "caloriesFromFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Calories from fat"
-              },
-              "cholesterol": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Cholesterol (mg)"
-              },
-              "transFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Trans fat (g)"
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      }
-    },
-    "sides": {
-      "type": [
-        "array",
-        "null"
-      ],
-      "description": "List of the menu items and nutrition facts in the Sides category",
-      "items": {
-        "type": [
-          "null",
-          "object"
-        ],
-        "description": "Information on menu item and its nutrition",
-        "properties": {
-          "name": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Name of the menu item"
-          },
-          "nutritionalFacts": {
-            "type": [
-              "null",
-              "object"
-            ],
-            "description": "Nutrition facts for the menu item",
-            "properties": {
-              "carbs": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Carbs (g)"
-              },
-              "sodium": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Sodium (mg)"
-              },
-              "totalFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Total fat (g)"
-              },
-              "sugar": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Sugar (g)"
-              },
-              "saturatedFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Saturated fat (g)"
-              },
-              "protein": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Protein (g)"
-              },
-              "cholesterol": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Cholesterol (mg)"
-              },
-              "transFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Trans fat (g)"
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      }
-    },
     "breakfast": {
       "type": [
         "array",
@@ -286,13 +590,6 @@
         ],
         "description": "Information on menu item and its nutrition",
         "properties": {
-          "name": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Name of the menu item"
-          },
           "nutritionalFacts": {
             "type": [
               "null",
@@ -300,12 +597,12 @@
             ],
             "description": "Nutrition facts for the menu item",
             "properties": {
-              "fiber": {
+              "totalFat": {
                 "type": [
                   "null",
                   "number"
                 ],
-                "description": "Fiber (g)"
+                "description": "Total fat (g)"
               },
               "carbs": {
                 "type": [
@@ -314,12 +611,33 @@
                 ],
                 "description": "Carbs (g)"
               },
-              "calories": {
+              "protein": {
                 "type": [
                   "null",
                   "number"
                 ],
-                "description": "Calories"
+                "description": "Protein (g)"
+              },
+              "transFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Trans fat (g)"
+              },
+              "saturatedFat": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Saturated fat (g)"
+              },
+              "fiber": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Fiber (g)"
               },
               "sugar": {
                 "type": [
@@ -328,34 +646,6 @@
                 ],
                 "description": "Sugar (g)"
               },
-              "sodium": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Sodium (mg)"
-              },
-              "saturatedFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Saturated fat (g)"
-              },
-              "totalFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Total fat (g)"
-              },
-              "protein": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Protein (g)"
-              },
               "caloriesFromFat": {
                 "type": [
                   "null",
@@ -363,74 +653,19 @@
                 ],
                 "description": "Calories from fat"
               },
+              "sodium": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Sodium (mg)"
+              },
               "cholesterol": {
                 "type": [
                   "null",
                   "number"
                 ],
                 "description": "Cholesterol (mg)"
-              },
-              "transFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Trans fat (g)"
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      }
-    },
-    "sandwiches": {
-      "type": [
-        "array",
-        "null"
-      ],
-      "items": {
-        "type": [
-          "null",
-          "object"
-        ],
-        "required": [],
-        "properties": {
-          "name": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Name of the menu item"
-          },
-          "nutritionalFacts": {
-            "type": [
-              "null",
-              "object"
-            ],
-            "properties": {
-              "carbs": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Carbs (g)"
-              },
-              "fiber": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Fiber (g)"
-              },
-              "protein": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Protein (g)"
               },
               "calories": {
                 "type": [
@@ -438,38 +673,22 @@
                   "number"
                 ],
                 "description": "Calories"
-              },
-              "transFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Trans fat (g)"
-              },
-              "cholesterol": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Cholesterol (mg)"
-              },
-              "saturatedFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Saturated fat (g)"
               }
             },
-            "description": "Nutrition facts for the menu item",
             "required": [],
             "additionalProperties": false
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the menu item"
           }
         },
-        "description": "Information on menu item and its nutrition",
+        "required": [],
         "additionalProperties": false
-      },
-      "description": "List of the menu items and nutrition facts in the Sandwiches category"
+      }
     },
     "fries": {
       "type": [
@@ -496,33 +715,12 @@
               "object"
             ],
             "properties": {
-              "protein": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Protein (g)"
-              },
               "calories": {
                 "type": [
                   "null",
                   "number"
                 ],
                 "description": "Calories"
-              },
-              "cholesterol": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Cholesterol (mg)"
-              },
-              "saturatedFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Saturated fat (g)"
               }
             },
             "description": "Nutrition facts for the menu item",
@@ -535,118 +733,12 @@
       },
       "description": "List of the menu items and nutrition facts in the Fries category"
     },
-    "drinks": {
+    "restaurant": {
       "type": [
-        "array",
-        "null"
+        "null",
+        "string"
       ],
-      "description": "List of the menu items and nutrition facts in the Drinks category",
-      "items": {
-        "type": [
-          "null",
-          "object"
-        ],
-        "description": "Information on menu item and its nutrition",
-        "properties": {
-          "name": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Name of the menu item"
-          },
-          "nutritionalFacts": {
-            "type": [
-              "null",
-              "object"
-            ],
-            "description": "Nutrition facts for the menu item",
-            "properties": {
-              "fiber": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Fiber (g)"
-              },
-              "carbs": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Carbs (g)"
-              },
-              "calories": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Calories"
-              },
-              "sugar": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Sugar (g)"
-              },
-              "totalFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Total fat (g)"
-              },
-              "sodium": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Sodium (mg)"
-              },
-              "saturatedFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Saturated fat (g)"
-              },
-              "protein": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Protein (g)"
-              },
-              "caloriesFromFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Calories from fat"
-              },
-              "cholesterol": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Cholesterol (mg)"
-              },
-              "transFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Trans fat (g)"
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      }
+      "description": "Name of the restaurant offering the menu items"
     },
     "dipsSpreads": {
       "type": [
@@ -661,13 +753,6 @@
         ],
         "description": "Information on menu item and its nutrition",
         "properties": {
-          "name": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Name of the menu item"
-          },
           "nutritionalFacts": {
             "type": [
               "null",
@@ -675,48 +760,6 @@
             ],
             "description": "Nutrition facts for the menu item",
             "properties": {
-              "fiber": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Fiber (g)"
-              },
-              "carbs": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Carbs (g)"
-              },
-              "calories": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Calories"
-              },
-              "sugar": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Sugar (g)"
-              },
-              "saturatedFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Saturated fat (g)"
-              },
-              "sodium": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Sodium (mg)"
-              },
               "totalFat": {
                 "type": [
                   "null",
@@ -724,70 +767,6 @@
                 ],
                 "description": "Total fat (g)"
               },
-              "protein": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Protein (g)"
-              },
-              "caloriesFromFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Calories from fat"
-              },
-              "cholesterol": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Cholesterol (mg)"
-              },
-              "transFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Trans fat (g)"
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      }
-    },
-    "salads": {
-      "type": [
-        "array",
-        "null"
-      ],
-      "description": "List of the menu items and nutrition facts in the Salads category",
-      "items": {
-        "type": [
-          "null",
-          "object"
-        ],
-        "description": "Information on menu item and its nutrition",
-        "properties": {
-          "name": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Name of the menu item"
-          },
-          "nutritionalFacts": {
-            "type": [
-              "null",
-              "object"
-            ],
-            "description": "Nutrition facts for the menu item",
-            "properties": {
               "carbs": {
                 "type": [
                   "null",
@@ -795,33 +774,12 @@
                 ],
                 "description": "Carbs (g)"
               },
-              "fiber": {
+              "transFat": {
                 "type": [
                   "null",
                   "number"
                 ],
-                "description": "Fiber (g)"
-              },
-              "calories": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Calories"
-              },
-              "sugar": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Sugar (g)"
-              },
-              "sodium": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Sodium (mg)"
+                "description": "Trans fat (g)"
               },
               "saturatedFat": {
                 "type": [
@@ -837,83 +795,12 @@
                 ],
                 "description": "Protein (g)"
               },
-              "caloriesFromFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Calories from fat"
-              },
-              "cholesterol": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Cholesterol (mg)"
-              },
-              "transFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Trans fat (g)"
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      }
-    },
-    "wraps": {
-      "type": [
-        "array",
-        "null"
-      ],
-      "description": "List of the menu items and nutrition facts in the Wraps category",
-      "items": {
-        "type": [
-          "null",
-          "object"
-        ],
-        "description": "Information on menu item and its nutrition",
-        "properties": {
-          "name": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Name of the menu item"
-          },
-          "nutritionalFacts": {
-            "type": [
-              "null",
-              "object"
-            ],
-            "description": "Nutrition facts for the menu item",
-            "properties": {
               "fiber": {
                 "type": [
                   "null",
                   "number"
                 ],
                 "description": "Fiber (g)"
-              },
-              "carbs": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Carbs (g)"
-              },
-              "calories": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Calories"
               },
               "sugar": {
                 "type": [
@@ -922,34 +809,6 @@
                 ],
                 "description": "Sugar (g)"
               },
-              "sodium": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Sodium (mg)"
-              },
-              "totalFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Total fat (g)"
-              },
-              "saturatedFat": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Saturated fat (g)"
-              },
-              "protein": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Protein (g)"
-              },
               "caloriesFromFat": {
                 "type": [
                   "null",
@@ -964,28 +823,35 @@
                 ],
                 "description": "Cholesterol (mg)"
               },
-              "transFat": {
+              "sodium": {
                 "type": [
                   "null",
                   "number"
                 ],
-                "description": "Trans fat (g)"
+                "description": "Sodium (mg)"
+              },
+              "calories": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Calories"
               }
             },
             "required": [],
             "additionalProperties": false
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the menu item"
           }
         },
         "required": [],
         "additionalProperties": false
       }
-    },
-    "restaurant": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Name of the restaurant offering the menu items"
     }
   },
   "required": [],

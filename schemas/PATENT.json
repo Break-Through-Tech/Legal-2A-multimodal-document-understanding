@@ -11,6 +11,13 @@
       ],
       "description": "Current patent number"
     },
+    "technologyCategory": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "IPC classification (section, class, and subclass). Example: B01F. Include only the first 4 characters."
+    },
     "patentStatus": {
       "type": [
         "null",
@@ -22,7 +29,8 @@
         "B1",
         "B2",
         "C",
-        "D"
+        "D",
+        null
       ]
     },
     "latestPatent": {
@@ -32,13 +40,6 @@
       ],
       "description": "Most recent patent from the references cited.",
       "properties": {
-        "patentNumber": {
-          "type": [
-            "null",
-            "number"
-          ],
-          "description": "Referenced patent number"
-        },
         "date": {
           "type": [
             "null",
@@ -46,12 +47,12 @@
           ],
           "description": "Month and year of the patent (ex: 2/1975)"
         },
-        "name": {
+        "patentNumber": {
           "type": [
             "null",
-            "string"
+            "number"
           ],
-          "description": "Name associated with the referenced patent"
+          "description": "Referenced patent number"
         },
         "status": {
           "type": [
@@ -64,19 +65,20 @@
             "B1",
             "B2",
             "C",
-            "D"
+            "D",
+            null
           ]
+        },
+        "name": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Name associated with the referenced patent"
         }
       },
       "required": [],
       "additionalProperties": false
-    },
-    "technologyCategory": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "IPC classification (section, class, and subclass). Example: B01F. Include only the first 4 characters."
     }
   },
   "required": [],

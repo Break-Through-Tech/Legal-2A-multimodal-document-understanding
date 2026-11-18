@@ -15,67 +15,86 @@
           "object"
         ],
         "properties": {
-          "type": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "enum": [
-              "Cable Assembly",
-              "Control System",
-              "Junction Box",
-              "LED Driver",
-              "LED Luminaire",
-              "Mounting Bracket",
-              "Power Supply",
-              "Sensor Module"
-            ]
-          },
-          "reference": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "brand": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "enum": [
-              "ABB",
-              "Legrand",
-              "Lutron",
-              "Mean Well",
-              "Osram",
-              "Philips",
-              "Schneider Electric",
-              "Siemens"
-            ]
-          },
-          "unit": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "enum": [
-              "pcs",
-              "set",
-              "unit"
-            ]
-          },
           "productSpecsJson": {
             "type": [
               "null",
               "object"
             ],
             "properties": {
+              "ratings": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "properties": {
+                  "protection": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "enum": [
+                      "ip65",
+                      "ip66",
+                      "ip67",
+                      null
+                    ]
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "physical": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "properties": {
+                  "weight": {
+                    "type": [
+                      "null",
+                      "number"
+                    ]
+                  },
+                  "material": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "enum": [
+                      "aluminum",
+                      "steel",
+                      "plastic",
+                      null
+                    ]
+                  },
+                  "mountingType": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "enum": [
+                      "surface",
+                      "recessed",
+                      "track",
+                      null
+                    ]
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
               "power": {
                 "type": [
                   "null",
                   "object"
                 ],
                 "properties": {
+                  "watts": {
+                    "type": [
+                      "null",
+                      "number"
+                    ]
+                  },
                   "efficiency": {
                     "type": [
                       "null",
@@ -91,75 +110,11 @@
                     "enum": [
                       "100-240v",
                       "100-277v",
-                      "220-240v"
+                      "220-240v",
+                      null
                     ]
                   },
                   "powerFactor": {
-                    "type": [
-                      "null",
-                      "number"
-                    ]
-                  },
-                  "watts": {
-                    "type": [
-                      "null",
-                      "number"
-                    ]
-                  }
-                },
-                "required": [],
-                "additionalProperties": false
-              },
-              "ratings": {
-                "type": [
-                  "null",
-                  "object"
-                ],
-                "properties": {
-                  "protection": {
-                    "type": [
-                      "null",
-                      "string"
-                    ],
-                    "enum": [
-                      "ip65",
-                      "ip66",
-                      "ip67"
-                    ]
-                  }
-                },
-                "required": [],
-                "additionalProperties": false
-              },
-              "physical": {
-                "type": [
-                  "null",
-                  "object"
-                ],
-                "properties": {
-                  "material": {
-                    "type": [
-                      "null",
-                      "string"
-                    ],
-                    "enum": [
-                      "aluminum",
-                      "plastic",
-                      "steel"
-                    ]
-                  },
-                  "mountingType": {
-                    "type": [
-                      "null",
-                      "string"
-                    ],
-                    "enum": [
-                      "recessed",
-                      "surface",
-                      "track"
-                    ]
-                  },
-                  "weight": {
                     "type": [
                       "null",
                       "number"
@@ -173,16 +128,68 @@
             "required": [],
             "additionalProperties": false
           },
+          "quantity": {
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "unit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "enum": [
+              "pcs",
+              "set",
+              "unit",
+              null
+            ]
+          },
+          "reference": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "enum": [
+              "LED Luminaire",
+              "Power Supply",
+              "Control System",
+              "Mounting Bracket",
+              "LED Driver",
+              "Cable Assembly",
+              "Junction Box",
+              "Sensor Module",
+              null
+            ]
+          },
           "sn": {
             "type": [
               "null",
               "number"
             ]
           },
-          "quantity": {
+          "brand": {
             "type": [
               "null",
-              "number"
+              "string"
+            ],
+            "enum": [
+              "Philips",
+              "Osram",
+              "Schneider Electric",
+              "Siemens",
+              "ABB",
+              "Lutron",
+              "Legrand",
+              "Mean Well",
+              null
             ]
           }
         },
@@ -202,7 +209,13 @@
             "object"
           ],
           "properties": {
-            "reference": {
+            "attention": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "location": {
               "type": [
                 "null",
                 "string"
@@ -220,13 +233,13 @@
                 "string"
               ]
             },
-            "vatNumber": {
+            "reference": {
               "type": [
                 "null",
                 "string"
               ]
             },
-            "attention": {
+            "vatNumber": {
               "type": [
                 "null",
                 "string"
@@ -237,8 +250,48 @@
                 "null",
                 "string"
               ]
-            },
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "from": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "properties": {
             "location": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "tel": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "email": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "reference": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "vatNumber": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "companyName": {
               "type": [
                 "null",
                 "string"
@@ -253,52 +306,6 @@
             "null",
             "string"
           ]
-        },
-        "from": {
-          "type": [
-            "null",
-            "object"
-          ],
-          "properties": {
-            "reference": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "tel": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "email": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "vatNumber": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "companyName": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "location": {
-              "type": [
-                "null",
-                "string"
-              ]
-            }
-          },
-          "required": [],
-          "additionalProperties": false
         },
         "projectName": {
           "type": [

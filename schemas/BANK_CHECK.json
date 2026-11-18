@@ -23,88 +23,16 @@
             "properties": {
               "bank": {
                 "type": [
-                  "enum",
-                  "null"
+                  "null",
+                  "string"
                 ],
                 "enum": [
-                  "BANK_OF_AMERICA",
                   "CHASE",
+                  "BANK_OF_AMERICA",
+                  "WELLS_FARGO",
                   "CITIBANK",
                   "US_BANK",
-                  "WELLS_FARGO"
-                ]
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          },
-          "checkInfo": {
-            "type": [
-              "null",
-              "object"
-            ],
-            "properties": {
-              "payee": {
-                "type": [
-                  "null",
-                  "string"
-                ]
-              },
-              "amount": {
-                "type": [
-                  "null",
-                  "number"
-                ]
-              },
-              "date": {
-                "type": [
-                  "null",
-                  "string"
-                ],
-                "description": "Date of the check, formatted as YYYY-MM-DD"
-              },
-              "micr": {
-                "type": [
-                  "null",
-                  "object"
-                ],
-                "properties": {
-                  "accountNumber": {
-                    "type": [
-                      "null",
-                      "number"
-                    ],
-                    "description": "Account number, usually 8 - 12 digits"
-                  },
-                  "routingNumber": {
-                    "type": [
-                      "null",
-                      "number"
-                    ],
-                    "description": "Routing number, usually 9 digits"
-                  },
-                  "checkNumber": {
-                    "type": [
-                      "null",
-                      "number"
-                    ],
-                    "description": "Check number, usually 4 digits"
-                  }
-                },
-                "required": [],
-                "additionalProperties": false
-              },
-              "amountInWords": {
-                "type": [
-                  "null",
-                  "string"
-                ],
-                "description": "Amount in words, excluding the word 'dollars'"
-              },
-              "memo": {
-                "type": [
-                  "null",
-                  "string"
+                  null
                 ]
               }
             },
@@ -117,25 +45,13 @@
               "object"
             ],
             "properties": {
-              "address": {
-                "type": [
-                  "null",
-                  "string"
-                ]
-              },
-              "firstName": {
-                "type": [
-                  "null",
-                  "string"
-                ]
-              },
-              "state": {
-                "type": [
-                  "null",
-                  "string"
-                ]
-              },
               "lastName": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "address": {
                 "type": [
                   "null",
                   "string"
@@ -147,11 +63,96 @@
                   "string"
                 ]
               },
+              "firstName": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
               "city": {
                 "type": [
                   "null",
                   "string"
                 ]
+              },
+              "state": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "checkInfo": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "properties": {
+              "micr": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "properties": {
+                  "routingNumber": {
+                    "type": [
+                      "null",
+                      "number"
+                    ],
+                    "description": "Routing number, usually 9 digits"
+                  },
+                  "accountNumber": {
+                    "type": [
+                      "null",
+                      "number"
+                    ],
+                    "description": "Account number, usually 8 - 12 digits"
+                  },
+                  "checkNumber": {
+                    "type": [
+                      "null",
+                      "number"
+                    ],
+                    "description": "Check number, usually 4 digits"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "memo": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "amount": {
+                "type": [
+                  "null",
+                  "number"
+                ]
+              },
+              "payee": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "date": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "Date of the check, formatted as YYYY-MM-DD"
+              },
+              "amountInWords": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "Amount in words, excluding the word 'dollars'"
               }
             },
             "required": [],

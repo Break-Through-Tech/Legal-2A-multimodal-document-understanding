@@ -4,13 +4,81 @@
     "object"
   ],
   "properties": {
+    "signatures": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "printName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "date": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "residence": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "town": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "candidate": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "residence": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "name": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "position": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
     "header": {
       "type": [
         "null",
         "object"
       ],
       "properties": {
-        "state": {
+        "title": {
           "type": [
             "null",
             "string"
@@ -28,35 +96,7 @@
             "string"
           ]
         },
-        "title": {
-          "type": [
-            "null",
-            "string"
-          ]
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
-    "candidate": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "properties": {
-        "position": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "residence": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "name": {
+        "state": {
           "type": [
             "null",
             "string"
@@ -93,46 +133,6 @@
       },
       "required": [],
       "additionalProperties": false
-    },
-    "signatures": {
-      "type": [
-        "array",
-        "null"
-      ],
-      "items": {
-        "type": [
-          "null",
-          "object"
-        ],
-        "properties": {
-          "town": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "residence": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "date": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "printName": {
-            "type": [
-              "null",
-              "string"
-            ]
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      }
     }
   },
   "required": [],

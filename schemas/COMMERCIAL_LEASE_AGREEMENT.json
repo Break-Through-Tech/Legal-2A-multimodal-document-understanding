@@ -4,7 +4,57 @@
     "object"
   ],
   "properties": {
+    "rent": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "securityDeposit": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "monthlyAmount": {
+          "type": [
+            "null",
+            "number"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
     "lessee": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "state": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "streetAddress": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "name": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "lessor": {
       "type": [
         "null",
         "object"
@@ -38,6 +88,19 @@
         "object"
       ],
       "properties": {
+        "spaceType": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "enum": [
+            "Office Space",
+            "Retail Space",
+            "Warehouse",
+            "Industrial Space",
+            null
+          ]
+        },
         "squareFeet": {
           "type": [
             "null",
@@ -49,51 +112,10 @@
             "null",
             "string"
           ]
-        },
-        "spaceType": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "enum": [
-            "Industrial Space",
-            "Office Space",
-            "Retail Space",
-            "Warehouse"
-          ]
         }
       },
       "required": [],
       "additionalProperties": false
-    },
-    "rent": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "properties": {
-        "securityDeposit": {
-          "type": [
-            "null",
-            "number"
-          ]
-        },
-        "monthlyAmount": {
-          "type": [
-            "null",
-            "number"
-          ]
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
-    "date": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Date of the lease, formatted as YYYY-MM-DD"
     },
     "lease": {
       "type": [
@@ -101,20 +123,7 @@
         "object"
       ],
       "properties": {
-        "startDate": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Start date of the lease, formatted as YYYY-MM-DD"
-        },
         "months": {
-          "type": [
-            "null",
-            "number"
-          ]
-        },
-        "years": {
           "type": [
             "null",
             "number"
@@ -126,38 +135,30 @@
             "string"
           ],
           "description": "End date of the lease, formatted as YYYY-MM-DD"
+        },
+        "years": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "startDate": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Start date of the lease, formatted as YYYY-MM-DD"
         }
       },
       "required": [],
       "additionalProperties": false
     },
-    "lessor": {
+    "date": {
       "type": [
         "null",
-        "object"
+        "string"
       ],
-      "properties": {
-        "state": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "streetAddress": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "name": {
-          "type": [
-            "null",
-            "string"
-          ]
-        }
-      },
-      "required": [],
-      "additionalProperties": false
+      "description": "Date of the lease, formatted as YYYY-MM-DD"
     }
   },
   "required": [],

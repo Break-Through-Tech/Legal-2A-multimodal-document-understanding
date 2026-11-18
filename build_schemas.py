@@ -80,11 +80,11 @@ def build(df_schemas, min_freq=0.0, max_fields=None):
         merged = merge(merged, s)
         counts.update(set(paths(s)))
     freq = {p: c / len(docs) for p, c in counts.items()}
-    if max_fields and len(freq) > max_fields:          # keep only the most common fields (a child is never more common than its parent)
-        vals = sorted(set(freq.values()))                # smallest cutoff that keeps at most max_fields fields (ties kept together)
-        cut = next((t for t in vals if sum(f >= t for f in freq.values()) <= max_fields), vals[-1])
-        min_freq = max(min_freq, cut)
-    schema = finalize(merged, prune=lambda p: freq.get(p, 0) < min_freq)
+    keep = None
+    if max_fields and len(freq) > max_fields:          # keep the most common fields; ties broken by depth (parents before children), then name
+        order = sorted(freq, key=lambda p: (-freq[p], p.count(".") + p.count("[]"), p))
+        keep = set(order[:max_fields])
+    schema = finalize(merged, prune=lambda p: freq.get(p, 0) < min_freq or (keep is not None and p not in keep))
     schema["$schema"] = "http://json-schema.org/draft-07/schema#"
     return schema, freq
 

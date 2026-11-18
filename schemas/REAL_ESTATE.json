@@ -4,44 +4,6 @@
     "object"
   ],
   "properties": {
-    "transactions": {
-      "type": [
-        "array",
-        "null"
-      ],
-      "description": "Quarterly real estate transcations by property class.",
-      "items": {
-        "type": [
-          "null",
-          "object"
-        ],
-        "properties": {
-          "period": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The period in the format Q[1-4]-YYYY (e.g., Q1-2017)."
-          },
-          "value": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "The value of the transaction in millions."
-          },
-          "category": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The category of the transaction (e.g., Multifamily Housing)."
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      }
-    },
     "transactionsByCity": {
       "type": [
         "array",
@@ -54,13 +16,6 @@
           "object"
         ],
         "properties": {
-          "year": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The year in YYYY format (e.g. 2017)."
-          },
           "value": {
             "type": [
               "null",
@@ -74,6 +29,51 @@
               "string"
             ],
             "description": "City name"
+          },
+          "year": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The year in YYYY format (e.g. 2017)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "transactions": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "Quarterly real estate transcations by property class.",
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "category": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The category of the transaction (e.g., Multifamily Housing)."
+          },
+          "value": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "The value of the transaction in millions."
+          },
+          "period": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The period in the format Q[1-4]-YYYY (e.g., Q1-2017)."
           }
         },
         "required": [],

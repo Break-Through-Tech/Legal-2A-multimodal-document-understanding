@@ -4,12 +4,37 @@
     "object"
   ],
   "properties": {
-    "accountNumber": {
+    "totalWithdrawals": {
       "type": [
         "null",
-        "string"
+        "number"
       ],
-      "description": "Unique identifier for the account"
+      "description": "Total amount of withdrawals during the period"
+    },
+    "period": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Date range for the account statement period",
+      "properties": {
+        "end": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "End date of the statement period exactly as it appears"
+        },
+        "start": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Start date of the statement period exactly as it appears"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
     },
     "totalDeposits": {
       "type": [
@@ -17,6 +42,13 @@
         "number"
       ],
       "description": "Total amount of deposits during the period"
+    },
+    "totalCredits": {
+      "type": [
+        "null",
+        "number"
+      ],
+      "description": "Total amount of credits during the period"
     },
     "transactions": {
       "type": [
@@ -29,12 +61,47 @@
           "object"
         ],
         "properties": {
-          "credit": {
+          "debit": {
             "type": [
               "null",
               "number"
             ],
-            "description": "Amount credited to the account"
+            "description": "Amount debited from the account"
+          },
+          "amount": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Total amount of the transaction"
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Description for the transaction"
+          },
+          "date": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Date of the transaction exactly as it appears"
+          },
+          "deposit": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Amount deposited into the account"
+          },
+          "withdrawal": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Amount withdrawn from the account"
           },
           "type": {
             "type": [
@@ -46,36 +113,9 @@
               "credit",
               "debit",
               "deposit",
-              "withdrawal"
+              "withdrawal",
+              null
             ]
-          },
-          "withdrawal": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "Amount withdrawn from the account"
-          },
-          "deposit": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "Amount deposited into the account"
-          },
-          "amount": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "Total amount of the transaction"
-          },
-          "date": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Date of the transaction exactly as it appears"
           },
           "total": {
             "type": [
@@ -84,24 +124,24 @@
             ],
             "description": "Net balance after applying the credit and debit"
           },
-          "description": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Description for the transaction"
-          },
-          "debit": {
+          "credit": {
             "type": [
               "null",
               "number"
             ],
-            "description": "Amount debited from the account"
+            "description": "Amount credited to the account"
           }
         },
         "required": [],
         "additionalProperties": false
       }
+    },
+    "accountNumber": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Unique identifier for the account"
     },
     "totalDebits": {
       "type": [
@@ -109,45 +149,6 @@
         "number"
       ],
       "description": "Total amount of debits during the period"
-    },
-    "totalCredits": {
-      "type": [
-        "null",
-        "number"
-      ],
-      "description": "Total amount of credits during the period"
-    },
-    "period": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "description": "Date range for the account statement period",
-      "properties": {
-        "start": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Start date of the statement period exactly as it appears"
-        },
-        "end": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "End date of the statement period exactly as it appears"
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
-    "totalWithdrawals": {
-      "type": [
-        "null",
-        "number"
-      ],
-      "description": "Total amount of withdrawals during the period"
     },
     "total": {
       "type": [

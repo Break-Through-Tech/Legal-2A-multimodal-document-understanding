@@ -4,18 +4,51 @@
     "object"
   ],
   "properties": {
-    "title": {
+    "glossarySections": {
       "type": [
-        "null",
-        "string"
-      ]
-    },
-    "pageNumber": {
-      "type": [
-        "null",
-        "number"
+        "array",
+        "null"
       ],
-      "description": "The current page number of the glossary"
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "terms": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "properties": {
+                "term": {
+                  "type": [
+                    "null",
+                    "string"
+                  ],
+                  "description": "The glossary term. Don't make up terms, use the ones provided in the glossary list."
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "letter": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The letter heading for this section"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
     },
     "glossary": {
       "type": [
@@ -40,51 +73,18 @@
         "additionalProperties": false
       }
     },
-    "glossarySections": {
+    "pageNumber": {
       "type": [
-        "array",
-        "null"
+        "null",
+        "number"
       ],
-      "items": {
-        "type": [
-          "null",
-          "object"
-        ],
-        "properties": {
-          "letter": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The letter heading for this section"
-          },
-          "terms": {
-            "type": [
-              "array",
-              "null"
-            ],
-            "items": {
-              "type": [
-                "null",
-                "object"
-              ],
-              "properties": {
-                "term": {
-                  "type": [
-                    "null",
-                    "string"
-                  ],
-                  "description": "The glossary term. Don't make up terms, use the ones provided in the glossary list."
-                }
-              },
-              "required": [],
-              "additionalProperties": false
-            }
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      }
+      "description": "The current page number of the glossary"
+    },
+    "title": {
+      "type": [
+        "null",
+        "string"
+      ]
     }
   },
   "required": [],

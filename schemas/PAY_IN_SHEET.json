@@ -4,7 +4,7 @@
     "object"
   ],
   "properties": {
-    "distNumber": {
+    "title": {
       "type": [
         "null",
         "string"
@@ -21,18 +21,38 @@
           "object"
         ],
         "properties": {
-          "puerReturns": {
+          "sfmCode": {
             "type": [
               "null",
-              "number"
-            ],
-            "description": "Puer Returns"
+              "string"
+            ]
           },
           "idNumber": {
             "type": [
               "null",
               "string"
             ]
+          },
+          "puerTotal": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Puer Total"
+          },
+          "sales": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "BB Sales"
+          },
+          "returns": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "BB Returns"
           },
           "grandTotal": {
             "type": [
@@ -47,33 +67,6 @@
               "string"
             ]
           },
-          "puerTotal": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "Puer Total"
-          },
-          "sfmCode": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "sales": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "BB Sales"
-          },
-          "total": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "BB Total"
-          },
           "puerSales": {
             "type": [
               "null",
@@ -81,12 +74,19 @@
             ],
             "description": "Puer Sales"
           },
-          "returns": {
+          "puerReturns": {
             "type": [
               "null",
               "number"
             ],
-            "description": "BB Returns"
+            "description": "Puer Returns"
+          },
+          "total": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "BB Total"
           }
         },
         "required": [],
@@ -99,13 +99,13 @@
         "string"
       ]
     },
-    "title": {
+    "manager": {
       "type": [
         "null",
         "string"
       ]
     },
-    "manager": {
+    "distNumber": {
       "type": [
         "null",
         "string"
