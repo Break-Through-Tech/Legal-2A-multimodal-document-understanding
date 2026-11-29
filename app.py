@@ -11,7 +11,8 @@ f = st.file_uploader("Scanned document", type=["png", "jpg", "jpeg", "tif", "tif
 if f:
     img = Image.open(f); p = predict(img)
     left, right = st.columns(2); left.image(img, use_container_width=True)
-    right.subheader(p["type"]); right.write(f"confidence {p['confidence']:.2f} · rotation {p['angle']}°")
+    angle = "n/a" if p["type"] == "Unknown" else f"{p['angle']}°"   # for Unknown all 4 rotations score about the same
+    right.subheader(p["type"]); right.write(f"confidence {p['confidence']:.2f} · rotation {angle}")
     status = right.empty()   # filled once, after extraction, so there is ONE final status
     e = None
     if p["type"] == "Unknown": right.info("Out of scope: no extraction.")
