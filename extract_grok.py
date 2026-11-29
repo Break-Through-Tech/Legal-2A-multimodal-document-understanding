@@ -60,6 +60,13 @@ def too_large(e):
     s = str(e).lower()
     return "413" in s or "request too large" in s
 
+def short_error(e):
+    """One plain sentence about a failed model call, for people (no traceback)."""
+    s = str(e).lower()
+    if too_large(e) or "too large" in s: return "This page is too large for the model's request limit (413)."
+    if "429" in s or "rate limit" in s: return "The model's rate limit was reached (429); wait a minute and try again."
+    return f"The extraction call failed ({type(e).__name__})."
+
 def call_llm(client, **kw):
     """Chat call that waits and retries when the provider says 'rate limit' (429)."""
     for attempt in range(6):

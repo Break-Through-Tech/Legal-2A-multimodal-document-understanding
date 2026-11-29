@@ -67,3 +67,10 @@ run_all.make_client = FakeClient; out4 = os.path.join(tempfile.mkdtemp(), "r.csv
 run_all.main(["--limit", "1", "--out", out4]); y = pd.read_csv(out4)
 assert y.needs_review.all() and y.review_reason.str.contains(NO_STRUCTURE, regex=False).all(), y
 print("free-form rule OK")
+
+# provider errors become one short sentence
+from extract_grok import short_error
+for msg, code in (("Error code: 429 - rate limit", "429"), ("still rate limited after 6 tries", "429"), ("Error code: 413 - request too large", "413"),
+                  ("Request is still too large at the smallest size.", "413")):
+    out_msg = short_error(RuntimeError(msg)); assert code in out_msg and "\n" not in out_msg, (msg, out_msg)
+print("short error messages OK")
