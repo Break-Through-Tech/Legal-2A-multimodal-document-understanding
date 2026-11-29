@@ -2,13 +2,19 @@
 import json, re, os, tempfile
 from types import SimpleNamespace as NS
 import pandas as pd, run_all
+from PIL import Image
+from extract_grok import extract
+from pipeline import review_reasons, CUT_OFF
+
+def prompt_schema(kw):
+    return json.loads(kw["messages"][1]["content"][0]["text"].split("Schema:\n", 1)[1])
 
 class FakeClient:
     calls = 0
     def __init__(self): self.chat = NS(completions=NS(create=self.create))
     def create(self, **kw):
         FakeClient.calls += 1
-        schema = json.loads(kw["messages"][1]["content"][0]["text"].removeprefix("Schema:\n"))
+        schema = prompt_schema(kw)
         return NS(choices=[NS(message=NS(content=json.dumps({k: "x" for k in schema["properties"]})))])
 
 run_all.make_client = FakeClient
@@ -23,9 +29,30 @@ print("fake-client test OK, fake LLM calls:", FakeClient.calls)
 # empty extraction (all nulls) must flag review with reason "extraction empty"
 class NullClient(FakeClient):
     def create(self, **kw):
-        schema = json.loads(kw["messages"][1]["content"][0]["text"].removeprefix("Schema:\n"))
+        schema = prompt_schema(kw)
         return NS(choices=[NS(message=NS(content=json.dumps({k: None for k in schema["properties"]})))])
 run_all.make_client = NullClient; out2 = os.path.join(tempfile.mkdtemp(), "r.csv")
 run_all.main(["--limit", "2", "--out", out2]); r2 = pd.read_csv(out2)
 assert "extraction empty" in set(r2.review_reason), r2
 print("empty-extraction rule OK")
+assert r2.json_valid.dropna().astype(bool).all(), r2            # the fake answer really was parsed and validated
+
+# cut-off output must flag review, even when the JSON still parses
+def cut_client(content, finish):
+    class Cut(FakeClient):
+        def create(self, **kw): return NS(choices=[NS(finish_reason=finish, message=NS(content=content))])
+    return Cut
+
+page = Image.new("RGB", (100, 100), "white"); schema = {"type": "object", "properties": {"title": {"type": ["string", "null"]}}}
+ok_doc = dict(type="PAY_IN_SHEET", needs_review=False)
+e = extract(page, schema, cut_client('{"title": "x"}', "length")(), model="fake")
+assert e["valid"] and e["truncated"] and review_reasons(ok_doc, e) == [CUT_OFF], e
+e = extract(page, schema, cut_client('{"title": "x', "stop")(), model="fake")          # cut mid-way, does not parse
+assert e["truncated"] and CUT_OFF in review_reasons(ok_doc, e), e
+e = extract(page, schema, cut_client('{"title": "x"}', "stop")(), model="fake")
+assert not e["truncated"] and review_reasons(ok_doc, e) == [], e
+
+run_all.make_client = cut_client('{"title": "x"}', "length"); out3 = os.path.join(tempfile.mkdtemp(), "r.csv")
+run_all.main(["--limit", "2", "--out", out3]); x = pd.read_csv(out3).dropna(subset=["json_valid"])
+assert len(x) and x.review_reason.str.contains(CUT_OFF, regex=False).all() and x.needs_review.all(), x
+print("cut-off rule OK")

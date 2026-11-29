@@ -83,7 +83,7 @@ def extract(img, schema, client=None, model=None, retries=1):
         user = [{"type": "text", "text": text}, {"type": "image_url", "image_url": {"url": image_to_data_url(img, side), "detail": "high"}}]
         return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
     msgs = base_msgs(); history = []
-    data, errors, raw = None, [], ""
+    data, errors, raw, hit_limit = None, [], "", False
     for attempt in range(retries + 1):
         while True:
             try:
@@ -97,8 +97,11 @@ def extract(img, schema, client=None, model=None, retries=1):
                 if too_large(ex):
                     raise RuntimeError("Request is still too large at the smallest size. Use a class schema with fewer fields "
                                        "(python build_schemas.py data/embeddings --max-fields 40) or upgrade the Groq tier.") from ex
+                if "max completion tokens" in str(ex).lower():   # JSON mode can reject a cut-off answer instead of returning it
+                    return dict(data=None, valid=False, errors=["output cut off"], raw="", filled=0.0, truncated=True)
                 raise
         raw = resp.choices[0].message.content or ""
+        hit_limit = hit_limit or getattr(resp.choices[0], "finish_reason", None) == "length"
         try:
             data = parse_json(raw)
         except Exception as e:
@@ -107,10 +110,14 @@ def extract(img, schema, client=None, model=None, retries=1):
             try:
                 errors = [f"{'/'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in validator.iter_errors(data)]
             except Exception as e:                       # the SCHEMA is broken, not the answer: retrying cannot help
-                return dict(data=data, valid=False, errors=[f"SCHEMA PROBLEM: {str(e)[:200]}"], raw=raw, filled=filled_ratio(data))
+                return dict(data=data, valid=False, errors=[f"SCHEMA PROBLEM: {str(e)[:200]}"], raw=raw, filled=filled_ratio(data),
+                            truncated=hit_limit)
         if not errors: break
         history += [{"role": "assistant", "content": raw}, {"role": "user", "content": "That failed validation:\n" + "\n".join(errors[:10]) + "\nReturn corrected JSON only."}]
-    return dict(data=data, valid=not errors, errors=errors, raw=raw, filled=filled_ratio(data) if data is not None else 0.0)
+    # cut off: the API hit the token limit (even if the JSON still parses), or the answer does not parse / does not end closed
+    truncated = hit_limit or data is None or not raw.rstrip().endswith(("}", "```"))
+    return dict(data=data, valid=not errors, errors=errors, raw=raw, filled=filled_ratio(data) if data is not None else 0.0,
+                truncated=truncated)
 
 # ---------- scoring against the dataset's answer key ----------
 def flatten(obj, prefix=""):

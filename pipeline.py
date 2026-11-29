@@ -4,6 +4,17 @@ from embed import embed_image
 
 _art = None
 
+EMPTY = 0.30   # filled ratio below this -> human review
+CUT_OFF = "output cut off - table may be incomplete"
+
+def review_reasons(p, e=None):
+    """Why a person must look at a document (empty list = AUTO). p = predict() result, e = extract() result or None."""
+    reasons = ["predicted Unknown"] if p["type"] == "Unknown" else ["low confidence"] if p["needs_review"] else []
+    if e:
+        if e.get("truncated"): reasons.append(CUT_OFF)
+        if e["filled"] < EMPTY: reasons.append("extraction empty")
+    return reasons
+
 def predict(img):
     global _art
     if _art is None: _art = joblib.load("outputs/classifier.joblib")
