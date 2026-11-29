@@ -1,4 +1,6 @@
 """predict(pil_image) -> dict(type, confidence, angle, needs_review). Same logic as classify_and_flag.py."""
+import json
+from pathlib import Path
 import joblib, numpy as np
 from embed import embed_image
 
@@ -6,10 +8,16 @@ _art = None
 
 EMPTY = 0.30   # filled ratio below this -> human review
 CUT_OFF = "output cut off - table may be incomplete"
+NO_STRUCTURE = "no fixed structure for this document type"
+
+def freeform_classes():
+    """Classes whose documents share too few fields for a fixed schema (written by build_schemas.py)."""
+    return set(json.loads(Path("schemas/_freeform.json").read_text()))
 
 def review_reasons(p, e=None):
     """Why a person must look at a document (empty list = AUTO). p = predict() result, e = extract() result or None."""
     reasons = ["predicted Unknown"] if p["type"] == "Unknown" else ["low confidence"] if p["needs_review"] else []
+    if p["type"] in freeform_classes(): reasons.append(NO_STRUCTURE)
     if e:
         if e.get("truncated"): reasons.append(CUT_OFF)
         if e["filled"] < EMPTY: reasons.append("extraction empty")

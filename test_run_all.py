@@ -4,7 +4,7 @@ from types import SimpleNamespace as NS
 import pandas as pd, run_all
 from PIL import Image
 from extract_grok import extract
-from pipeline import review_reasons, CUT_OFF
+from pipeline import review_reasons, CUT_OFF, NO_STRUCTURE
 
 def prompt_schema(kw):
     return json.loads(kw["messages"][1]["content"][0]["text"].split("Schema:\n", 1)[1])
@@ -56,3 +56,14 @@ run_all.make_client = cut_client('{"title": "x"}', "length"); out3 = os.path.joi
 run_all.main(["--limit", "2", "--out", out3]); x = pd.read_csv(out3).dropna(subset=["json_valid"])
 assert len(x) and x.review_reason.str.contains(CUT_OFF, regex=False).all() and x.needs_review.all(), x
 print("cut-off rule OK")
+
+# free-form classes always go to review, even when confident and fully extracted
+full = dict(filled=1.0, truncated=False)
+for cls in ("CHART", "NUTRITION"):
+    assert review_reasons(dict(type=cls, needs_review=False), full) == [NO_STRUCTURE], cls
+assert review_reasons(dict(type="PATENT", needs_review=False), full) == []
+run_all.predict = lambda img: dict(type="CHART", confidence=0.99, angle=0, needs_review=False)
+run_all.make_client = FakeClient; out4 = os.path.join(tempfile.mkdtemp(), "r.csv")
+run_all.main(["--limit", "1", "--out", out4]); y = pd.read_csv(out4)
+assert y.needs_review.all() and y.review_reason.str.contains(NO_STRUCTURE, regex=False).all(), y
+print("free-form rule OK")

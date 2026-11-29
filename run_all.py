@@ -6,7 +6,7 @@ from pathlib import Path
 import pandas as pd
 from datasets import load_dataset
 from sklearn.metrics import f1_score
-from pipeline import predict, review_reasons, CUT_OFF
+from pipeline import predict, review_reasons, CUT_OFF, NO_STRUCTURE
 from extract_grok import extract, make_client, field_accuracy
 
 def main(argv=None):
@@ -45,8 +45,8 @@ def summary(df):
     n = len(df); x = df.dropna(subset=["json_valid"])
     print(f"\n=== {n} documents ===\nclassification macro-F1 : {f1_score(df.true, df.predicted, average='macro'):.3f}")
     rv = df.review_reason.fillna(""); print(f"sent to review          : {(rv != '').mean():.1%} ({(rv != '').sum()}/{n})")
-    for k in ("low confidence", "predicted Unknown", CUT_OFF, "extraction empty"):   # one document can have several reasons
-        hit = rv.str.contains(k, regex=False); print(f"   - {k:40s}: {hit.sum()} ({hit.mean():.1%})")
+    for k in ("low confidence", "predicted Unknown", NO_STRUCTURE, CUT_OFF, "extraction empty"):   # one document can have several reasons
+        hit = rv.str.contains(k, regex=False); print(f"   - {k:41s}: {hit.sum()} ({hit.mean():.1%})")
     if len(x): print(f"JSON validity rate      : {x.json_valid.astype(bool).mean():.1%} ({len(x)} extracted)\nmean field accuracy     : {x.field_accuracy.mean():.3f}")
     else: print("JSON validity / field accuracy: n/a (no extraction run)")
 
