@@ -4,13 +4,6 @@
     "object"
   ],
   "properties": {
-    "patentNumber": {
-      "type": [
-        "null",
-        "number"
-      ],
-      "description": "Current patent number"
-    },
     "technologyCategory": {
       "type": [
         "null",
@@ -18,20 +11,12 @@
       ],
       "description": "IPC classification (section, class, and subclass). Example: B01F. Include only the first 4 characters."
     },
-    "patentStatus": {
+    "patentNumber": {
       "type": [
         "null",
-        "string"
+        "number"
       ],
-      "description": "Current patent status (e.g., application or granted status). Appears next to the patent number.",
-      "enum": [
-        "A",
-        "B1",
-        "B2",
-        "C",
-        "D",
-        null
-      ]
+      "description": "Current patent number"
     },
     "latestPatent": {
       "type": [
@@ -40,12 +25,12 @@
       ],
       "description": "Most recent patent from the references cited.",
       "properties": {
-        "date": {
+        "name": {
           "type": [
             "null",
             "string"
           ],
-          "description": "Month and year of the patent (ex: 2/1975)"
+          "description": "Name associated with the referenced patent"
         },
         "patentNumber": {
           "type": [
@@ -69,16 +54,31 @@
             null
           ]
         },
-        "name": {
+        "date": {
           "type": [
             "null",
             "string"
           ],
-          "description": "Name associated with the referenced patent"
+          "description": "Month and year of the patent (ex: 2/1975)"
         }
       },
       "required": [],
       "additionalProperties": false
+    },
+    "patentStatus": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Current patent status (e.g., application or granted status). Appears next to the patent number.",
+      "enum": [
+        "A",
+        "B1",
+        "B2",
+        "C",
+        "D",
+        null
+      ]
     }
   },
   "required": [],

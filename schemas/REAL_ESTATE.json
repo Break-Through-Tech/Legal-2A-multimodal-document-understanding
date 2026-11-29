@@ -4,44 +4,6 @@
     "object"
   ],
   "properties": {
-    "transactionsByCity": {
-      "type": [
-        "array",
-        "null"
-      ],
-      "description": "Total Real estate transcations by city.",
-      "items": {
-        "type": [
-          "null",
-          "object"
-        ],
-        "properties": {
-          "value": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "Total value transactions in millions."
-          },
-          "city": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "City name"
-          },
-          "year": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The year in YYYY format (e.g. 2017)."
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      }
-    },
     "transactions": {
       "type": [
         "array",
@@ -74,6 +36,44 @@
               "string"
             ],
             "description": "The period in the format Q[1-4]-YYYY (e.g., Q1-2017)."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "transactionsByCity": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "Total Real estate transcations by city.",
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "city": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "City name"
+          },
+          "year": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The year in YYYY format (e.g. 2017)."
+          },
+          "value": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Total value transactions in millions."
           }
         },
         "required": [],

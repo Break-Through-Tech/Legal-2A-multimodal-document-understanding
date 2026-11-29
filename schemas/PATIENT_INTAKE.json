@@ -4,635 +4,12 @@
     "object"
   ],
   "properties": {
-    "lastName": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Patient's last name"
-    },
-    "previousHealthHistory": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "description": "Details of patient's previous health history",
-      "properties": {
-        "prescriptionDrugs": {
-          "type": [
-            "null",
-            "object"
-          ],
-          "description": "Details of prescription drugs currently taken",
-          "properties": {
-            "muscleRelaxers": {
-              "type": [
-                "boolean",
-                "null"
-              ],
-              "description": "Indicates if patient uses muscle relaxers, must return true or false"
-            },
-            "other": {
-              "type": [
-                "array",
-                "null"
-              ],
-              "description": "List of other prescription drugs that patient uses, must return null if not provided",
-              "items": {
-                "type": [
-                  "null",
-                  "string"
-                ]
-              }
-            },
-            "bloodSugarMedication": {
-              "type": [
-                "boolean",
-                "null"
-              ],
-              "description": "Indicates if patient uses blood sugar medication, must return true or false"
-            },
-            "birthControlPills": {
-              "type": [
-                "boolean",
-                "null"
-              ],
-              "description": "Indicates if patient uses birth control, must return true or false"
-            },
-            "painPills": {
-              "type": [
-                "boolean",
-                "null"
-              ],
-              "description": "Indicates if patient uses pain pills, must return true or false"
-            },
-            "bloodPressureMedication": {
-              "type": [
-                "boolean",
-                "null"
-              ],
-              "description": "Indicates if patient uses blood pressure medication, must return true or false"
-            },
-            "antiInflammatory": {
-              "type": [
-                "boolean",
-                "null"
-              ],
-              "description": "Indicates if patient uses anti-inflammatories, must return true or false"
-            },
-            "antidepressants": {
-              "type": [
-                "boolean",
-                "null"
-              ],
-              "description": "Indicates if patient uses antidepressants, must return true or false"
-            },
-            "sleepingPills": {
-              "type": [
-                "boolean",
-                "null"
-              ],
-              "description": "Indicates if patient uses sleeping pills, must return true or false"
-            },
-            "insulin": {
-              "type": [
-                "boolean",
-                "null"
-              ],
-              "description": "Indicates if patient uses insulin, must return true or false"
-            },
-            "dietPills": {
-              "type": [
-                "boolean",
-                "null"
-              ],
-              "description": "Indicates if patient uses diet pills, must return true or false"
-            }
-          },
-          "required": [],
-          "additionalProperties": false
-        },
-        "vitaminsOrSupplements": {
-          "type": [
-            "array",
-            "null"
-          ],
-          "description": "List of vitamins or supplements that patient takes, must return null if not provided",
-          "items": {
-            "type": [
-              "null",
-              "string"
-            ]
-          }
-        },
-        "primaryCarePhysician": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Name of primary care physician"
-        },
-        "receivedAcupunctureCare": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient received acupuncture care, must return true or false"
-        },
-        "accidentsOrInjuries": {
-          "type": [
-            "array",
-            "null"
-          ],
-          "description": "List of accidents or injuries that patient has experienced, must return null if not provided",
-          "items": {
-            "type": [
-              "null",
-              "string"
-            ]
-          }
-        },
-        "lastSeenDate": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Date last seen by physician"
-        },
-        "receivedChiropracticCare": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient received chiropractic care, must return true or false"
-        },
-        "overTheCounterDrugs": {
-          "type": [
-            "array",
-            "null"
-          ],
-          "description": "List of over-the-counter drugs that patient uses, must return null if not provided",
-          "items": {
-            "type": [
-              "null",
-              "string"
-            ]
-          }
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
-    "maritalStatus": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Patient's marital status"
-    },
-    "isNewTherapy": {
-      "type": [
-        "boolean",
-        "null"
-      ],
-      "description": "Indicates if requested medicine is new, must return true or false"
-    },
-    "city": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Patient's city as it appears"
-    },
-    "spouseName": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Spouse's name"
-    },
     "spousePhone": {
       "type": [
         "null",
         "string"
       ],
       "description": "Spouse's phone number as it appear"
-    },
-    "financialResponsibility": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "description": "Details of financial responsibility for the patient",
-      "properties": {
-        "insuranceCompanyDetails": {
-          "type": [
-            "null",
-            "object"
-          ],
-          "description": "Details of the patient's insurance",
-          "properties": {
-            "memberId": {
-              "type": [
-                "null",
-                "string"
-              ],
-              "description": "Member ID of the insurance policyholder"
-            },
-            "address": {
-              "type": [
-                "null",
-                "string"
-              ],
-              "description": "Street address of the insurance as it appears, only including number and street"
-            },
-            "name": {
-              "type": [
-                "null",
-                "string"
-              ],
-              "description": "Name of the insurance"
-            },
-            "phone": {
-              "type": [
-                "null",
-                "string"
-              ],
-              "description": "Phone number of the insurance as it appears"
-            }
-          },
-          "required": [],
-          "additionalProperties": false
-        },
-        "typeOfInsurance": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Type of insurance coverage",
-          "enum": [
-            "Automobile",
-            "Health",
-            "Worker\u2019s Comp",
-            null
-          ]
-        },
-        "responsibleParty": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Person responsible for financial payments",
-          "enum": [
-            "Insurance",
-            "Employer",
-            "Spouse",
-            "Self",
-            "Other",
-            null
-          ]
-        },
-        "patientSignature": {
-          "type": [
-            "null",
-            "object"
-          ],
-          "description": "Details of the patient's signature",
-          "properties": {
-            "socialSecurityNumber": {
-              "type": [
-                "null",
-                "string"
-              ],
-              "description": "Patient's social security number if the form is signed"
-            },
-            "date": {
-              "type": [
-                "null",
-                "string"
-              ],
-              "description": "Date the patient signed the form"
-            },
-            "isSigned": {
-              "type": [
-                "boolean",
-                "null"
-              ],
-              "description": "Indicates if the patient has signed the form, must return true or false"
-            }
-          },
-          "required": [],
-          "additionalProperties": false
-        },
-        "guardianSignature": {
-          "type": [
-            "null",
-            "object"
-          ],
-          "required": [],
-          "properties": {
-            "isSigned": {
-              "type": [
-                "boolean",
-                "null"
-              ],
-              "description": "Indicates if guardian has signed the form, must return true or false"
-            },
-            "socialSecurityNumber": {
-              "type": [
-                "null",
-                "string"
-              ],
-              "description": "Guardian's social security number if the form is signed"
-            }
-          },
-          "description": "If applicable, details of guardian's signature",
-          "additionalProperties": false
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
-    "reviewOfSymptoms": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "description": "Indicates if specific symptoms are present or not",
-      "properties": {
-        "fatigue": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced fatigue, must return true or false"
-        },
-        "seizures": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced seizures, must return true or false"
-        },
-        "headaches": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced headaches, must return true or false"
-        },
-        "chills": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced chills, must return true or false"
-        },
-        "excessiveStress": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced excessive stress, must return true or false"
-        },
-        "dentalProblems": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced dental problems, must return true or false"
-        },
-        "shortnessOfBreath": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced shortness of breath, must return true or false"
-        },
-        "doubleVision": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced double vision, must return true or false"
-        },
-        "eyePain": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced eye pain, must return true or false"
-        },
-        "musclePain": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced muscle pain, must return true or false"
-        },
-        "difficultyEmptyingBowelOrBladder": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has difficulty emptying their bowel or bladder, must return true or false"
-        },
-        "coughing": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced persistent coughing, must return true or false"
-        },
-        "tuberculosisExposure": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has been exposed to tuberculosis, must return true or false"
-        },
-        "chestPain": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced chest pain, must return true or false"
-        },
-        "excessiveThirst": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced excessive thirst, must return true or false"
-        },
-        "jointSwelling": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced joint swelling, must return true or false"
-        },
-        "enlargedGlands": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced enlarged glands, must return true or false"
-        },
-        "blurredVision": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced blurred vision, must return true or false"
-        },
-        "coughingUpBlood": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has coughed up blood, must return true or false"
-        },
-        "weightGainOrLossGreaterThan10Lbs": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced weight gain or loss greater than 10 pounds, must return true or false"
-        },
-        "irregularHeartRate": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced an irregular heart rate, must return true or false"
-        },
-        "calfPain": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced calf pain, must return true or false"
-        },
-        "stomachTroubleOrUlcers": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced stomach trouble or ulcers, must return true or false"
-        },
-        "blackOuts": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced blackouts, must return true or false"
-        },
-        "fever": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced a fever, must return true or false"
-        },
-        "hearingLoss": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced hearing loss, must return true or false"
-        },
-        "excessiveBruising": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has experienced excessive bruising, must return true or false"
-        },
-        "allergies": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has allergies, must return true or false"
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
-    "socialHistory": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "description": "Overview of patient's social history",
-      "properties": {
-        "doYouSmoke": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient smokes, must return true or false"
-        },
-        "socialSupportSystem": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient has a social support system, must return true or false"
-        },
-        "doYouDrink": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient drinks, must return true or false"
-        },
-        "doYouExercise": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Indicates if patient exercises regularly, must return true or false"
-        },
-        "packsPerWeek": {
-          "type": [
-            "null",
-            "number"
-          ],
-          "description": "If applicable, number of packs per week"
-        },
-        "exercisePerWeek": {
-          "type": [
-            "null",
-            "number"
-          ],
-          "description": "If applicable, number of exercise sessions per week"
-        },
-        "drinksPerWeek": {
-          "type": [
-            "null",
-            "number"
-          ],
-          "description": "If applicable, number of drinks per week"
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
-    "address": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Street address of the patient as it appears, only including number and street"
-    },
-    "zip": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Patient's ZIP code as it appears"
     },
     "firstName": {
       "type": [
@@ -641,12 +18,29 @@
       ],
       "description": "Patient's first name"
     },
-    "isHospitalized": {
+    "zip": {
       "type": [
-        "boolean",
-        "null"
+        "null",
+        "string"
       ],
-      "description": "Indicates if patient has been hospitalized in the past year, must return true or false"
+      "description": "Patient's ZIP code as it appears"
+    },
+    "lastName": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Patient's last name"
+    },
+    "reviewOfSymptoms": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Indicates if specific symptoms are present or not",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
     },
     "dob": {
       "type": [
@@ -655,70 +49,33 @@
       ],
       "description": "Patient's date of birth as it appears"
     },
-    "state": {
+    "address": {
       "type": [
         "null",
         "string"
       ],
-      "description": "Patient's state as it appears"
+      "description": "Street address of the patient as it appears, only including number and street"
     },
-    "phone": {
+    "isNewTherapy": {
       "type": [
-        "null",
-        "string"
-      ],
-      "description": "Patient's phone number as it appears"
-    },
-    "familyHealthHistory": {
-      "type": [
-        "array",
+        "boolean",
         "null"
       ],
-      "description": "Patient's family health history, must return null if not provided",
-      "items": {
-        "type": [
-          "null",
-          "object"
-        ],
-        "properties": {
-          "relation": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Relation to patient"
-          },
-          "ageIfLiving": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "Age if living"
-          },
-          "ageAtDeath": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "If applicable, age at death"
-          },
-          "chronicHealthProblems": {
-            "type": [
-              "array",
-              "null"
-            ],
-            "description": "List of chronic health problems, must return null if not provided",
-            "items": {
-              "type": [
-                "null",
-                "string"
-              ]
-            }
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      }
+      "description": "Indicates if requested medicine is new, must return true or false"
+    },
+    "maritalStatus": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Patient's marital status"
+    },
+    "isHospitalized": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Indicates if patient has been hospitalized in the past year, must return true or false"
     }
   },
   "required": [],

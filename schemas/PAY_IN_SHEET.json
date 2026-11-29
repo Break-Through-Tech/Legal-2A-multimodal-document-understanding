@@ -4,7 +4,25 @@
     "object"
   ],
   "properties": {
+    "date": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "manager": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
     "title": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "distNumber": {
       "type": [
         "null",
         "string"
@@ -21,58 +39,24 @@
           "object"
         ],
         "properties": {
-          "sfmCode": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "idNumber": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "puerTotal": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "Puer Total"
-          },
-          "sales": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "BB Sales"
-          },
-          "returns": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "BB Returns"
-          },
-          "grandTotal": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "Grand Total"
-          },
           "consultantName": {
             "type": [
               "null",
               "string"
             ]
           },
-          "puerSales": {
+          "sfmCode": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "total": {
             "type": [
               "null",
               "number"
             ],
-            "description": "Puer Sales"
+            "description": "BB Total"
           },
           "puerReturns": {
             "type": [
@@ -81,35 +65,23 @@
             ],
             "description": "Puer Returns"
           },
-          "total": {
+          "puerSales": {
             "type": [
               "null",
               "number"
             ],
-            "description": "BB Total"
+            "description": "Puer Sales"
+          },
+          "idNumber": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         },
         "required": [],
         "additionalProperties": false
       }
-    },
-    "date": {
-      "type": [
-        "null",
-        "string"
-      ]
-    },
-    "manager": {
-      "type": [
-        "null",
-        "string"
-      ]
-    },
-    "distNumber": {
-      "type": [
-        "null",
-        "string"
-      ]
     }
   },
   "required": [],

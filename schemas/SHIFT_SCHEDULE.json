@@ -15,6 +15,12 @@
           "object"
         ],
         "properties": {
+          "employeeName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
           "shifts": {
             "type": [
               "array",
@@ -26,20 +32,6 @@
                 "object"
               ],
               "properties": {
-                "type": {
-                  "type": [
-                    "null",
-                    "string"
-                  ],
-                  "enum": [
-                    "Morning",
-                    "Afternoon",
-                    "Night",
-                    "Leave",
-                    "empty",
-                    null
-                  ]
-                },
                 "hours": {
                   "type": [
                     "null",
@@ -53,13 +45,27 @@
                     "string"
                   ],
                   "description": "Notes for the shift. Only required for Leave."
+                },
+                "type": {
+                  "type": [
+                    "null",
+                    "string"
+                  ],
+                  "enum": [
+                    "Morning",
+                    "Afternoon",
+                    "Night",
+                    "Leave",
+                    "empty",
+                    null
+                  ]
                 }
               },
               "required": [],
               "additionalProperties": false
             }
           },
-          "employeeName": {
+          "department": {
             "type": [
               "null",
               "string"
@@ -70,19 +76,13 @@
               "null",
               "string"
             ]
-          },
-          "department": {
-            "type": [
-              "null",
-              "string"
-            ]
           }
         },
         "required": [],
         "additionalProperties": false
       }
     },
-    "facility": {
+    "weekStartDate": {
       "type": [
         "null",
         "string"
@@ -94,7 +94,7 @@
         "string"
       ]
     },
-    "weekStartDate": {
+    "facility": {
       "type": [
         "null",
         "string"

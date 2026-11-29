@@ -4,6 +4,13 @@
     "object"
   ],
   "properties": {
+    "pageNumber": {
+      "type": [
+        "null",
+        "number"
+      ],
+      "description": "The current page number of the glossary"
+    },
     "glossarySections": {
       "type": [
         "array",
@@ -72,13 +79,6 @@
         "required": [],
         "additionalProperties": false
       }
-    },
-    "pageNumber": {
-      "type": [
-        "null",
-        "number"
-      ],
-      "description": "The current page number of the glossary"
     },
     "title": {
       "type": [

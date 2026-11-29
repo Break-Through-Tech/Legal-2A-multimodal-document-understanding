@@ -27,13 +27,13 @@
               "string"
             ]
           },
-          "residence": {
+          "town": {
             "type": [
               "null",
               "string"
             ]
           },
-          "town": {
+          "residence": {
             "type": [
               "null",
               "string"
@@ -44,47 +44,13 @@
         "additionalProperties": false
       }
     },
-    "candidate": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "properties": {
-        "residence": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "name": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "position": {
-          "type": [
-            "null",
-            "string"
-          ]
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
     "header": {
       "type": [
         "null",
         "object"
       ],
       "properties": {
-        "title": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "county": {
+        "state": {
           "type": [
             "null",
             "string"
@@ -96,7 +62,41 @@
             "string"
           ]
         },
-        "state": {
+        "title": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "county": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "candidate": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "position": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "residence": {
           "type": [
             "null",
             "string"
@@ -112,6 +112,12 @@
         "object"
       ],
       "properties": {
+        "name": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
         "date": {
           "type": [
             "null",
@@ -119,12 +125,6 @@
           ]
         },
         "residence": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "name": {
           "type": [
             "null",
             "string"

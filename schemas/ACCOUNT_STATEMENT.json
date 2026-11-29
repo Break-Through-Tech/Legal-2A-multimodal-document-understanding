@@ -4,129 +4,6 @@
     "object"
   ],
   "properties": {
-    "institution": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Name of the financial institution"
-    },
-    "portfolioSummary": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "description": "Overview of the portfolio with balances and changes",
-      "properties": {
-        "currentPeriodEndingBalance": {
-          "type": [
-            "null",
-            "number"
-          ],
-          "description": "The current ending balance of the portfolio"
-        },
-        "changes": {
-          "type": [
-            "array",
-            "null"
-          ],
-          "description": "Summary of portfolio changes. Include only changes. Do not include starting and ending balance in this list.",
-          "items": {
-            "type": [
-              "null",
-              "object"
-            ],
-            "properties": {
-              "currentPeriod": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Amount recorded during the current period"
-              },
-              "yearToDate": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Amount recorded year to date"
-              },
-              "description": {
-                "type": [
-                  "null",
-                  "string"
-                ],
-                "description": "Description of the change"
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          }
-        },
-        "ytdEndingBalance": {
-          "type": [
-            "null",
-            "number"
-          ],
-          "description": "The year to date ending balance of the portfolio"
-        },
-        "ytdBeginningBalance": {
-          "type": [
-            "null",
-            "number"
-          ],
-          "description": "The year to date starting balance of the portfolio"
-        },
-        "currentPeriodBeginningBalance": {
-          "type": [
-            "null",
-            "number"
-          ],
-          "description": "The current starting balance of the portfolio"
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
-    "clientServices": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "description": "Client representative",
-      "properties": {
-        "address": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Full address of the client representative"
-        },
-        "consultantName": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Full name of the client representative"
-        },
-        "contactInfo": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Phone number of the client representative"
-        },
-        "consultantId": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Client representative id"
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
     "tableData": {
       "type": [
         "array",
@@ -144,25 +21,7 @@
               "string"
             ]
           },
-          "oneDayChange": {
-            "type": [
-              "null",
-              "number"
-            ]
-          },
-          "symbol": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
           "ytdPriceChange": {
-            "type": [
-              "null",
-              "number"
-            ]
-          },
-          "closingPrice": {
             "type": [
               "null",
               "number"
@@ -172,12 +31,6 @@
             "type": [
               "null",
               "string"
-            ]
-          },
-          "avgDailyVolume": {
-            "type": [
-              "null",
-              "number"
             ]
           }
         },
@@ -191,206 +44,87 @@
         "object"
       ],
       "description": "Summary of account settings and investment elections",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "portfolioSummary": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Overview of the portfolio with balances and changes",
       "properties": {
-        "premiumMethod": {
+        "changes": {
           "type": [
-            "null",
-            "string"
+            "array",
+            "null"
           ],
-          "description": "Amortize premium on taxable bonds based on Constant Yield Method",
-          "enum": [
-            "YES",
-            "NO",
-            null
-          ]
+          "description": "Summary of portfolio changes. Include only changes. Do not include starting and ending balance in this list.",
+          "items": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "properties": {
+              "yearToDate": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Amount recorded year to date"
+              },
+              "description": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "Description of the change"
+              },
+              "currentPeriod": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Amount recorded during the current period"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
         },
-        "sweepFrequency": {
+        "currentPeriodBeginningBalance": {
           "type": [
             "null",
-            "string"
+            "number"
           ],
-          "description": "Frequency of cash sweep into selected vehicle",
-          "enum": [
-            "Daily",
-            "Weekly",
-            "Monthly",
-            null
-          ]
+          "description": "The current starting balance of the portfolio"
         },
-        "marginCallNotification": {
+        "ytdEndingBalance": {
           "type": [
             "null",
-            "string"
+            "number"
           ],
-          "description": "Method of notification for margin calls",
-          "enum": [
-            "Email",
-            "Text",
-            "Phone Call",
-            "None",
-            null
-          ]
-        },
-        "autoReinvest": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Automatically reinvest dividends",
-          "enum": [
-            "YES",
-            "NO",
-            null
-          ]
-        },
-        "stocks": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Default Tax Method for Stocks in a Dividend Reinvestment Plan (DRIP)",
-          "enum": [
-            "AVERAGE",
-            "FIFO",
-            "LIFO",
-            "Specific",
-            "HighCost",
-            null
-          ]
-        },
-        "marginLimit": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Margin limit relative to total portfolio value",
-          "enum": [
-            "25%",
-            "30%",
-            "40%",
-            "50%",
-            null
-          ]
-        },
-        "discountMethod": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Accrual market discount method for all other bond types",
-          "enum": [
-            "Straight",
-            "Constant",
-            null
-          ]
-        },
-        "shortSellingEligibility": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Permission to short-sell securities",
-          "enum": [
-            "Allowed",
-            "Not Allowed",
-            null
-          ]
-        },
-        "otherSecurities": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Default Method for all Other Securities",
-          "enum": [
-            "FIFO",
-            "LIFO",
-            "Specific",
-            "HIFO",
-            null
-          ]
-        },
-        "mutualFunds": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Default tax disposition method for Mutual Funds",
-          "enum": [
-            "AVERAGE",
-            "FIFO",
-            "LIFO",
-            "Specific",
-            null
-          ]
-        },
-        "includeDiscount": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Include market discount in income annually",
-          "enum": [
-            "Include",
-            "Defer",
-            null
-          ]
-        },
-        "partialShares": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Allow purchase of fractional shares",
-          "enum": [
-            "YES",
-            "NO",
-            null
-          ]
-        },
-        "sweepVehicle": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Default sweep vehicle for uninvested cash",
-          "enum": [
-            "Money Market Fund",
-            "Bank Sweep",
-            "Treasury Fund",
-            null
-          ]
-        },
-        "primaryBeneficiary": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Primary beneficiary designation",
-          "enum": [
-            "Individual",
-            "Trust",
-            "Estate",
-            "Charity",
-            null
-          ]
-        },
-        "contingentBeneficiary": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Contingent beneficiary designation",
-          "enum": [
-            "Individual",
-            "Trust",
-            "Estate",
-            "Charity",
-            "None",
-            null
-          ]
+          "description": "The year to date ending balance of the portfolio"
         }
       },
+      "required": [],
+      "additionalProperties": false
+    },
+    "institution": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Name of the financial institution"
+    },
+    "clientServices": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Client representative",
+      "properties": {},
       "required": [],
       "additionalProperties": false
     }

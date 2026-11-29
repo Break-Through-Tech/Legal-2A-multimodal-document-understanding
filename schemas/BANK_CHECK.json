@@ -15,6 +15,52 @@
           "object"
         ],
         "properties": {
+          "personalInfo": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "properties": {
+              "state": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "firstName": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "zip": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "city": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "address": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "lastName": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
           "bankInfo": {
             "type": [
               "null",
@@ -39,58 +85,38 @@
             "required": [],
             "additionalProperties": false
           },
-          "personalInfo": {
-            "type": [
-              "null",
-              "object"
-            ],
-            "properties": {
-              "lastName": {
-                "type": [
-                  "null",
-                  "string"
-                ]
-              },
-              "address": {
-                "type": [
-                  "null",
-                  "string"
-                ]
-              },
-              "zip": {
-                "type": [
-                  "null",
-                  "string"
-                ]
-              },
-              "firstName": {
-                "type": [
-                  "null",
-                  "string"
-                ]
-              },
-              "city": {
-                "type": [
-                  "null",
-                  "string"
-                ]
-              },
-              "state": {
-                "type": [
-                  "null",
-                  "string"
-                ]
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          },
           "checkInfo": {
             "type": [
               "null",
               "object"
             ],
             "properties": {
+              "memo": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "date": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "Date of the check, formatted as YYYY-MM-DD"
+              },
+              "amountInWords": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "Amount in words, excluding the word 'dollars'"
+              },
+              "payee": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
               "micr": {
                 "type": [
                   "null",
@@ -122,37 +148,11 @@
                 "required": [],
                 "additionalProperties": false
               },
-              "memo": {
-                "type": [
-                  "null",
-                  "string"
-                ]
-              },
               "amount": {
                 "type": [
                   "null",
                   "number"
                 ]
-              },
-              "payee": {
-                "type": [
-                  "null",
-                  "string"
-                ]
-              },
-              "date": {
-                "type": [
-                  "null",
-                  "string"
-                ],
-                "description": "Date of the check, formatted as YYYY-MM-DD"
-              },
-              "amountInWords": {
-                "type": [
-                  "null",
-                  "string"
-                ],
-                "description": "Amount in words, excluding the word 'dollars'"
               }
             },
             "required": [],

@@ -4,6 +4,105 @@
     "object"
   ],
   "properties": {
+    "lessor": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "state": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "streetAddress": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "date": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Date of the lease, formatted as YYYY-MM-DD"
+    },
+    "lease": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "endDate": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "End date of the lease, formatted as YYYY-MM-DD"
+        },
+        "months": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "startDate": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Start date of the lease, formatted as YYYY-MM-DD"
+        },
+        "years": {
+          "type": [
+            "null",
+            "number"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "lessee": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "state": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "streetAddress": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
     "rent": {
       "type": [
         "null",
@@ -26,68 +125,18 @@
       "required": [],
       "additionalProperties": false
     },
-    "lessee": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "properties": {
-        "state": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "streetAddress": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "name": {
-          "type": [
-            "null",
-            "string"
-          ]
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
-    "lessor": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "properties": {
-        "state": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "streetAddress": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "name": {
-          "type": [
-            "null",
-            "string"
-          ]
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
     "premises": {
       "type": [
         "null",
         "object"
       ],
       "properties": {
+        "streetAddress": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
         "spaceType": {
           "type": [
             "null",
@@ -106,59 +155,10 @@
             "null",
             "string"
           ]
-        },
-        "streetAddress": {
-          "type": [
-            "null",
-            "string"
-          ]
         }
       },
       "required": [],
       "additionalProperties": false
-    },
-    "lease": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "properties": {
-        "months": {
-          "type": [
-            "null",
-            "number"
-          ]
-        },
-        "endDate": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "End date of the lease, formatted as YYYY-MM-DD"
-        },
-        "years": {
-          "type": [
-            "null",
-            "number"
-          ]
-        },
-        "startDate": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Start date of the lease, formatted as YYYY-MM-DD"
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
-    "date": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Date of the lease, formatted as YYYY-MM-DD"
     }
   },
   "required": [],

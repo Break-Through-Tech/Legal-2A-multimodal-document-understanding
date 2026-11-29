@@ -49,7 +49,7 @@ def compact_schema(node, keep_desc=True):
             ts = [t for t in ([v] if isinstance(v, str) else v) if t != "null"]
             out[k] = ts[0] if len(ts) == 1 else ts; continue
         if k == "enum": out[k] = [x for x in v if x is not None]; continue
-        out[k] = compact_schema(v, keep_desc) if k in ("properties", "items") else v
+        out[k] = compact_schema(v, keep_desc) if k in ("properties", "items", "anyOf") else v
         if k == "properties": out[k] = {p: compact_schema(s, keep_desc) for p, s in v.items()}
     return out
 
@@ -78,7 +78,8 @@ def extract(img, schema, client=None, model=None, retries=1):
     level = 0
     def base_msgs():
         keep, side = LEVELS[level]
-        text = "Every field may be null if it is not visible. Schema:\n" + json.dumps(compact_schema(schema, keep), separators=(",", ":"))
+        alt = "The schema lists alternative layouts under anyOf. Pick the ONE layout that matches this document, use only that layout's field names, and do not mix fields from different layouts. " if "anyOf" in schema else ""
+        text = alt + "Every field may be null if it is not visible. Schema:\n" + json.dumps(compact_schema(schema, keep), separators=(",", ":"))
         user = [{"type": "text", "text": text}, {"type": "image_url", "image_url": {"url": image_to_data_url(img, side), "detail": "high"}}]
         return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
     msgs = base_msgs(); history = []
@@ -129,18 +130,46 @@ def norm(v):
     try: return float(s.replace(",", "").replace("$", ""))
     except ValueError: return s
 
-def field_accuracy(pred, truth):
+def schema_paths(schema):
+    """Every field path a schema allows, e.g. 'items[].amount' (all layouts if the schema has anyOf)."""
+    out = set()
+    def walk(node, prefix=""):
+        for alt in node.get("anyOf", []): walk(alt, prefix)
+        for k, v in node.get("properties", {}).items():
+            p = f"{prefix}.{k}" if prefix else k; out.add(p); walk(v, p)
+        if isinstance(node.get("items"), dict): walk(node["items"], prefix + "[]")
+    walk(schema); return out
+
+def in_schema(path, allowed):
+    p = re.sub(r"\[\d+\]", "[]", path)
+    while True:
+        if p in allowed: return True
+        if p.endswith("[]"): p = p[:-2]; continue
+        return False
+
+def key_values(truth, allowed=None):
+    t = {k: v for k, v in flatten(truth).items() if v not in (None, "", [], {})}
+    return {k: v for k, v in t.items() if allowed is None or in_schema(k, allowed)}
+
+def score_in_schema(pred, truth, schema):
+    """Fair scores for a schema of the most common fields: only answer-key values at fields the schema has.
+    coverage = share of the key's values the schema can hold at all; acc_in / recall_in = strict / order-free score on those."""
+    allowed = schema_paths(schema); total = len(key_values(truth))
+    return dict(coverage=(len(key_values(truth, allowed)) / total) if total else None,
+                acc_in=field_accuracy(pred, truth, allowed), recall_in=value_recall(pred, truth, allowed))
+
+def field_accuracy(pred, truth, allowed=None):
     """Share of the answer key's leaf values that the prediction reproduces (same path, same normalized value)."""
-    t = {k: norm(v) for k, v in flatten(truth).items() if v not in (None, "", [], {})}
+    t = {k: norm(v) for k, v in key_values(truth, allowed).items()}
     if not t: return None
     p = {k: norm(v) for k, v in flatten(pred or {}).items()}
     return sum(p.get(k) == v for k, v in t.items()) / len(t)
 
 
-def value_recall(pred, truth):
+def value_recall(pred, truth, allowed=None):
     """Order-free score: share of the answer key's values that appear ANYWHERE in the prediction (ignores field names and list positions).
     If this is much higher than field_accuracy, the model found the values but put them in the wrong place/position."""
-    t = [norm(v) for v in flatten(truth).values() if v not in (None, "", [], {})]
+    t = [norm(v) for v in key_values(truth, allowed).values()]
     if not t: return None
     bag = [norm(v) for v in flatten(pred or {}).values() if v not in (None, "", [], {})]
     hit = 0

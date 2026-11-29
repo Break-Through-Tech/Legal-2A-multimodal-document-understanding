@@ -4,62 +4,6 @@
     "object"
   ],
   "properties": {
-    "transferAgentState": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "State of the transfer agent exactly as it appears"
-    },
-    "transferAgentAddress": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Street address of the transfer agent exactly as it appears, only including number and street"
-    },
-    "signerRole": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Role of the signer, located in the signature section below their first and last name"
-    },
-    "meetingDate": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Date of the company's meeting as it appears"
-    },
-    "signerLastName": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Last name of the signer, located in the signature section"
-    },
-    "transferAgent": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Name of the transfer agent exactly as it appears, just the name."
-    },
-    "signedDate": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Date the document was signed as it appears, must return null if not signed"
-    },
-    "transferAgentCity": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "City of the transfer agent as it appears, excluding zip code"
-    },
     "recordDate": {
       "type": [
         "null",
@@ -67,12 +11,26 @@
       ],
       "description": "Record date for determining voting eligibility as it appears"
     },
-    "companyZip": {
+    "companyState": {
       "type": [
         "null",
         "string"
       ],
-      "description": "Zip code of the company's location as it appears"
+      "description": "State of the company exactly as it appears"
+    },
+    "transferAgentState": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "State of the transfer agent exactly as it appears"
+    },
+    "meetingDate": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Date of the company's meeting as it appears"
     },
     "transferAgentZip": {
       "type": [
@@ -88,26 +46,26 @@
       ],
       "description": "Unique identifier for the company's shares"
     },
-    "isSigned": {
-      "type": [
-        "boolean",
-        "null"
-      ],
-      "description": "Indicates whether the document has been signed"
-    },
-    "companyCity": {
+    "signerLastName": {
       "type": [
         "null",
         "string"
       ],
-      "description": "City of the company exactly as it appears, excluding zip code"
+      "description": "Last name of the signer, located in the signature section"
     },
-    "signerFirstName": {
+    "transferAgent": {
       "type": [
         "null",
         "string"
       ],
-      "description": "First name of the signer, located in the signature section"
+      "description": "Name of the transfer agent exactly as it appears, just the name."
+    },
+    "companyAddress": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Street address of the company exactly as it appears, only including number and street"
     },
     "company": {
       "type": [
@@ -116,12 +74,26 @@
       ],
       "description": "Name of the voting company, exactly as it appears in the page header"
     },
-    "companyState": {
+    "companyZip": {
       "type": [
         "null",
         "string"
       ],
-      "description": "State of the company exactly as it appears"
+      "description": "Zip code of the company's location as it appears"
+    },
+    "mailDate": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Date the document was mailed as it appears"
+    },
+    "signedDate": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Date the document was signed as it appears, must return null if not signed"
     },
     "votingBreakdown": {
       "type": [
@@ -135,12 +107,12 @@
           "object"
         ],
         "properties": {
-          "name": {
+          "totalSharePositions": {
             "type": [
               "null",
-              "string"
+              "number"
             ],
-            "description": "Name of the broker exactly as it appears. Don't include text in parentheses."
+            "description": "Total shares held by the broker"
           },
           "proposals": {
             "type": [
@@ -154,13 +126,6 @@
                 "object"
               ],
               "properties": {
-                "proposalId": {
-                  "type": [
-                    "null",
-                    "string"
-                  ],
-                  "description": "Proposal ID exactly as it appears, including any asterisks if present"
-                },
                 "voteToDate": {
                   "type": [
                     "null",
@@ -168,6 +133,13 @@
                   ],
                   "description": "Votes to date for the proposal",
                   "properties": {
+                    "against": {
+                      "type": [
+                        "null",
+                        "number"
+                      ],
+                      "description": "Votes to date against, must return null if not provided"
+                    },
                     "for": {
                       "type": [
                         "null",
@@ -181,17 +153,17 @@
                         "number"
                       ],
                       "description": "Votes to date abstained, must return null if not provided"
-                    },
-                    "against": {
-                      "type": [
-                        "null",
-                        "number"
-                      ],
-                      "description": "Votes to date against, must return null if not provided"
                     }
                   },
                   "required": [],
                   "additionalProperties": false
+                },
+                "proposalId": {
+                  "type": [
+                    "null",
+                    "string"
+                  ],
+                  "description": "Proposal ID exactly as it appears, including any asterisks if present"
                 },
                 "recentVotes": {
                   "type": [
@@ -200,6 +172,13 @@
                   ],
                   "description": "Votes cast in the most recent session for the proposal (not votes to date)",
                   "properties": {
+                    "against": {
+                      "type": [
+                        "null",
+                        "number"
+                      ],
+                      "description": "Most recent votes against, must return null if not provided"
+                    },
                     "for": {
                       "type": [
                         "null",
@@ -213,13 +192,6 @@
                         "number"
                       ],
                       "description": "Most recent votes abstained, must return null if not provided"
-                    },
-                    "against": {
-                      "type": [
-                        "null",
-                        "number"
-                      ],
-                      "description": "Most recent votes against, must return null if not provided"
                     }
                   },
                   "required": [],
@@ -229,39 +201,11 @@
               "required": [],
               "additionalProperties": false
             }
-          },
-          "totalSharePositions": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "Total shares held by the broker"
           }
         },
         "required": [],
         "additionalProperties": false
       }
-    },
-    "companyAddress": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Street address of the company exactly as it appears, only including number and street"
-    },
-    "phone": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Contact phone number for the company"
-    },
-    "mailDate": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Date the document was mailed as it appears"
     }
   },
   "required": [],

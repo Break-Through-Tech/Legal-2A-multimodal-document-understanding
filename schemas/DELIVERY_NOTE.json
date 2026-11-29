@@ -15,12 +15,123 @@
           "object"
         ],
         "properties": {
+          "quantity": {
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "unit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "enum": [
+              "pcs",
+              "set",
+              "unit",
+              null
+            ]
+          },
+          "sn": {
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "reference": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
           "productSpecsJson": {
             "type": [
               "null",
               "object"
             ],
             "properties": {
+              "power": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "properties": {
+                  "inputVoltage": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "enum": [
+                      "100-240v",
+                      "100-277v",
+                      "220-240v",
+                      null
+                    ]
+                  },
+                  "powerFactor": {
+                    "type": [
+                      "null",
+                      "number"
+                    ]
+                  },
+                  "watts": {
+                    "type": [
+                      "null",
+                      "number"
+                    ]
+                  },
+                  "efficiency": {
+                    "type": [
+                      "null",
+                      "number"
+                    ],
+                    "description": "Efficiency in percentage, 0-100"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "physical": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "properties": {
+                  "mountingType": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "enum": [
+                      "surface",
+                      "recessed",
+                      "track",
+                      null
+                    ]
+                  },
+                  "material": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "enum": [
+                      "aluminum",
+                      "steel",
+                      "plastic",
+                      null
+                    ]
+                  },
+                  "weight": {
+                    "type": [
+                      "null",
+                      "number"
+                    ]
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
               "ratings": {
                 "type": [
                   "null",
@@ -42,115 +153,10 @@
                 },
                 "required": [],
                 "additionalProperties": false
-              },
-              "physical": {
-                "type": [
-                  "null",
-                  "object"
-                ],
-                "properties": {
-                  "weight": {
-                    "type": [
-                      "null",
-                      "number"
-                    ]
-                  },
-                  "material": {
-                    "type": [
-                      "null",
-                      "string"
-                    ],
-                    "enum": [
-                      "aluminum",
-                      "steel",
-                      "plastic",
-                      null
-                    ]
-                  },
-                  "mountingType": {
-                    "type": [
-                      "null",
-                      "string"
-                    ],
-                    "enum": [
-                      "surface",
-                      "recessed",
-                      "track",
-                      null
-                    ]
-                  }
-                },
-                "required": [],
-                "additionalProperties": false
-              },
-              "power": {
-                "type": [
-                  "null",
-                  "object"
-                ],
-                "properties": {
-                  "watts": {
-                    "type": [
-                      "null",
-                      "number"
-                    ]
-                  },
-                  "efficiency": {
-                    "type": [
-                      "null",
-                      "number"
-                    ],
-                    "description": "Efficiency in percentage, 0-100"
-                  },
-                  "inputVoltage": {
-                    "type": [
-                      "null",
-                      "string"
-                    ],
-                    "enum": [
-                      "100-240v",
-                      "100-277v",
-                      "220-240v",
-                      null
-                    ]
-                  },
-                  "powerFactor": {
-                    "type": [
-                      "null",
-                      "number"
-                    ]
-                  }
-                },
-                "required": [],
-                "additionalProperties": false
               }
             },
             "required": [],
             "additionalProperties": false
-          },
-          "quantity": {
-            "type": [
-              "null",
-              "number"
-            ]
-          },
-          "unit": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "enum": [
-              "pcs",
-              "set",
-              "unit",
-              null
-            ]
-          },
-          "reference": {
-            "type": [
-              "null",
-              "string"
-            ]
           },
           "type": {
             "type": [
@@ -167,12 +173,6 @@
               "Junction Box",
               "Sensor Module",
               null
-            ]
-          },
-          "sn": {
-            "type": [
-              "null",
-              "number"
             ]
           },
           "brand": {
@@ -209,6 +209,36 @@
             "object"
           ],
           "properties": {
+            "email": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "tel": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "vatNumber": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "reference": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "companyName": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
             "attention": {
               "type": [
                 "null",
@@ -216,82 +246,6 @@
               ]
             },
             "location": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "tel": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "email": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "reference": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "vatNumber": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "companyName": {
-              "type": [
-                "null",
-                "string"
-              ]
-            }
-          },
-          "required": [],
-          "additionalProperties": false
-        },
-        "from": {
-          "type": [
-            "null",
-            "object"
-          ],
-          "properties": {
-            "location": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "tel": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "email": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "reference": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "vatNumber": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "companyName": {
               "type": [
                 "null",
                 "string"
@@ -306,6 +260,52 @@
             "null",
             "string"
           ]
+        },
+        "from": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "properties": {
+            "email": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "tel": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "vatNumber": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "reference": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "companyName": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "location": {
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
         },
         "projectName": {
           "type": [
