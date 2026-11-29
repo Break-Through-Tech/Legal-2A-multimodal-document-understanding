@@ -26,6 +26,10 @@ for cls, g in sp[(sp.split == a.split) & (sp.label != "Unknown")].groupby("label
         print(rows[-1]); pd.DataFrame(rows).to_csv("outputs/extraction_test.csv", index=False)
 df = pd.DataFrame(rows); df.to_csv("outputs/extraction_test.csv", index=False)
 print("\nPER CLASS"); print(df.groupby("cls").agg(n=("id", "size"), valid=("valid", "mean"), filled=("filled", "mean"), coverage=("coverage", "mean"), acc_in=("acc_in", "mean"), recall_in=("recall_in", "mean"), field_acc=("field_acc", "mean")).round(2).to_string())
-print("\nOVERALL valid %.0f%% | coverage %.2f | accuracy on schema fields %.2f | recall on schema fields %.2f | accuracy on ALL key values %.2f"
-      % (100 * df.valid.mean(), df.coverage.mean(), df.acc_in.mean(), df.recall_in.mean(), df.field_acc.mean()))
+import json, os
+free = set(json.load(open("schemas/_freeform.json"))) if os.path.exists("schemas/_freeform.json") else set()
+sc = df[~df.cls.isin(free)]
+print("\nFREE-FORM classes (no shared structure -> always human review, not scored):", sorted(free) or "none")
+print("OVERALL on scored classes: valid %.0f%% | coverage %.2f | accuracy on schema fields %.2f | recall on schema fields %.2f | accuracy on ALL key values %.2f"
+      % (100 * sc.valid.mean(), sc.coverage.mean(), sc.acc_in.mean(), sc.recall_in.mean(), sc.field_acc.mean()))
 print("coverage = share of the answer key's values that the schema has a field for; 'on schema fields' scores only those.")

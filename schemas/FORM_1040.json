@@ -4,99 +4,48 @@
     "object"
   ],
   "properties": {
-    "personalInfo": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "properties": {
-        "lastName": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "middleInitial": {
-          "type": [
-            "null",
-            "string"
-          ]
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
     "spouse": {
       "type": [
         "null",
         "object"
       ],
       "properties": {
+        "spouseLastName": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
         "spouseSsn": {
           "type": [
             "null",
             "string"
           ],
           "description": "Spouse social security number. Return in the following format: 123-45-6789"
-        },
-        "spouseLastName": {
-          "type": [
-            "null",
-            "string"
-          ]
         }
       },
       "required": [],
       "additionalProperties": false
     },
-    "filingStatus": {
+    "taxPeriod": {
       "type": [
         "null",
         "object"
       ],
-      "description": "Taxpayer filing status.",
       "properties": {
-        "MFS": {
+        "taxDateEnd": {
           "type": [
-            "boolean",
-            "null"
+            "null",
+            "string"
           ],
-          "description": "Married filing separately. Return false unless box is checked."
+          "description": "Month and day tax year end (ex: 12/31)"
         },
-        "QSS": {
+        "taxYearEnd": {
           "type": [
-            "boolean",
-            "null"
+            "null",
+            "string"
           ],
-          "description": "Qualifying surviving spouse. Return false unless box is checked."
-        },
-        "single": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Single. Return false unless box is checked."
-        },
-        "MFJ": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Married filing jointly. Return false unless box is checked."
-        },
-        "HOH": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Head of household. Return false unless box is checked."
-        },
-        "nonResident": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "If treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year. Return false unless box is checked."
+          "description": "Last 2 digits of the tax year (ex: 22)"
         }
       },
       "required": [],
@@ -116,12 +65,12 @@
           ],
           "description": "Taxpayer born before January 2, 1960. Return false unless box is checked."
         },
-        "spouseBlind": {
+        "blind": {
           "type": [
             "boolean",
             "null"
           ],
-          "description": "Spouse is blind. Return false unless box is checked."
+          "description": "Taxpayer is blind. Return false unless box is checked."
         },
         "spouseBornBeforeJanuary": {
           "type": [
@@ -130,12 +79,34 @@
           ],
           "description": "Spouse born before January 2, 1960. Return false unless box is checked."
         },
-        "blind": {
+        "spouseBlind": {
           "type": [
             "boolean",
             "null"
           ],
-          "description": "Taxpayer is blind. Return false unless box is checked."
+          "description": "Spouse is blind. Return false unless box is checked."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "personalInfo": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "middleInitial": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "lastName": {
+          "type": [
+            "null",
+            "string"
+          ]
         }
       },
       "required": [],
@@ -153,24 +124,6 @@
           "object"
         ],
         "properties": {
-          "relationship": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "firstName": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "lastName": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
           "ssn": {
             "type": [
               "null",
@@ -185,12 +138,30 @@
             ],
             "description": "Does the dependent qualify for child tax credit. Return false unless box is checked"
           },
+          "relationship": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "firstName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
           "otherCredit": {
             "type": [
               "boolean",
               "null"
             ],
             "description": "Does the dependent qualify for other credit. Return false unless box is checked"
+          },
+          "lastName": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         },
         "required": [],
@@ -203,25 +174,18 @@
         "object"
       ],
       "properties": {
-        "address2": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Address line two"
-        },
-        "state": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
         "address1": {
           "type": [
             "null",
             "string"
           ],
           "description": "Address line one. Excludes Suites / Apartment numbers."
+        },
+        "state": {
+          "type": [
+            "null",
+            "string"
+          ]
         },
         "city": {
           "type": [
@@ -234,30 +198,66 @@
             "null",
             "string"
           ]
+        },
+        "address2": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Address line two"
         }
       },
       "required": [],
       "additionalProperties": false
     },
-    "taxPeriod": {
+    "filingStatus": {
       "type": [
         "null",
         "object"
       ],
+      "description": "Taxpayer filing status.",
       "properties": {
-        "taxYearEnd": {
+        "HOH": {
           "type": [
-            "null",
-            "string"
+            "boolean",
+            "null"
           ],
-          "description": "Last 2 digits of the tax year (ex: 22)"
+          "description": "Head of household. Return false unless box is checked."
         },
-        "taxDateEnd": {
+        "single": {
           "type": [
-            "null",
-            "string"
+            "boolean",
+            "null"
           ],
-          "description": "Month and day tax year end (ex: 12/31)"
+          "description": "Single. Return false unless box is checked."
+        },
+        "nonResident": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "If treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year. Return false unless box is checked."
+        },
+        "MFJ": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Married filing jointly. Return false unless box is checked."
+        },
+        "QSS": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Qualifying surviving spouse. Return false unless box is checked."
+        },
+        "MFS": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Married filing separately. Return false unless box is checked."
         }
       },
       "required": [],
@@ -270,38 +270,6 @@
       ],
       "description": "Receive, sell, exchange, or otherwise dispose of digital assets"
     },
-    "standardDeductions": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "description": "Standard Deductions.",
-      "properties": {
-        "youAreDependent": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Someone can claim you as a dependent. Return false unless box is checked."
-        },
-        "spouseIsDependent": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Someone can claim your spouse as a dependent. Return false unless box is checked."
-        },
-        "spouseItemizes": {
-          "type": [
-            "boolean",
-            "null"
-          ],
-          "description": "Spouse itemizes on a separate return. Return false unless box is checked."
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
     "income": {
       "type": [
         "null",
@@ -309,7 +277,21 @@
       ],
       "description": "Income items from Form 1040",
       "properties": {
-        "line6": {
+        "line9": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "Taxpayer total income"
+        },
+        "line14": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "Total of lines 12 and 13"
+        },
+        "line2": {
           "type": [
             "null",
             "object"
@@ -320,7 +302,45 @@
                 "null",
                 "number"
               ],
-              "description": "Social security benefits."
+              "description": "Tax-exempt interest."
+            },
+            "b": {
+              "type": [
+                "null",
+                "number"
+              ],
+              "description": "Taxable interest."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "line10": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "Adjustments to income from Schedule 1"
+        },
+        "line15": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "Taxpayer taxable income"
+        },
+        "line6": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "properties": {
+            "c": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Whether the taxpayer elected to use the lump sum election method. Return false unless box is checked."
             },
             "b": {
               "type": [
@@ -329,12 +349,12 @@
               ],
               "description": "Taxable amount."
             },
-            "c": {
+            "a": {
               "type": [
-                "boolean",
-                "null"
+                "null",
+                "number"
               ],
-              "description": "Whether the taxpayer elected to use the lump sum election method. Return false unless box is checked."
+              "description": "Social security benefits."
             }
           },
           "required": [],
@@ -347,19 +367,22 @@
           ],
           "description": "Qualified business income deduction "
         },
-        "line11": {
+        "line5": {
           "type": [
             "null",
-            "number"
+            "object"
           ],
-          "description": "Taxpayer adjusted gross income"
-        },
-        "line15": {
-          "type": [
-            "null",
-            "number"
-          ],
-          "description": "Taxpayer taxable income"
+          "properties": {
+            "a": {
+              "type": [
+                "null",
+                "number"
+              ],
+              "description": "Pensions and annuities."
+            }
+          },
+          "required": [],
+          "additionalProperties": false
         },
         "line1": {
           "type": [
@@ -367,33 +390,12 @@
             "object"
           ],
           "properties": {
-            "f": {
-              "type": [
-                "null",
-                "number"
-              ],
-              "description": "Employer-provided adoption benefits from Form 8839."
-            },
-            "i": {
-              "type": [
-                "null",
-                "number"
-              ],
-              "description": "Nontaxable combat pay election."
-            },
             "e": {
               "type": [
                 "null",
                 "number"
               ],
               "description": "Taxable dependent care benefits from Form 2441."
-            },
-            "z": {
-              "type": [
-                "null",
-                "number"
-              ],
-              "description": "Total of lines 1a through 1h"
             },
             "h": {
               "type": [
@@ -409,16 +411,51 @@
               ],
               "description": "Tip income not reported on line 1a."
             },
+            "i": {
+              "type": [
+                "null",
+                "number"
+              ],
+              "description": "Nontaxable combat pay election."
+            },
+            "z": {
+              "type": [
+                "null",
+                "number"
+              ],
+              "description": "Total of lines 1a through 1h"
+            },
             "g": {
               "type": [
                 "null",
                 "number"
               ],
               "description": "Wages from Form 8919."
+            },
+            "f": {
+              "type": [
+                "null",
+                "number"
+              ],
+              "description": "Employer-provided adoption benefits from Form 8839."
             }
           },
           "required": [],
           "additionalProperties": false
+        },
+        "line11": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "Taxpayer adjusted gross income"
+        },
+        "line7": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "Capital gain or loss"
         },
         "line4": {
           "type": [
@@ -460,75 +497,38 @@
           },
           "required": [],
           "additionalProperties": false
-        },
-        "line10": {
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "standardDeductions": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Standard Deductions.",
+      "properties": {
+        "youAreDependent": {
           "type": [
-            "null",
-            "number"
+            "boolean",
+            "null"
           ],
-          "description": "Adjustments to income from Schedule 1"
+          "description": "Someone can claim you as a dependent. Return false unless box is checked."
         },
-        "line14": {
+        "spouseIsDependent": {
           "type": [
-            "null",
-            "number"
+            "boolean",
+            "null"
           ],
-          "description": "Total of lines 12 and 13"
+          "description": "Someone can claim your spouse as a dependent. Return false unless box is checked."
         },
-        "line9": {
+        "spouseItemizes": {
           "type": [
-            "null",
-            "number"
+            "boolean",
+            "null"
           ],
-          "description": "Taxpayer total income"
-        },
-        "line7": {
-          "type": [
-            "null",
-            "number"
-          ],
-          "description": "Capital gain or loss"
-        },
-        "line5": {
-          "type": [
-            "null",
-            "object"
-          ],
-          "properties": {
-            "a": {
-              "type": [
-                "null",
-                "number"
-              ],
-              "description": "Pensions and annuities."
-            }
-          },
-          "required": [],
-          "additionalProperties": false
-        },
-        "line2": {
-          "type": [
-            "null",
-            "object"
-          ],
-          "properties": {
-            "a": {
-              "type": [
-                "null",
-                "number"
-              ],
-              "description": "Tax-exempt interest."
-            },
-            "b": {
-              "type": [
-                "null",
-                "number"
-              ],
-              "description": "Taxable interest."
-            }
-          },
-          "required": [],
-          "additionalProperties": false
+          "description": "Spouse itemizes on a separate return. Return false unless box is checked."
         }
       },
       "required": [],

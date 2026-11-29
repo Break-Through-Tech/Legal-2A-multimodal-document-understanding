@@ -4,14 +4,7 @@
     "object"
   ],
   "properties": {
-    "sampleSize": {
-      "type": [
-        "null",
-        "number"
-      ],
-      "description": "Number of respondents (n)"
-    },
-    "regions": {
+    "constructionLaborForce2022": {
       "type": [
         "array",
         "null"
@@ -21,10 +14,43 @@
           "null",
           "object"
         ],
-        "properties": {},
         "required": [],
+        "properties": {},
         "additionalProperties": false
-      }
+      },
+      "description": "Breakdown of the 2022 construction labor force by occupation category, in percentage terms"
+    },
+    "current": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "required": [],
+      "properties": {},
+      "additionalProperties": false
+    },
+    "builderLaborShortages": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "required": [],
+        "properties": {},
+        "additionalProperties": false
+      },
+      "description": "List of builder/construction occupations and their shortage percentages"
+    },
+    "sampleSize2024": {
+      "type": [
+        "null",
+        "number"
+      ],
+      "description": "Number of respondents in 2024"
     },
     "highestPaidOccupations": {
       "type": [
@@ -44,6 +70,13 @@
               "number"
             ],
             "description": "Median annual pay (in USD). If not available, use null."
+          },
+          "top25PercentPay": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Annual pay (in USD) at or above the 75th percentile (top 25%). If not available, use null."
           },
           "occupationName": {
             "type": [
@@ -80,15 +113,84 @@
               "Industrial Production Managers",
               null
             ]
-          },
-          "top25PercentPay": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "Annual pay (in USD) at or above the 75th percentile (top 25%). If not available, use null."
           }
         },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "sampleSize": {
+      "type": [
+        "null",
+        "number"
+      ],
+      "description": "Number of respondents (n)"
+    },
+    "byAge": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "required": [],
+        "properties": {},
+        "additionalProperties": false
+      },
+      "description": "2020 termination rates broken down by age group"
+    },
+    "channels": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "sampleSize2023": {
+      "type": [
+        "null",
+        "number"
+      ],
+      "description": "Number of respondents in 2023"
+    },
+    "categoryBreakdown": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "required": [],
+        "properties": {},
+        "additionalProperties": false
+      },
+      "description": "Classification of the most impactful outage on a scale of 1\u20135, along with percentage of total respondents"
+    },
+    "regions": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {},
         "required": [],
         "additionalProperties": false
       }
@@ -108,12 +210,53 @@
         "additionalProperties": false
       }
     },
-    "sampleSize2024": {
+    "causeBreakdown": {
       "type": [
-        "null",
-        "number"
+        "array",
+        "null"
       ],
-      "description": "Number of respondents in 2024"
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "required": [],
+        "properties": {},
+        "additionalProperties": false
+      },
+      "description": "List of causes for the most recent impactful outage, with associated percentages"
+    },
+    "byGender": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "required": [],
+        "properties": {},
+        "additionalProperties": false
+      },
+      "description": "2020 termination rates broken down by gender"
+    },
+    "concerns": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "required": [],
+        "properties": {},
+        "additionalProperties": false
+      },
+      "description": "List of data center concerns along with associated concern levels"
     },
     "title": {
       "type": [
@@ -121,12 +264,12 @@
         "string"
       ]
     },
-    "sampleSize2023": {
+    "current_production_efficiency": {
       "type": [
         "null",
         "number"
       ],
-      "description": "Number of respondents in 2023"
+      "description": ""
     }
   },
   "required": [],

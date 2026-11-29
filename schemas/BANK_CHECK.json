@@ -33,7 +33,7 @@
                   "string"
                 ]
               },
-              "zip": {
+              "address": {
                 "type": [
                   "null",
                   "string"
@@ -45,7 +45,7 @@
                   "string"
                 ]
               },
-              "address": {
+              "zip": {
                 "type": [
                   "null",
                   "string"
@@ -55,6 +55,79 @@
                 "type": [
                   "null",
                   "string"
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "checkInfo": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "properties": {
+              "amountInWords": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "Amount in words, excluding the word 'dollars'"
+              },
+              "memo": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "date": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "Date of the check, formatted as YYYY-MM-DD"
+              },
+              "payee": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "micr": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "properties": {
+                  "checkNumber": {
+                    "type": [
+                      "null",
+                      "number"
+                    ],
+                    "description": "Check number, usually 4 digits"
+                  },
+                  "accountNumber": {
+                    "type": [
+                      "null",
+                      "number"
+                    ],
+                    "description": "Account number, usually 8 - 12 digits"
+                  },
+                  "routingNumber": {
+                    "type": [
+                      "null",
+                      "number"
+                    ],
+                    "description": "Routing number, usually 9 digits"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "amount": {
+                "type": [
+                  "null",
+                  "number"
                 ]
               }
             },
@@ -79,79 +152,6 @@
                   "CITIBANK",
                   "US_BANK",
                   null
-                ]
-              }
-            },
-            "required": [],
-            "additionalProperties": false
-          },
-          "checkInfo": {
-            "type": [
-              "null",
-              "object"
-            ],
-            "properties": {
-              "memo": {
-                "type": [
-                  "null",
-                  "string"
-                ]
-              },
-              "date": {
-                "type": [
-                  "null",
-                  "string"
-                ],
-                "description": "Date of the check, formatted as YYYY-MM-DD"
-              },
-              "amountInWords": {
-                "type": [
-                  "null",
-                  "string"
-                ],
-                "description": "Amount in words, excluding the word 'dollars'"
-              },
-              "payee": {
-                "type": [
-                  "null",
-                  "string"
-                ]
-              },
-              "micr": {
-                "type": [
-                  "null",
-                  "object"
-                ],
-                "properties": {
-                  "routingNumber": {
-                    "type": [
-                      "null",
-                      "number"
-                    ],
-                    "description": "Routing number, usually 9 digits"
-                  },
-                  "accountNumber": {
-                    "type": [
-                      "null",
-                      "number"
-                    ],
-                    "description": "Account number, usually 8 - 12 digits"
-                  },
-                  "checkNumber": {
-                    "type": [
-                      "null",
-                      "number"
-                    ],
-                    "description": "Check number, usually 4 digits"
-                  }
-                },
-                "required": [],
-                "additionalProperties": false
-              },
-              "amount": {
-                "type": [
-                  "null",
-                  "number"
                 ]
               }
             },

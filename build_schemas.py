@@ -127,7 +127,8 @@ def build_class(df_schemas, min_freq=0.0, max_fields=None, dist=0.4, min_docs=3,
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cache"); ap.add_argument("--min-freq", type=float, default=0.5, help="keep fields that appear in at least this share of the class documents (default 0.5)")
-    ap.add_argument("--min-fields", type=int, default=10, help="but always keep at least this many of the most common fields (for classes with no common fields)")
+    ap.add_argument("--free-below", type=int, default=5, help="a class with fewer than this many common fields is FREE-FORM: its documents have no shared structure, so it is always sent to human review")
+    ap.add_argument("--min-fields", type=int, default=20, help="but always keep at least this many of the most common fields (for classes with no common fields)")
     ap.add_argument("--max-fields", type=int, default=100, help="cap fields per class (keeps the most common); lower it if requests are too large")
     ap.add_argument("--variant-dist", type=float, default=0.4, help="how different two documents' field lists must be to count as different layouts (0-1)")
     ap.add_argument("--max-variants", type=int, default=1, help="max layouts per class; 1 = a single schema of the most common fields (default)")
@@ -136,7 +137,7 @@ if __name__ == "__main__":
     from datasets import load_dataset
     sp = pd.read_csv(Path(a.cache) / "split.csv")
     ds = load_dataset("getomni-ai/ocr-benchmark", split="test").select_columns(["id", "json_schema"])
-    Path("schemas").mkdir(exist_ok=True); rows = []
+    Path("schemas").mkdir(exist_ok=True); rows = []; freeform = []
     use = sp[sp.split.isin(a.splits.split(","))]
     for cls, g in use.groupby("label"):
         if cls == "Unknown": continue
@@ -145,6 +146,9 @@ if __name__ == "__main__":
         for v, f in enumerate(freqs, 1):
             rows += [dict(cls=cls, variant=v, variant_docs=sizes[v - 1], path=p, share=round(s, 3)) for p, s in sorted(f.items())]
         common = sum(s >= a.min_freq for s in freqs[0].values())
+        if common < a.free_below: freeform.append(cls)
         print(f"{cls:28s} docs {len(g):3d} | fields in all docs {len(freqs[0]):4d} | common (>= {a.min_freq:.0%}) {common:4d} | kept {n_kept(schema):4d} | layouts {len(sizes)}")
     pd.DataFrame(rows).to_csv("schemas/_report.csv", index=False)
+    Path("schemas/_freeform.json").write_text(json.dumps(sorted(freeform)))
+    print("free-form classes (always human review):", sorted(freeform) or "none")
     print("wrote schemas/*.json and schemas/_report.csv (column variant = layout number)")

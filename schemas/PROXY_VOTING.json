@@ -4,55 +4,6 @@
     "object"
   ],
   "properties": {
-    "recordDate": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Record date for determining voting eligibility as it appears"
-    },
-    "companyState": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "State of the company exactly as it appears"
-    },
-    "transferAgentState": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "State of the transfer agent exactly as it appears"
-    },
-    "meetingDate": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Date of the company's meeting as it appears"
-    },
-    "transferAgentZip": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Zip code of the transfer agent's location exactly as it appears"
-    },
-    "cusipNumber": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Unique identifier for the company's shares"
-    },
-    "signerLastName": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Last name of the signer, located in the signature section"
-    },
     "transferAgent": {
       "type": [
         "null",
@@ -60,12 +11,12 @@
       ],
       "description": "Name of the transfer agent exactly as it appears, just the name."
     },
-    "companyAddress": {
+    "transferAgentState": {
       "type": [
         "null",
         "string"
       ],
-      "description": "Street address of the company exactly as it appears, only including number and street"
+      "description": "State of the transfer agent exactly as it appears"
     },
     "company": {
       "type": [
@@ -81,19 +32,33 @@
       ],
       "description": "Zip code of the company's location as it appears"
     },
+    "signerLastName": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Last name of the signer, located in the signature section"
+    },
+    "meetingDate": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Date of the company's meeting as it appears"
+    },
+    "companyState": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "State of the company exactly as it appears"
+    },
     "mailDate": {
       "type": [
         "null",
         "string"
       ],
       "description": "Date the document was mailed as it appears"
-    },
-    "signedDate": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Date the document was signed as it appears, must return null if not signed"
     },
     "votingBreakdown": {
       "type": [
@@ -107,13 +72,6 @@
           "object"
         ],
         "properties": {
-          "totalSharePositions": {
-            "type": [
-              "null",
-              "number"
-            ],
-            "description": "Total shares held by the broker"
-          },
           "proposals": {
             "type": [
               "array",
@@ -140,30 +98,23 @@
                       ],
                       "description": "Votes to date against, must return null if not provided"
                     },
-                    "for": {
-                      "type": [
-                        "null",
-                        "number"
-                      ],
-                      "description": "Votes to date for, must return null if not provided"
-                    },
                     "abstain": {
                       "type": [
                         "null",
                         "number"
                       ],
                       "description": "Votes to date abstained, must return null if not provided"
+                    },
+                    "for": {
+                      "type": [
+                        "null",
+                        "number"
+                      ],
+                      "description": "Votes to date for, must return null if not provided"
                     }
                   },
                   "required": [],
                   "additionalProperties": false
-                },
-                "proposalId": {
-                  "type": [
-                    "null",
-                    "string"
-                  ],
-                  "description": "Proposal ID exactly as it appears, including any asterisks if present"
                 },
                 "recentVotes": {
                   "type": [
@@ -179,33 +130,82 @@
                       ],
                       "description": "Most recent votes against, must return null if not provided"
                     },
-                    "for": {
-                      "type": [
-                        "null",
-                        "number"
-                      ],
-                      "description": "Most recent votes for, must return null if not provided"
-                    },
                     "abstain": {
                       "type": [
                         "null",
                         "number"
                       ],
                       "description": "Most recent votes abstained, must return null if not provided"
+                    },
+                    "for": {
+                      "type": [
+                        "null",
+                        "number"
+                      ],
+                      "description": "Most recent votes for, must return null if not provided"
                     }
                   },
                   "required": [],
                   "additionalProperties": false
+                },
+                "proposalId": {
+                  "type": [
+                    "null",
+                    "string"
+                  ],
+                  "description": "Proposal ID exactly as it appears, including any asterisks if present"
                 }
               },
               "required": [],
               "additionalProperties": false
             }
+          },
+          "totalSharePositions": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Total shares held by the broker"
           }
         },
         "required": [],
         "additionalProperties": false
       }
+    },
+    "cusipNumber": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Unique identifier for the company's shares"
+    },
+    "signedDate": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Date the document was signed as it appears, must return null if not signed"
+    },
+    "companyAddress": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Street address of the company exactly as it appears, only including number and street"
+    },
+    "recordDate": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Record date for determining voting eligibility as it appears"
+    },
+    "transferAgentZip": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Zip code of the transfer agent's location exactly as it appears"
     }
   },
   "required": [],

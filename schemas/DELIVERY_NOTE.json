@@ -4,6 +4,126 @@
     "object"
   ],
   "properties": {
+    "header": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "projectName": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "date": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "to": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "properties": {
+            "vatNumber": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "attention": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "location": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "email": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "reference": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "companyName": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "tel": {
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "from": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "properties": {
+            "vatNumber": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "location": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "email": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "reference": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "companyName": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "tel": {
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
     "items": {
       "type": [
         "array",
@@ -15,83 +135,12 @@
           "object"
         ],
         "properties": {
-          "quantity": {
-            "type": [
-              "null",
-              "number"
-            ]
-          },
-          "unit": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "enum": [
-              "pcs",
-              "set",
-              "unit",
-              null
-            ]
-          },
-          "sn": {
-            "type": [
-              "null",
-              "number"
-            ]
-          },
-          "reference": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
           "productSpecsJson": {
             "type": [
               "null",
               "object"
             ],
             "properties": {
-              "power": {
-                "type": [
-                  "null",
-                  "object"
-                ],
-                "properties": {
-                  "inputVoltage": {
-                    "type": [
-                      "null",
-                      "string"
-                    ],
-                    "enum": [
-                      "100-240v",
-                      "100-277v",
-                      "220-240v",
-                      null
-                    ]
-                  },
-                  "powerFactor": {
-                    "type": [
-                      "null",
-                      "number"
-                    ]
-                  },
-                  "watts": {
-                    "type": [
-                      "null",
-                      "number"
-                    ]
-                  },
-                  "efficiency": {
-                    "type": [
-                      "null",
-                      "number"
-                    ],
-                    "description": "Efficiency in percentage, 0-100"
-                  }
-                },
-                "required": [],
-                "additionalProperties": false
-              },
               "physical": {
                 "type": [
                   "null",
@@ -153,10 +202,57 @@
                 },
                 "required": [],
                 "additionalProperties": false
+              },
+              "power": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "properties": {
+                  "inputVoltage": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "enum": [
+                      "100-240v",
+                      "100-277v",
+                      "220-240v",
+                      null
+                    ]
+                  },
+                  "efficiency": {
+                    "type": [
+                      "null",
+                      "number"
+                    ],
+                    "description": "Efficiency in percentage, 0-100"
+                  },
+                  "powerFactor": {
+                    "type": [
+                      "null",
+                      "number"
+                    ]
+                  },
+                  "watts": {
+                    "type": [
+                      "null",
+                      "number"
+                    ]
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
               }
             },
             "required": [],
             "additionalProperties": false
+          },
+          "quantity": {
+            "type": [
+              "null",
+              "number"
+            ]
           },
           "type": {
             "type": [
@@ -172,6 +268,18 @@
               "Cable Assembly",
               "Junction Box",
               "Sensor Module",
+              null
+            ]
+          },
+          "unit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "enum": [
+              "pcs",
+              "set",
+              "unit",
               null
             ]
           },
@@ -191,131 +299,23 @@
               "Mean Well",
               null
             ]
+          },
+          "reference": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sn": {
+            "type": [
+              "null",
+              "number"
+            ]
           }
         },
         "required": [],
         "additionalProperties": false
       }
-    },
-    "header": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "properties": {
-        "to": {
-          "type": [
-            "null",
-            "object"
-          ],
-          "properties": {
-            "email": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "tel": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "vatNumber": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "reference": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "companyName": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "attention": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "location": {
-              "type": [
-                "null",
-                "string"
-              ]
-            }
-          },
-          "required": [],
-          "additionalProperties": false
-        },
-        "date": {
-          "type": [
-            "null",
-            "string"
-          ]
-        },
-        "from": {
-          "type": [
-            "null",
-            "object"
-          ],
-          "properties": {
-            "email": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "tel": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "vatNumber": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "reference": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "companyName": {
-              "type": [
-                "null",
-                "string"
-              ]
-            },
-            "location": {
-              "type": [
-                "null",
-                "string"
-              ]
-            }
-          },
-          "required": [],
-          "additionalProperties": false
-        },
-        "projectName": {
-          "type": [
-            "null",
-            "string"
-          ]
-        }
-      },
-      "required": [],
-      "additionalProperties": false
     }
   },
   "required": [],

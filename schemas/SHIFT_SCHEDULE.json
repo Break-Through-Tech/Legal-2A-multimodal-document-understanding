@@ -4,6 +4,12 @@
     "object"
   ],
   "properties": {
+    "facility": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
     "employees": {
       "type": [
         "array",
@@ -15,12 +21,6 @@
           "object"
         ],
         "properties": {
-          "employeeName": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
           "shifts": {
             "type": [
               "array",
@@ -32,13 +32,6 @@
                 "object"
               ],
               "properties": {
-                "hours": {
-                  "type": [
-                    "null",
-                    "string"
-                  ],
-                  "description": "Shift hours, ex. 07:00-15:00. Only required for Morning, Afternoon, and Night."
-                },
                 "notes": {
                   "type": [
                     "null",
@@ -59,19 +52,32 @@
                     "empty",
                     null
                   ]
+                },
+                "hours": {
+                  "type": [
+                    "null",
+                    "string"
+                  ],
+                  "description": "Shift hours, ex. 07:00-15:00. Only required for Morning, Afternoon, and Night."
                 }
               },
               "required": [],
               "additionalProperties": false
             }
           },
-          "department": {
+          "employeeName": {
             "type": [
               "null",
               "string"
             ]
           },
           "employeeId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "department": {
             "type": [
               "null",
               "string"
@@ -89,12 +95,6 @@
       ]
     },
     "title": {
-      "type": [
-        "null",
-        "string"
-      ]
-    },
-    "facility": {
       "type": [
         "null",
         "string"

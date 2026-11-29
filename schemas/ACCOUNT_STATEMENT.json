@@ -4,50 +4,6 @@
     "object"
   ],
   "properties": {
-    "tableData": {
-      "type": [
-        "array",
-        "null"
-      ],
-      "items": {
-        "type": [
-          "null",
-          "object"
-        ],
-        "properties": {
-          "assetClass": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "ytdPriceChange": {
-            "type": [
-              "null",
-              "number"
-            ]
-          },
-          "etfName": {
-            "type": [
-              "null",
-              "string"
-            ]
-          }
-        },
-        "required": [],
-        "additionalProperties": false
-      }
-    },
-    "accountInfo": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "description": "Summary of account settings and investment elections",
-      "properties": {},
-      "required": [],
-      "additionalProperties": false
-    },
     "portfolioSummary": {
       "type": [
         "null",
@@ -67,19 +23,19 @@
               "object"
             ],
             "properties": {
-              "yearToDate": {
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "description": "Amount recorded year to date"
-              },
               "description": {
                 "type": [
                   "null",
                   "string"
                 ],
                 "description": "Description of the change"
+              },
+              "yearToDate": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Amount recorded year to date"
               },
               "currentPeriod": {
                 "type": [
@@ -92,6 +48,13 @@
             "required": [],
             "additionalProperties": false
           }
+        },
+        "currentPeriodEndingBalance": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "The current ending balance of the portfolio"
         },
         "currentPeriodBeginningBalance": {
           "type": [
@@ -111,6 +74,45 @@
       "required": [],
       "additionalProperties": false
     },
+    "clientServices": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Client representative",
+      "properties": {
+        "consultantName": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Full name of the client representative"
+        },
+        "consultantId": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Client representative id"
+        },
+        "contactInfo": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Phone number of the client representative"
+        },
+        "address": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Full address of the client representative"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
     "institution": {
       "type": [
         "null",
@@ -118,15 +120,55 @@
       ],
       "description": "Name of the financial institution"
     },
-    "clientServices": {
+    "accountInfo": {
       "type": [
         "null",
         "object"
       ],
-      "description": "Client representative",
+      "description": "Summary of account settings and investment elections",
       "properties": {},
       "required": [],
       "additionalProperties": false
+    },
+    "tableData": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "oneDayChange": {
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "ytdPriceChange": {
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "etfName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "assetClass": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
     }
   },
   "required": [],

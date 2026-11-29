@@ -4,7 +4,85 @@
     "object"
   ],
   "properties": {
-    "lessor": {
+    "premises": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "squareFeet": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "spaceType": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "enum": [
+            "Office Space",
+            "Retail Space",
+            "Warehouse",
+            "Industrial Space",
+            null
+          ]
+        },
+        "streetAddress": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "lease": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "endDate": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "End date of the lease, formatted as YYYY-MM-DD"
+        },
+        "startDate": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Start date of the lease, formatted as YYYY-MM-DD"
+        },
+        "months": {
+          "type": [
+            "null",
+            "number"
+          ]
+        },
+        "years": {
+          "type": [
+            "null",
+            "number"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "date": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Date of the lease, formatted as YYYY-MM-DD"
+    },
+    "lessee": {
       "type": [
         "null",
         "object"
@@ -32,50 +110,7 @@
       "required": [],
       "additionalProperties": false
     },
-    "date": {
-      "type": [
-        "null",
-        "string"
-      ],
-      "description": "Date of the lease, formatted as YYYY-MM-DD"
-    },
-    "lease": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "properties": {
-        "endDate": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "End date of the lease, formatted as YYYY-MM-DD"
-        },
-        "months": {
-          "type": [
-            "null",
-            "number"
-          ]
-        },
-        "startDate": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Start date of the lease, formatted as YYYY-MM-DD"
-        },
-        "years": {
-          "type": [
-            "null",
-            "number"
-          ]
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
-    "lessee": {
+    "lessor": {
       "type": [
         "null",
         "object"
@@ -109,51 +144,16 @@
         "object"
       ],
       "properties": {
-        "securityDeposit": {
-          "type": [
-            "null",
-            "number"
-          ]
-        },
         "monthlyAmount": {
           "type": [
             "null",
             "number"
           ]
-        }
-      },
-      "required": [],
-      "additionalProperties": false
-    },
-    "premises": {
-      "type": [
-        "null",
-        "object"
-      ],
-      "properties": {
-        "streetAddress": {
-          "type": [
-            "null",
-            "string"
-          ]
         },
-        "spaceType": {
+        "securityDeposit": {
           "type": [
             "null",
-            "string"
-          ],
-          "enum": [
-            "Office Space",
-            "Retail Space",
-            "Warehouse",
-            "Industrial Space",
-            null
-          ]
-        },
-        "squareFeet": {
-          "type": [
-            "null",
-            "string"
+            "number"
           ]
         }
       },

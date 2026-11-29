@@ -4,13 +4,6 @@
     "object"
   ],
   "properties": {
-    "pageNumber": {
-      "type": [
-        "null",
-        "number"
-      ],
-      "description": "The current page number of the glossary"
-    },
     "glossarySections": {
       "type": [
         "array",
@@ -22,6 +15,13 @@
           "object"
         ],
         "properties": {
+          "letter": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The letter heading for this section"
+          },
           "terms": {
             "type": [
               "array",
@@ -44,13 +44,6 @@
               "required": [],
               "additionalProperties": false
             }
-          },
-          "letter": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The letter heading for this section"
           }
         },
         "required": [],
@@ -85,6 +78,13 @@
         "null",
         "string"
       ]
+    },
+    "pageNumber": {
+      "type": [
+        "null",
+        "number"
+      ],
+      "description": "The current page number of the glossary"
     }
   },
   "required": [],

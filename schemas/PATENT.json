@@ -11,13 +11,6 @@
       ],
       "description": "IPC classification (section, class, and subclass). Example: B01F. Include only the first 4 characters."
     },
-    "patentNumber": {
-      "type": [
-        "null",
-        "number"
-      ],
-      "description": "Current patent number"
-    },
     "latestPatent": {
       "type": [
         "null",
@@ -31,6 +24,13 @@
             "string"
           ],
           "description": "Name associated with the referenced patent"
+        },
+        "date": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Month and year of the patent (ex: 2/1975)"
         },
         "patentNumber": {
           "type": [
@@ -53,17 +53,17 @@
             "D",
             null
           ]
-        },
-        "date": {
-          "type": [
-            "null",
-            "string"
-          ],
-          "description": "Month and year of the patent (ex: 2/1975)"
         }
       },
       "required": [],
       "additionalProperties": false
+    },
+    "patentNumber": {
+      "type": [
+        "null",
+        "number"
+      ],
+      "description": "Current patent number"
     },
     "patentStatus": {
       "type": [

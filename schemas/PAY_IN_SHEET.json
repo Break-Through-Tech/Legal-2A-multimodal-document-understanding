@@ -4,13 +4,13 @@
     "object"
   ],
   "properties": {
-    "date": {
+    "manager": {
       "type": [
         "null",
         "string"
       ]
     },
-    "manager": {
+    "date": {
       "type": [
         "null",
         "string"
@@ -39,24 +39,12 @@
           "object"
         ],
         "properties": {
-          "consultantName": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "sfmCode": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "total": {
+          "sales": {
             "type": [
               "null",
               "number"
             ],
-            "description": "BB Total"
+            "description": "BB Sales"
           },
           "puerReturns": {
             "type": [
@@ -72,11 +60,51 @@
             ],
             "description": "Puer Sales"
           },
+          "returns": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "BB Returns"
+          },
+          "consultantName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
           "idNumber": {
             "type": [
               "null",
               "string"
             ]
+          },
+          "total": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "BB Total"
+          },
+          "puerTotal": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Puer Total"
+          },
+          "sfmCode": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "grandTotal": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Grand Total"
           }
         },
         "required": [],

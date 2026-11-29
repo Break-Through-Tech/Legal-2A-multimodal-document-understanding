@@ -4,12 +4,12 @@
     "object"
   ],
   "properties": {
-    "dipsSpreads": {
+    "wraps": {
       "type": [
         "array",
         "null"
       ],
-      "description": "List of the menu items and nutrition facts in the Dips + Spreads category",
+      "description": "List of the menu items and nutrition facts in the Wraps category",
       "items": {
         "type": [
           "null",
@@ -23,7 +23,25 @@
               "string"
             ],
             "description": "Name of the menu item"
-          },
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "dipsSpreads": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "List of the menu items and nutrition facts in the Dips + Spreads category",
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "description": "Information on menu item and its nutrition",
+        "properties": {
           "nutritionalFacts": {
             "type": [
               "null",
@@ -33,6 +51,48 @@
             "properties": {},
             "required": [],
             "additionalProperties": false
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the menu item"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "salads": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "List of the menu items and nutrition facts in the Salads category",
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "description": "Information on menu item and its nutrition",
+        "properties": {
+          "nutritionalFacts": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "description": "Nutrition facts for the menu item",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the menu item"
           }
         },
         "required": [],
@@ -52,13 +112,6 @@
         ],
         "description": "Information on menu item and its nutrition",
         "properties": {
-          "name": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Name of the menu item"
-          },
           "nutritionalFacts": {
             "type": [
               "null",
@@ -83,11 +136,25 @@
             },
             "required": [],
             "additionalProperties": false
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the menu item"
           }
         },
         "required": [],
         "additionalProperties": false
       }
+    },
+    "restaurant": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Name of the restaurant offering the menu items"
     },
     "drinks": {
       "type": [
@@ -101,7 +168,25 @@
           "object"
         ],
         "description": "Information on menu item and its nutrition",
-        "properties": {},
+        "properties": {
+          "nutritionalFacts": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "description": "Nutrition facts for the menu item",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the menu item"
+          }
+        },
         "required": [],
         "additionalProperties": false
       }
@@ -118,7 +203,25 @@
           "object"
         ],
         "description": "Information on menu item and its nutrition",
-        "properties": {},
+        "properties": {
+          "nutritionalFacts": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "description": "Nutrition facts for the menu item",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the menu item"
+          }
+        },
         "required": [],
         "additionalProperties": false
       }
