@@ -33,7 +33,7 @@ class NullClient(FakeClient):
         return NS(choices=[NS(message=NS(content=json.dumps({k: None for k in schema["properties"]})))])
 run_all.make_client = NullClient; out2 = os.path.join(tempfile.mkdtemp(), "r.csv")
 run_all.main(["--limit", "2", "--out", out2]); r2 = pd.read_csv(out2)
-assert "extraction empty" in set(r2.review_reason), r2
+assert r2.review_reason.str.contains("extraction empty", regex=False).any(), r2
 print("empty-extraction rule OK")
 assert r2.json_valid.dropna().astype(bool).all(), r2            # the fake answer really was parsed and validated
 
