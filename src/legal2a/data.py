@@ -10,8 +10,8 @@ import pandas as pd
 from legal2a import config
 
 HOW_TO_GET_EMBEDDINGS = (
-    "Put split.csv, ids.npy and the siglip*.npy files in data/embeddings/ "
-    "(copy them from the benchmark download folders, or make them with notebooks/01_siglip_embeddings.ipynb)."
+    "Put split.csv, ids.npy and siglip_rot4.npy in data/embeddings/ "
+    "(see 'Get the data and embeddings' in README.md)."
 )
 
 
