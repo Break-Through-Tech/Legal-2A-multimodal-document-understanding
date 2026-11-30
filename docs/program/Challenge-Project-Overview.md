@@ -86,7 +86,7 @@ Use these milestones to guide your work. Your team should maintain a GitHub Proj
 | **License** | MIT |
 | **Split** | A single `test` split of 1,000 rows |
 
-See [`data/README.md`](data/README.md) for a loader script and setup notes.
+See [`data/README.md`](../../data/README.md) for a loader script and setup notes.
 
 ### Columns
 
@@ -234,7 +234,7 @@ The resources below are enough to start productively without overloading the fir
 ## 🚀 Getting Started
 
 1. Read this overview and list your open questions before our first meeting.
-2. Load the dataset using [`data/README.md`](data/README.md) and look at twenty documents before writing any modeling code. Pay attention to how similar the legal types look to each other.
+2. Load the dataset using [`data/README.md`](../../data/README.md) and look at twenty documents before writing any modeling code. Pay attention to how similar the legal types look to each other.
 3. Parse `metadata` into real columns and reproduce the class counts above. If your numbers differ, say so.
 4. Decide and document which document types are in scope.
 5. Create your GitHub Projects board and open initial issues for data loading, EDA, the evaluation harness, and baselines.
