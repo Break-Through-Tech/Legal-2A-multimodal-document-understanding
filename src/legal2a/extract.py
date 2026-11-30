@@ -141,7 +141,7 @@ def call_llm(client, deadline: float | None = None, **request: Any):
                 raise
             print(f"  rate limited, waiting {min(wait, 90):.0f}s (attempt {attempt + 1}/6)")
             time.sleep(min(wait, 90))
-    raise RuntimeError("still rate limited after 6 tries")
+    raise RuntimeError("still rate limited after 6 tries (429)")
 
 
 def _result(data: Any, errors: list[str], raw: str, truncated: bool, unreadable: bool) -> dict:

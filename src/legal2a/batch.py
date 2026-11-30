@@ -1,6 +1,7 @@
 """Run classification and extraction over a split and write one row per page.
 
 The CSV is saved after every page, and a re-run skips pages that are already in it.
+A page that stays rate limited is not saved, so the next run tries it again.
 """
 
 import argparse
@@ -19,8 +20,8 @@ from legal2a.scoring import field_accuracy
 REASONS = ("low confidence", "predicted Unknown", NO_STRUCTURE, CUT_OFF, UNREADABLE, INVALID, "extraction empty")
 
 
-def process(page: dict, document_id: int, split: str, label: str, client) -> dict:
-    """One page -> one result row. client=None skips extraction."""
+def process(page: dict, document_id: int, split: str, label: str, client) -> dict | None:
+    """One page -> one result row, or None if the rate limit stopped it. client=None skips extraction."""
     prediction = predict(page["image"])
     row = dict(
         id=document_id,
@@ -45,6 +46,8 @@ def process(page: dict, document_id: int, split: str, label: str, client) -> dic
                 field_accuracy=field_accuracy(extraction["data"], truth),
             )
         except Exception as error:  # keep going; counts as an empty extraction
+            if llm.is_rate_limit(error):
+                return None
             extraction = dict(filled=0.0)
             row.update(json_valid=False, filled=0.0)
             print("  extraction failed:", type(error).__name__)
@@ -93,12 +96,18 @@ def main(argv: list[str] | None = None) -> None:
         rows = table.to_dict("records")
         for n, (_, page) in enumerate(pages.iterrows(), 1):
             row = process(ds[int(page["id"])], page["id"], args.split, page["label"], client)
+            if row is None:
+                print(f"{n}/{len(pages)} id {page['id']}: rate limited, not saved (run again later)")
+                continue
             rows.append(row)
             pd.DataFrame(rows).to_csv(out, index=False)  # save after every page
             shown = ("id", "true", "predicted", "confidence", "review_reason", "json_valid", "field_accuracy")
             print(f"{n}/{len(pages)}", {k: row[k] for k in shown})
         table = pd.DataFrame(rows)
-    summary(table)
+    if len(table):
+        summary(table)
+    else:
+        print("no pages saved")
 
 
 if __name__ == "__main__":

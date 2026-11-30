@@ -1,5 +1,7 @@
 """The batch run and the extraction test, with a made-up dataset and a stand-in model."""
 
+from pathlib import Path
+
 import pandas as pd
 import pytest
 from PIL import Image
@@ -82,6 +84,16 @@ def test_failed_call_does_not_stop_the_run(dataset, model):
     model(ValueError("boom"))
     table = run("--limit", "2")
     assert len(table) == 2 and table.review_reason[0] == "extraction empty" and not table.json_valid[0]
+
+
+def test_rate_limited_page_is_left_for_the_next_run(dataset, model, clock, capsys):
+    model(RuntimeError("Error code: 429"))
+    batch.main(["--limit", "1"])
+    assert not Path(config.RESULTS).exists() and "not saved" in capsys.readouterr().out
+    model(GOOD, *[RuntimeError("Error code: 429")] * 6, GOOD)  # the second page stays limited for all 6 tries
+    assert run("--limit", "4").id.tolist() == [0, 2, 3]
+    model(GOOD)
+    assert sorted(run().id) == [0, 1, 2, 3, 4]
 
 
 def test_no_extract_needs_no_api_key(dataset, capsys):
