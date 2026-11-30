@@ -76,8 +76,39 @@ assert y.needs_review.all() and y.review_reason.str.contains(NO_STRUCTURE, regex
 print("free-form rule OK")
 
 # provider errors become one short sentence
+import extract_grok as llm
 from extract_grok import short_error
-for msg, code in (("Error code: 429 - rate limit", "429"), ("still rate limited after 6 tries", "429"), ("Error code: 413 - request too large", "413"),
-                  ("Request is still too large at the smallest size.", "413")):
-    out_msg = short_error(RuntimeError(msg)); assert code in out_msg and "\n" not in out_msg, (msg, out_msg)
+for msg in ("Error code: 413 - request too large", "Request is still too large at the smallest size."):
+    assert "413" in short_error(RuntimeError(msg)), msg
+assert short_error(RuntimeError("still rate limited after 6 tries")) == "Rate limit reached, try again in a few minutes."
 print("short error messages OK")
+
+# rate limit: an interactive call (max_wait) gives up within 60 s; a batch call keeps retrying. A fake clock, no real waiting.
+clock, slept, calls = [0.0], [], []
+def fake_sleep(s): slept.append(s); clock[0] += s
+llm.time = NS(monotonic=lambda: clock[0], sleep=fake_sleep)
+def limited(msg):
+    class Limited(FakeClient):
+        def create(self, **kw): calls.append(1); raise RuntimeError(msg)
+    return Limited()
+def run_limited(msg, **kw):
+    slept.clear(); calls.clear()
+    try: extract(page, schema, limited(msg), model="fake", **kw)
+    except Exception as ex: return short_error(ex)
+    raise AssertionError("expected a rate-limit error")
+
+long_wait = "Error code: 429 - tokens per day: Used 199413. Please try again in 12m1.5s."
+assert run_limited(long_wait, max_wait=60) == "Rate limit reached, try again in about 13 minutes."
+assert slept == [] and len(calls) == 1, (slept, calls)
+assert run_limited("Error code: 429 - Please try again in 1h2m3s.", max_wait=60).endswith("about 63 minutes.")
+assert run_limited("Error code: 429 - Please try again in 25s.", max_wait=60).endswith("about 1 minute.")
+assert slept == [26, 26], slept
+run_limited("Error code: 429", max_wait=60); assert sum(slept) <= 60, slept
+run_limited(long_wait); assert len(calls) == 6 and slept == [90] * 6, (calls, slept)
+
+seen = {}
+llm.make_client = lambda **options: (seen.update(options), limited(long_wait))[1]
+try: extract(page, schema, model="fake", max_wait=60)
+except RuntimeError: pass
+assert seen == dict(max_retries=0, timeout=60), seen
+print("rate-limit cap OK")

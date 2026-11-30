@@ -2,7 +2,7 @@
 Set in .env:  LLM_API_KEY=gsk_...   LLM_MODEL=<vision model id>   LLM_BASE_URL (optional, default Groq)
 (Old names XAI_API_KEY / GROQ_API_KEY / GROK_MODEL / XAI_BASE_URL still work.)
 """
-import os, io, re, json, base64, time
+import os, io, re, json, math, base64, time
 from dotenv import load_dotenv
 load_dotenv()
 from jsonschema import Draft7Validator
@@ -10,11 +10,11 @@ from jsonschema import Draft7Validator
 SYSTEM = ("You extract data from a document image into JSON. Return ONLY one JSON object that follows the given schema. "
           "Use only fields in the schema. If a field is not visible in the document, use null. Never invent values.")
 
-def make_client():
+def make_client(**options):
     from openai import OpenAI
     key = os.environ.get("LLM_API_KEY") or os.environ.get("GROQ_API_KEY") or os.environ["XAI_API_KEY"]
     base = os.environ.get("LLM_BASE_URL") or os.environ.get("XAI_BASE_URL") or "https://api.groq.com/openai/v1"
-    return OpenAI(api_key=key, base_url=base)
+    return OpenAI(api_key=key, base_url=base, **options)
 
 def image_to_data_url(img, max_side=2000):
     img = img.convert("RGB")
@@ -56,31 +56,53 @@ def compact_schema(node, keep_desc=True):
 # (keep descriptions?, longest image side). We start at the first level and move down only if the provider says "request too large".
 LEVELS = [(True, 1600), (False, 1400), (False, 1000), (False, 700)]
 
+def is_rate_limit(e):
+    status = getattr(e, "status_code", None)
+    if status is not None: return status == 429
+    return "429" in str(e) or "RateLimit" in type(e).__name__
+
 def too_large(e):
-    s = str(e).lower()
-    return "413" in s or "request too large" in s
+    status = getattr(e, "status_code", None)
+    if status is not None: return status == 413
+    s = str(e).lower()      # a rate-limit message can contain the digits 413 in its token counts
+    return not is_rate_limit(e) and ("413" in s or "request too large" in s)
+
+def retry_after(e):
+    """Seconds the provider asks us to wait ('try again in 1h2m3.5s'), or None."""
+    m = re.search(r"try again in ((?:[\d.]+\s*(?:ms|h|m|s))+)", str(e))
+    if not m: return None
+    unit = {"ms": .001, "s": 1, "m": 60, "h": 3600}
+    return sum(float(n) * unit[u] for n, u in re.findall(r"([\d.]+)\s*(ms|h|m|s)", m.group(1)))
 
 def short_error(e):
     """One plain sentence about a failed model call, for people (no traceback)."""
-    s = str(e).lower()
-    if too_large(e) or "too large" in s: return "This page is too large for the model's request limit (413)."
-    if "429" in s or "rate limit" in s: return "The model's rate limit was reached (429); wait a minute and try again."
+    if too_large(e) or "request is still too large" in str(e).lower():
+        return "This page is too large for the model's request limit (413)."
+    if is_rate_limit(e) or "rate limit" in str(e).lower():
+        wait = retry_after(e)
+        if wait is None: return "Rate limit reached, try again in a few minutes."
+        n = max(1, math.ceil(wait / 60))
+        return f"Rate limit reached, try again in about {n} minute{'s' if n > 1 else ''}."
     return f"The extraction call failed ({type(e).__name__})."
 
-def call_llm(client, **kw):
-    """Chat call that waits and retries when the provider says 'rate limit' (429)."""
+def call_llm(client, deadline=None, **kw):
+    """Chat call that waits and retries on a rate limit (429). With a deadline, a wait that would pass it raises at once."""
     for attempt in range(6):
         try:
             return client.chat.completions.create(**kw)
         except Exception as e:
-            if "429" not in str(e) and "RateLimit" not in type(e).__name__: raise
-            m = re.search(r"try again in ([\d.]+)\s*(ms|s|m)", str(e))
-            wait = (float(m.group(1)) * {"ms": .001, "s": 1, "m": 60}[m.group(2)] + 1) if m else 20 * (attempt + 1)
-            print(f"  rate limited, waiting {wait:.0f}s (attempt {attempt + 1}/6)"); time.sleep(min(wait, 90))
+            if not is_rate_limit(e): raise
+            asked = retry_after(e)
+            wait = asked + 1 if asked is not None else 20 * (attempt + 1)
+            if deadline is not None and time.monotonic() + wait > deadline: raise
+            print(f"  rate limited, waiting {min(wait, 90):.0f}s (attempt {attempt + 1}/6)"); time.sleep(min(wait, 90))
     raise RuntimeError("still rate limited after 6 tries")
 
-def extract(img, schema, client=None, model=None, retries=1):
-    client = client or make_client(); model = model or os.environ.get("LLM_MODEL") or os.environ["GROK_MODEL"]
+def extract(img, schema, client=None, model=None, retries=1, max_wait=None):
+    """max_wait: for interactive use, the most seconds to spend waiting on rate limits (None = keep retrying, for batch runs)."""
+    deadline = None if max_wait is None else time.monotonic() + max_wait
+    # with a limit, switch off the library's own silent retries and cap each request too
+    client = client or make_client(**({} if max_wait is None else dict(max_retries=0, timeout=max_wait))); model = model or os.environ.get("LLM_MODEL") or os.environ["GROK_MODEL"]
     validator = Draft7Validator(schema)
     level = 0
     def base_msgs():
@@ -94,7 +116,7 @@ def extract(img, schema, client=None, model=None, retries=1):
     for attempt in range(retries + 1):
         while True:
             try:
-                resp = call_llm(client, model=model, messages=msgs + history, temperature=0, response_format={"type": "json_object"},
+                resp = call_llm(client, deadline, model=model, messages=msgs + history, temperature=0, response_format={"type": "json_object"},
                                 max_tokens=int(os.environ.get("LLM_MAX_TOKENS", 900)))
                 break
             except Exception as ex:

@@ -6,6 +6,8 @@ from PIL import Image
 from pipeline import predict, review_reasons, freeform_classes
 from extract_grok import extract, short_error
 
+MAX_WAIT = 60   # seconds the page will wait on a rate limit before giving up
+
 st.title("Document intake")
 f = st.file_uploader("Scanned document", type=["png", "jpg", "jpeg", "tif", "tiff"])
 if f:
@@ -19,7 +21,7 @@ if f:
     else:
         try:
             with st.spinner("Extracting..."):
-                e = extract(img, json.loads(Path(f"schemas/{p['type']}.json").read_text()))
+                e = extract(img, json.loads(Path(f"schemas/{p['type']}.json").read_text()), max_wait=MAX_WAIT)
         except Exception as ex:
             failure = short_error(ex)
     if e:
