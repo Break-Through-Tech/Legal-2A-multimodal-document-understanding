@@ -27,3 +27,9 @@ extend-exclude = ["ah-clustering-experiment", "notebooks", "data", "legal_idp-*"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# live tests need the real data, model or an API key: run them with  pytest -m live
+addopts = "-m 'not live' --strict-markers"
+markers = ["live: needs the real embeddings, dataset, SigLIP model or an API key"]
