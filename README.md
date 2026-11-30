@@ -130,23 +130,31 @@ Thank your Challenge Advisor, host company representatives, TA, and others who s
 
 Scanned image → predicted type (18 types + `Unknown` = out of scope) → human-review flag → extracted, schema-validated JSON.
 Model: SigLIP `google/siglip-base-patch16-224` embeddings + logistic regression, with test-time rotation (0/90/180/270, most confident angle wins).
-Data: HuggingFace `getomni-ai/ocr-benchmark` (1000 images, downloaded on first use).
+Data: a 1,000-page business-document benchmark on Hugging Face, downloaded on first use (its ID is in `src/legal2a/config.py`).
 
-## Run (WSL, `.venv` active, `pip install -r requirements.txt`)
-Put `split.csv ids.npy labels.csv siglip_siglip-base-patch16-224.npy siglip_rot4.npy` in `data/embeddings/` (gitignored).
+## Run (WSL or Linux, Python 3.12)
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt && pip install -e .
+cp .env.example .env        # then put your LLM_API_KEY in .env
+```
+Put `split.csv ids.npy siglip_siglip-base-patch16-224.npy siglip_rot4.npy` in `data/embeddings/` (gitignored).
 
 | Step | Command |
 |---|---|
-| 1. Train classifier + flag table | `python classify_and_flag.py data/embeddings` → `outputs/classifier.joblib`, `outputs/predictions.csv` |
-| 2. Embed an image (self-check vs cache) | `python embed.py` |
-| 3. Predict (self-check vs predictions.csv) | `python pipeline.py` |
-| 4a. Build per-class schemas | `python build_schemas.py data/embeddings` → `schemas/<CLASS>.json` |
-| 4b. Try extraction (live LLM) | `python test_extraction.py data/embeddings --per-class 3` |
-| 5. Split → `results.csv` | `python run_all.py [--split test] [--limit N] [--no-extract]`; saved after every document, re-runs skip finished ids (Groq free tier is rate-limited: use `--limit`) |
-| 5b. Offline test (fake LLM) | `python test_run_all.py` |
-| 6. Demo UI | `streamlit run app.py` |
+| 1. Train classifier + flag table | `python -m legal2a classify` → `outputs/classifier.joblib`, `outputs/predictions.csv` |
+| 2. Embedding self-check vs cache | `python -m legal2a embed` |
+| 3. Prediction self-check vs predictions.csv | `python -m legal2a predict-check` |
+| 4a. Build per-class schemas | `python -m legal2a build-schemas` → `schemas/<CLASS>.json` |
+| 4b. Try extraction (live model) | `python -m legal2a test-extraction --per-class 3` |
+| 4c. One image | `python -m legal2a extract path/to/page.png` |
+| 5. Split → `results.csv` | `python -m legal2a run [--split test] [--limit N] [--no-extract]`; saved after every page, re-runs skip finished ids (the free tier is rate-limited: use `--limit`) |
+| 5b. Offline test (fake model) | `python tests/test_run.py` |
+| 6. Web app | `python -m legal2a app` |
 
-Extraction uses a vision LLM through an OpenAI-compatible API (Groq by default, `extract_grok.py`). Put `LLM_API_KEY` and `LLM_MODEL` in `.env` (gitignored; never commit).
+The old commands `python classify_and_flag.py data/embeddings` and `python run_all.py` still work for one release.
+
+Extraction uses a vision model through an OpenAI-compatible API (Groq by default). Settings and paths are in `src/legal2a/config.py`; never commit `.env`.
 
 ## Results (test split, 150 docs)
 | Metric | Value | Note |
@@ -155,10 +163,10 @@ Extraction uses a vision LLM through an OpenAI-compatible API (Groq by default, 
 | Sent to human review | 9.3% (14/150) | all 11 `Unknown` docs caught; 3 in-scope low-confidence |
 | C = 100 | – | **TODO tune** |
 | Review threshold = 0.70 | – | **TODO tune** |
-| JSON validity rate | not run yet | run `run_all.py` with the real LLM |
+| JSON validity rate | not run yet | run `python -m legal2a run` with the real model |
 | Mean field accuracy | not run yet | same |
 
 ## Notes
-- Dataset schemas are per document; `build_schemas.py` merges them into one schema per class (`schemas/`), used by `run_all.py` and the app. `Unknown` has no schema and goes straight to human review.
+- Dataset schemas are per document; `build-schemas` merges them into one schema per class (`schemas/`), used by `run` and the app. `Unknown` has no schema and goes straight to human review.
 - Review reasons: low confidence (< 0.70), predicted Unknown, extraction empty (filled ratio < 0.30).
 - Deferred work: see `TODO.md`.

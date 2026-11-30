@@ -1,49 +1,39 @@
-# Dataset files — pulled with data/load_data.py, never committed
-data/raw/
-data/labels.csv
-*.parquet
-*.arrow
-
-# Cached embeddings (these get large — ~260 MB per model)
-*.npy
-*.npz
-embeddings/
-cache/
-
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-env/
-*.egg-info/
-
-# Notebooks
-.ipynb_checkpoints/
-
-# Environment / secrets — never commit API keys or tokens
+# Secrets: never commit API keys or tokens
 .env
 .env.*
+!.env.example
 
-# OS
-.DS_Store
-Thumbs.db
-
-# Legal 2A additions
-results/embeddings/**/*.npy
+# Data, downloads and anything produced by running the code
+data/raw/
+data/labels.csv
+data/embeddings/
+embeddings/
+cache/
+outputs/
+results.csv
+test_docs/
+legal_idp-*/
+*_bench-*/
+*.parquet
+*.arrow
+*.npy
+*.npz
 results/embeddings/**/*.pt
 results/embeddings/**/*.pkl
 *.ckpt
 *.pth
+
+# Python and notebooks
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
 .ipynb_checkpoints/
 
-# Pipeline v1
-data/embeddings/
-outputs/
-legal_idp-*/
-ocr_bench-*/
-.venv/
-
-.env
+# OS
+.DS_Store
+Thumbs.db
