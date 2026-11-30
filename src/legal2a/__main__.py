@@ -33,7 +33,9 @@ def main(argv: list[str] | None = None) -> int:
         module = COMMANDS[name][0]
         if module is None:
             config.require(config.APP, "Run this from a full copy of the repository.")
-            return subprocess.call([sys.executable, "-m", "streamlit", "run", str(config.APP), *rest])
+            # the file watcher walks every transformers module and prints thousands of harmless import errors
+            options = ["--server.fileWatcherType=none", *rest]
+            return subprocess.call([sys.executable, "-m", "streamlit", "run", str(config.APP), *options])
         importlib.import_module(f"legal2a.{module}").main(
             rest
         )  # imported here so each command loads only what it needs

@@ -1,6 +1,7 @@
 """The web app's screen, driven without a browser, with a stand-in classifier and model."""
 
 import io
+import subprocess
 
 import pytest
 import streamlit
@@ -70,3 +71,12 @@ def test_missing_classifier_says_what_to_run(monkeypatch, page):
     monkeypatch.setattr(streamlit, "file_uploader", lambda *args, **kwargs: upload)
     app = AppTest.from_file(APP, default_timeout=30).run()
     assert not app.exception and "python -m legal2a classify" in app.error[0].value
+
+
+def test_app_command_turns_off_the_file_watcher(monkeypatch):
+    from legal2a.__main__ import main as cli
+
+    started = []
+    monkeypatch.setattr(subprocess, "call", lambda command: started.append(command) or 0)
+    assert cli(["app", "--server.port", "9000"]) == 0
+    assert started[0][3:] == ["run", APP, "--server.fileWatcherType=none", "--server.port", "9000"]
