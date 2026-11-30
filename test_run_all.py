@@ -4,7 +4,7 @@ from types import SimpleNamespace as NS
 import pandas as pd, run_all
 from PIL import Image
 from extract_grok import extract
-from pipeline import review_reasons, CUT_OFF, NO_STRUCTURE
+from pipeline import review_reasons, CUT_OFF, UNREADABLE, NO_STRUCTURE
 
 def prompt_schema(kw):
     return json.loads(kw["messages"][1]["content"][0]["text"].split("Schema:\n", 1)[1])
@@ -47,8 +47,15 @@ page = Image.new("RGB", (100, 100), "white"); schema = {"type": "object", "prope
 ok_doc = dict(type="PAY_IN_SHEET", needs_review=False)
 e = extract(page, schema, cut_client('{"title": "x"}', "length")(), model="fake")
 assert e["valid"] and e["truncated"] and review_reasons(ok_doc, e) == [CUT_OFF], e
-e = extract(page, schema, cut_client('{"title": "x', "stop")(), model="fake")          # cut mid-way, does not parse
-assert e["truncated"] and CUT_OFF in review_reasons(ok_doc, e), e
+for bad in ('{"title": "x', "I cannot read this page.", "", "[1, 2]", '{"title": "x"} and {"ti'):   # not a cut-off: the API said "stop"
+    e = extract(page, schema, cut_client(bad, "stop")(), model="fake")
+    reasons = review_reasons(ok_doc, e)
+    assert e["unreadable"] and not e["truncated"] and UNREADABLE in reasons and CUT_OFF not in reasons, (bad, e)
+
+class Rejected(FakeClient):
+    def create(self, **kw): raise RuntimeError("Error code: 400 - {'code': 'json_validate_failed'}")
+e = extract(page, schema, Rejected(), model="fake")
+assert review_reasons(ok_doc, e) == [UNREADABLE, "extraction empty"], e
 e = extract(page, schema, cut_client('{"title": "x"}', "stop")(), model="fake")
 assert not e["truncated"] and review_reasons(ok_doc, e) == [], e
 

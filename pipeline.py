@@ -8,6 +8,7 @@ _art = None
 
 EMPTY = 0.30   # filled ratio below this -> human review
 CUT_OFF = "output cut off - table may be incomplete"
+UNREADABLE = "model answer could not be read"
 NO_STRUCTURE = "no fixed structure for this document type"
 
 def freeform_classes():
@@ -20,6 +21,7 @@ def review_reasons(p, e=None):
     if p["type"] in freeform_classes(): reasons.append(NO_STRUCTURE)
     if e:
         if e.get("truncated"): reasons.append(CUT_OFF)
+        if e.get("unreadable"): reasons.append(UNREADABLE)
         if e["filled"] < EMPTY: reasons.append("extraction empty")
     return reasons
 
