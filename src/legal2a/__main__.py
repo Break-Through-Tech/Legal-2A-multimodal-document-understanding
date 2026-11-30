@@ -34,7 +34,8 @@ def main(argv: list[str] | None = None) -> int:
         if module is None:
             config.require(config.APP, "Run this from a full copy of the repository.")
             # the file watcher walks every transformers module and prints thousands of harmless import errors
-            options = ["--server.fileWatcherType=none", *rest]
+            # this computer only: others on the network must not reach your uploads or spend your API quota
+            options = ["--server.address=127.0.0.1", "--server.fileWatcherType=none", *rest]
             return subprocess.call([sys.executable, "-m", "streamlit", "run", str(config.APP), *options])
         importlib.import_module(f"legal2a.{module}").main(
             rest

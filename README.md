@@ -83,7 +83,7 @@ python -m legal2a run --split test --limit 20     # many pages -> results.csv
 | `classify` | Train the classifier, write `outputs/classifier.joblib` and `outputs/predictions.csv` |
 | `run` | Classify and extract a split, one CSV row per page. Saved after every page; a re-run skips finished pages and retries rate-limited ones. `--no-extract` needs no key |
 | `extract` | Classify one image and extract its fields |
-| `app` | Start the web app |
+| `app` | Start the web app, reachable from this computer only |
 | `build-schemas` | Rebuild `schemas/` from the training pages |
 | `test-extraction` | Score extraction on a few pages per class (live model calls) |
 | `inspect data/embeddings ID` | Show one page's answer key next to the model's answer (one live call) |

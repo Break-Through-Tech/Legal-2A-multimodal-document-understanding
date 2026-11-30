@@ -73,10 +73,11 @@ def test_missing_classifier_says_what_to_run(monkeypatch, page):
     assert not app.exception and "python -m legal2a classify" in app.error[0].value
 
 
-def test_app_command_turns_off_the_file_watcher(monkeypatch):
+def test_app_command_binds_to_localhost_and_turns_off_the_file_watcher(monkeypatch):
     from legal2a.__main__ import main as cli
 
     started = []
     monkeypatch.setattr(subprocess, "call", lambda command: started.append(command) or 0)
     assert cli(["app", "--server.port", "9000"]) == 0
-    assert started[0][3:] == ["run", APP, "--server.fileWatcherType=none", "--server.port", "9000"]
+    options = ["--server.address=127.0.0.1", "--server.fileWatcherType=none", "--server.port", "9000"]
+    assert started[0][3:] == ["run", APP, *options]
