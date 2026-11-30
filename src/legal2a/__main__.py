@@ -34,7 +34,9 @@ def main(argv: list[str] | None = None) -> int:
         if module is None:
             config.require(config.APP, "Run this from a full copy of the repository.")
             return subprocess.call([sys.executable, "-m", "streamlit", "run", str(config.APP), *rest])
-        importlib.import_module(f"legal2a.{module}").main(rest)  # imported here so each command loads only what it needs
+        importlib.import_module(f"legal2a.{module}").main(
+            rest
+        )  # imported here so each command loads only what it needs
     except config.SetupError as error:
         print(f"error: {error}", file=sys.stderr)
         return 1

@@ -65,15 +65,10 @@ def main(argv: list[str] | None = None) -> None:
     scored = table[~table.cls.isin(free)]
     print("\nFREE-FORM classes (no shared structure -> always human review, not scored):", sorted(free) or "none")
     print(
-        "OVERALL on scored classes: valid %.0f%% | coverage %.2f | accuracy on schema fields %.2f | "
-        "recall on schema fields %.2f | accuracy on ALL key values %.2f"
-        % (
-            100 * scored.valid.mean(),
-            scored.coverage.mean(),
-            scored.acc_in.mean(),
-            scored.recall_in.mean(),
-            scored.field_acc.mean(),
-        )
+        f"OVERALL on scored classes: valid {100 * scored.valid.mean():.0f}% | coverage {scored.coverage.mean():.2f} | "
+        f"accuracy on schema fields {scored.acc_in.mean():.2f} | "
+        f"recall on schema fields {scored.recall_in.mean():.2f} | "
+        f"accuracy on ALL key values {scored.field_acc.mean():.2f}"
     )
     print(
         "coverage = share of the answer key's values that the schema has a field for; "

@@ -15,3 +15,15 @@ dependencies = { file = ["requirements.txt"] }
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.black]
+line-length = 120
+extend-exclude = "^/(ah-clustering-experiment|notebooks|data)/"
+
+[tool.ruff]
+line-length = 120
+# teammates' work, notebooks and downloaded folders are not linted
+extend-exclude = ["ah-clustering-experiment", "notebooks", "data", "legal_idp-*", "*_bench-*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

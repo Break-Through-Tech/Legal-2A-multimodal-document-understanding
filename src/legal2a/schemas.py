@@ -9,6 +9,7 @@ Writes schemas/<CLASS>.json, schemas/_freeform.json and schemas/_report.csv (cla
 import argparse
 import collections
 import json
+from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
@@ -21,27 +22,37 @@ from legal2a.data import as_dict, load_benchmark, load_split
 
 VALID = {"string", "number", "integer", "boolean", "object", "array", "null"}
 
-def types_of(node):
+
+def types_of(node: dict) -> set[str]:
+    """The valid JSON types of a schema node."""
     t = node.get("type")
     ts = set([t] if isinstance(t, str) else (t or []))
     out = set()
-    for x in ts:                      # the dataset has odd types such as "enum": treat as string, drop anything else unknown
-        if x in VALID: out.add(x)
-        elif x == "enum": out.add("string")
+    for x in ts:  # the dataset has odd types such as "enum": treat as string, drop anything else unknown
+        if x in VALID:
+            out.add(x)
+        elif x == "enum":
+            out.add("string")
     return out
 
-def merge(a, b):
+
+def merge(a: dict | None, b: dict | None) -> dict:
     """Union of two schema nodes (recursive)."""
-    if a is None: return json.loads(json.dumps(b))
-    if b is None: return json.loads(json.dumps(a))
+    if a is None:
+        return json.loads(json.dumps(b))
+    if b is None:
+        return json.loads(json.dumps(a))
     out = {}
     ts = types_of(a) | types_of(b)
-    if ts: out["type"] = sorted(ts)
+    if ts:
+        out["type"] = sorted(ts)
     desc = a.get("description") or b.get("description")
-    if desc: out["description"] = desc
+    if desc:
+        out["description"] = desc
     if a.get("enum") and b.get("enum"):
         seen = {}
-        for v in list(a["enum"]) + list(b["enum"]): seen[json.dumps(v)] = v
+        for v in list(a["enum"]) + list(b["enum"]):
+            seen[json.dumps(v)] = v
         out["enum"] = list(seen.values())
     if "object" in ts:
         props = {}
@@ -50,37 +61,54 @@ def merge(a, b):
         out["properties"] = props
     if "array" in ts:
         ia, ib = a.get("items"), b.get("items")
-        if ia or ib: out["items"] = merge(ia, ib)
+        if ia or ib:
+            out["items"] = merge(ia, ib)
     return out
 
-def paths(node, prefix=""):
+
+def paths(node: dict, prefix: str = "") -> list[str]:
     """All property paths in one schema, e.g. 'items[].amount'."""
     res = []
     for k, v in node.get("properties", {}).items():
         p = f"{prefix}.{k}" if prefix else k
-        res.append(p); res += paths(v, p)
+        res.append(p)
+        res += paths(v, p)
     if "items" in node and isinstance(node["items"], dict):
         res += paths(node["items"], prefix + "[]")
     return res
 
-def finalize(node, prune=lambda p: False, prefix=""):
+
+def finalize(node: dict, prune: Callable[[str], bool] = lambda p: False, prefix: str = "") -> dict:
     """Make every field optional + nullable, forbid unknown fields (so output stays inside the class schema)."""
     out = dict(node)
-    ts = set(types_of(node)); ts.add("null"); out["type"] = sorted(ts)
-    if "enum" in out and None not in out["enum"]: out["enum"] = list(out["enum"]) + [None]   # null must stay allowed
+    ts = set(types_of(node))
+    ts.add("null")
+    out["type"] = sorted(ts)
+    if "enum" in out and None not in out["enum"]:
+        out["enum"] = list(out["enum"]) + [None]  # null must stay allowed
     if "object" in ts and "properties" in node:
-        out["properties"] = {k: finalize(v, prune, f"{prefix}.{k}" if prefix else k)
-                             for k, v in node["properties"].items() if not prune(f"{prefix}.{k}" if prefix else k)}
-        out["required"] = []; out["additionalProperties"] = False
+        out["properties"] = {
+            k: finalize(v, prune, f"{prefix}.{k}" if prefix else k)
+            for k, v in node["properties"].items()
+            if not prune(f"{prefix}.{k}" if prefix else k)
+        }
+        out["required"] = []
+        out["additionalProperties"] = False
     if "array" in ts and isinstance(node.get("items"), dict):
         out["items"] = finalize(node["items"], prune, prefix + "[]")
     return out
 
-def n_kept(schema):
-    if "anyOf" in schema: return sum(n_kept(s) for s in schema["anyOf"])
+
+def n_kept(schema: dict) -> int:
+    """Number of fields in a finished schema (all layouts together)."""
+    if "anyOf" in schema:
+        return sum(n_kept(s) for s in schema["anyOf"])
     return len(paths(schema))
 
-def build(df_schemas, min_freq=0.0, max_fields=None, min_fields=0):
+
+def build(
+    df_schemas: list, min_freq: float = 0.0, max_fields: int | None = None, min_fields: int = 0
+) -> tuple[dict, dict[str, float]]:
     """df_schemas: schema dicts of ONE class -> (schema, {path: share of documents that have it}).
     Keeps the MOST COMMON fields: every field with share >= min_freq, but at least min_fields and at most max_fields."""
     docs = [as_dict(s) for s in df_schemas]
@@ -89,20 +117,27 @@ def build(df_schemas, min_freq=0.0, max_fields=None, min_fields=0):
         merged = merge(merged, s)
         counts.update(set(paths(s)))
     freq = {p: c / len(docs) for p, c in counts.items()}
-    order = sorted(freq, key=lambda p: (-freq[p], p.count(".") + p.count("[]"), p))   # most common first; parents before children on ties
+    order = sorted(
+        freq, key=lambda p: (-freq[p], p.count(".") + p.count("[]"), p)
+    )  # most common first; parents before children on ties
     n = sum(freq[p] >= min_freq for p in order)
-    if min_fields: n = max(n, min(min_fields, len(order)))
-    if max_fields: n = min(n, max_fields)
+    if min_fields:
+        n = max(n, min(min_fields, len(order)))
+    if max_fields:
+        n = min(n, max_fields)
     keep = set(order[:n])
     schema = finalize(merged, prune=lambda p: p not in keep)
     schema["$schema"] = "http://json-schema.org/draft-07/schema#"
     return schema, freq
 
-def split_variants(docs, dist=0.4, min_docs=3, max_variants=4):
+
+def split_variants(docs: list, dist: float = 0.4, min_docs: int = 3, max_variants: int = 4) -> list[list[int]]:
     """Group a class's documents by how similar their field lists are (Jaccard distance, average linkage).
     Returns a list of index groups. Small groups are merged into the nearest big one."""
-    sets = [set(paths(as_dict(s))) for s in docs]; n = len(sets)
-    if n < 2 or max_variants < 2: return [list(range(n))]
+    sets = [set(paths(as_dict(s))) for s in docs]
+    n = len(sets)
+    if n < 2 or max_variants < 2:
+        return [list(range(n))]
     D = np.zeros((n, n))
     for i in range(n):
         for j in range(n):
@@ -110,24 +145,44 @@ def split_variants(docs, dist=0.4, min_docs=3, max_variants=4):
             D[i, j] = 1 - len(sets[i] & sets[j]) / u
     labels = fcluster(linkage(squareform(D, checks=False), "average"), t=dist, criterion="distance")
     groups = {}
-    for i, l in enumerate(labels): groups.setdefault(int(l), []).append(i)
+    for i, label in enumerate(labels):
+        groups.setdefault(int(label), []).append(i)
     groups = sorted(groups.values(), key=len, reverse=True)
     keep = [g for g in groups if len(g) >= min_docs][:max_variants] or [groups[0]]
     for g in groups:
-        if any(g is k for k in keep): continue
+        if any(g is k for k in keep):
+            continue
         k = min(keep, key=lambda k: np.mean([D[i, j] for i in g for j in k]))
         k.extend(g)
     return keep
 
-def build_class(df_schemas, min_freq=0.0, max_fields=None, dist=0.4, min_docs=3, max_variants=4, min_fields=0):
+
+def build_class(
+    df_schemas: list,
+    min_freq: float = 0.0,
+    max_fields: int | None = None,
+    dist: float = 0.4,
+    min_docs: int = 3,
+    max_variants: int = 4,
+    min_fields: int = 0,
+) -> tuple[dict, list[dict[str, float]], list[int]]:
     """One schema for a class. If the class mixes layouts, the schema is anyOf[variant, variant, ...]."""
     docs = [as_dict(s) for s in df_schemas]
     groups = split_variants(docs, dist, min_docs, max_variants)
     built = [build([docs[i] for i in g], min_freq, max_fields, min_fields) for g in groups]
-    if len(built) == 1: return built[0][0], [built[0][1]], [len(groups[0])]
+    if len(built) == 1:
+        return built[0][0], [built[0][1]], [len(groups[0])]
     alts = []
-    for s, _ in built: s = dict(s); s.pop("$schema", None); alts.append(s)
-    return {"$schema": "http://json-schema.org/draft-07/schema#", "anyOf": alts}, [f for _, f in built], [len(g) for g in groups]
+    for s, _ in built:
+        s = dict(s)
+        s.pop("$schema", None)
+        alts.append(s)
+    return (
+        {"$schema": "http://json-schema.org/draft-07/schema#", "anyOf": alts},
+        [f for _, f in built],
+        [len(g) for g in groups],
+    )
+
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="python -m legal2a build-schemas", description=__doc__.split("\n")[0])

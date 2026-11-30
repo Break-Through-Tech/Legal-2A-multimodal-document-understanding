@@ -36,7 +36,7 @@ SIGLIP_MODEL = "google/siglip-base-patch16-224"  # fixed: the cached vectors wer
 ANGLES = (0, 90, 180, 270)  # fixed: order of the rotations in siglip_rot4.npy
 SEED = 42
 C = float(_env("LEGAL2A_C", default="100"))
-# below this confidence a person checks the page; it is saved inside classifier.joblib, so re-run classify after a change
+# below this confidence a person checks the page; saved inside classifier.joblib, so re-run classify after a change
 THRESHOLD = float(_env("LEGAL2A_THRESHOLD", default="0.80"))
 
 # --- review rule ---

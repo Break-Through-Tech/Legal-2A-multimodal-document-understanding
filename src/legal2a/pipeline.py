@@ -46,9 +46,7 @@ def main(argv: list[str] | None = None) -> None:
     matches = 0
     for _, row in saved.iterrows():
         live = predict(ds[int(row["id"])]["image"])
-        same = (
-            live["type"] == row.predicted and live["angle"] == row.angle and live["needs_review"] == row.needs_review
-        )
+        same = live["type"] == row.predicted and live["angle"] == row.angle and live["needs_review"] == row.needs_review
         matches += same
         print(
             f"{row['id']} true={row.true:28s} csv=({row.predicted}, {row.confidence}, {row.angle}) "

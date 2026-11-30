@@ -235,9 +235,7 @@ def extract(
             data, errors = None, [f"not valid JSON: {error}"]
         else:
             try:
-                errors = [
-                    f"{'/'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in validator.iter_errors(data)
-                ]
+                errors = [f"{'/'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in validator.iter_errors(data)]
             except Exception as error:  # the SCHEMA is broken, not the answer: asking again cannot help
                 return _result(data, [f"SCHEMA PROBLEM: {str(error)[:200]}"], raw, hit_limit, False)
         if not errors:
