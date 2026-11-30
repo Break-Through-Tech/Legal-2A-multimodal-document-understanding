@@ -1,53 +1,83 @@
-"""Step 1 of the pipeline: classify each document and decide 'auto' vs 'human review'.
-Usage:  python classify_and_flag.py "/path/to/legal_idp/embeddings"
-Needs in that folder: split.csv, ids.npy, siglip_siglip-base-patch16-224.npy
-Optional (used if present): siglip_rot4.npy  -> test-time rotation
+"""Train the page classifier (logistic regression on SigLIP vectors) and decide 'auto' or 'human review'.
+
+Needs split.csv, ids.npy and siglip_rot4.npy in the embeddings folder: every page is tried in four rotations and
+the most confident one wins. Without siglip_rot4.npy it uses siglip_siglip-base-patch16-224.npy and skips rotation.
+Writes outputs/classifier.joblib and outputs/predictions.csv.
 """
-import sys, joblib, numpy as np, pandas as pd
+
+import argparse
 from pathlib import Path
+
+import joblib
+import numpy as np
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import f1_score, accuracy_score
+from sklearn.metrics import accuracy_score, f1_score
 
-CACHE = Path(sys.argv[1]); SEED = 42
-C, THRESH = 100, 0.80            # first working values, tune later
-OUT = Path("outputs"); OUT.mkdir(exist_ok=True)
+from legal2a import config
+from legal2a.data import embeddings_file, load_split, unit
 
-sp = pd.read_csv(CACHE / "split.csv"); y = sp["label"].to_numpy()
-assert (sp["id"].to_numpy() == np.load(CACHE / "ids.npy")).all(), "split.csv and ids.npy are out of order"
-unit = lambda A: A / np.linalg.norm(A, axis=-1, keepdims=True)
-if (CACHE / "siglip_rot4.npy").exists():
-    R = unit(np.load(CACHE / "siglip_rot4.npy")); print("using 4 rotations")
-else:
-    R = unit(np.load(CACHE / "siglip_siglip-base-patch16-224.npy"))[None]; print("WARNING: no siglip_rot4.npy, rotation step skipped")
-tr, va, te = [(sp["split"] == s).to_numpy() for s in ("train", "val", "test")]
 
-clf = LogisticRegression(C=C, max_iter=3000, class_weight="balanced", random_state=SEED).fit(R[0][tr], y[tr])
+def pick_angle(probabilities: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """From (angles, pages, classes) keep, per page, the angle with the most confident answer."""
+    best = probabilities.max(2).argmax(0)
+    return probabilities[best, np.arange(probabilities.shape[1])], best
 
-def predict(use_rotation):
-    P = np.stack([clf.predict_proba(R[a]) for a in (range(len(R)) if use_rotation else [0])])   # (angles, docs, classes)
-    best = P.max(2).argmax(0)                                   # angle with the most confident answer
-    p = P[best, np.arange(P.shape[1])]
-    return clf.classes_[p.argmax(1)], p.max(1), best
 
-def report(name, pred, conf, idx):
-    review = (pred[idx] == "Unknown") | (conf[idx] < THRESH)
-    oos = y[idx] == "Unknown"
-    print(f"{name:34s} macroF1 {f1_score(y[idx], pred[idx], average='macro'):.3f} | acc {accuracy_score(y[idx], pred[idx]):.3f} | "
-          f"out-of-scope caught {review[oos].mean():.0%} ({review[oos].sum()}/{oos.sum()}) | "
-          f"in-scope sent to human {review[~oos].mean():.1%} ({review[~oos].sum()}/{(~oos).sum()})")
+def report(name: str, labels: np.ndarray, predicted: np.ndarray, confidence: np.ndarray, mask: np.ndarray) -> None:
+    """Print scores and the review rule's effect on one split."""
+    review = (predicted[mask] == "Unknown") | (confidence[mask] < config.THRESHOLD)
+    out_of_scope = labels[mask] == "Unknown"
+    print(
+        f"{name:34s} macroF1 {f1_score(labels[mask], predicted[mask], average='macro'):.3f} | "
+        f"acc {accuracy_score(labels[mask], predicted[mask]):.3f} | "
+        f"out-of-scope caught {review[out_of_scope].mean():.0%} ({review[out_of_scope].sum()}/{out_of_scope.sum()}) | "
+        f"in-scope sent to human {review[~out_of_scope].mean():.1%} "
+        f"({review[~out_of_scope].sum()}/{(~out_of_scope).sum()})"
+    )
 
-for use_rot in ([False, True] if len(R) == 4 else [False]):
-    pred, conf, best = predict(use_rot)
-    tag = "with test-time rotation" if use_rot else "no rotation"
-    report(f"VAL  {tag}", pred, conf, va); report(f"TEST {tag}", pred, conf, te)
 
-# final choice for the demo: rotation on if available
-USE_ROT = len(R) == 4
-pred, conf, best = predict(USE_ROT)
-out = sp[["id", "split", "label"]].rename(columns={"label": "true"}).assign(
-    predicted=pred, confidence=conf.round(3), angle=[(0, 90, 180, 270)[b] for b in best])
-out["needs_review"] = (out["predicted"] == "Unknown") | (out["confidence"] < THRESH)
-out.to_csv(OUT / "predictions.csv", index=False)
-joblib.dump(dict(model=clf, threshold=THRESH, use_rotation=USE_ROT), OUT / "classifier.joblib")
-print("\nsaved outputs/predictions.csv and outputs/classifier.joblib")
-print("test docs sent to human:", int(out[out.split == "test"].needs_review.sum()), "of", int((out.split == "test").sum()))
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(prog="python -m legal2a classify", description=__doc__.split("\n")[0])
+    parser.add_argument("cache", nargs="?", type=Path, help="embeddings folder (default: data/embeddings)")
+    cache = parser.parse_args(argv).cache or config.EMBEDDINGS_DIR
+
+    split = load_split(cache)
+    labels = split["label"].to_numpy()
+    if not np.array_equal(split["id"].to_numpy(), np.load(embeddings_file("ids.npy", cache))):
+        raise config.SetupError("split.csv and ids.npy list the pages in a different order.")
+    if (cache / "siglip_rot4.npy").exists():
+        vectors = unit(np.load(cache / "siglip_rot4.npy"))  # (angles, pages, 768)
+        print("using 4 rotations")
+    else:
+        vectors = unit(np.load(embeddings_file("siglip_siglip-base-patch16-224.npy", cache)))[None]
+        print("WARNING: no siglip_rot4.npy, rotation step skipped")
+    train, val, test = [(split["split"] == name).to_numpy() for name in ("train", "val", "test")]
+
+    model = LogisticRegression(C=config.C, max_iter=3000, class_weight="balanced", random_state=config.SEED)
+    model.fit(vectors[0][train], labels[train])
+
+    def predict(angles: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        probabilities, best = pick_angle(np.stack([model.predict_proba(vectors[a]) for a in range(angles)]))
+        return model.classes_[probabilities.argmax(1)], probabilities.max(1), best
+
+    rotations = len(vectors) == 4
+    for angles, tag in [(1, "no rotation")] + ([(4, "with test-time rotation")] if rotations else []):
+        predicted, confidence, _ = predict(angles)
+        report(f"VAL  {tag}", labels, predicted, confidence, val)
+        report(f"TEST {tag}", labels, predicted, confidence, test)
+
+    # the saved predictions use rotation whenever it is available
+    predicted, confidence, best = predict(len(vectors))
+    table = split[["id", "split", "label"]].rename(columns={"label": "true"})
+    table = table.assign(predicted=predicted, confidence=confidence.round(3), angle=[config.ANGLES[b] for b in best])
+    table["needs_review"] = (table["predicted"] == "Unknown") | (table["confidence"] < config.THRESHOLD)
+    config.OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
+    table.to_csv(config.PREDICTIONS, index=False)
+    joblib.dump(dict(model=model, threshold=config.THRESHOLD, use_rotation=rotations), config.CLASSIFIER)
+    print("\nsaved outputs/predictions.csv and outputs/classifier.joblib")
+    is_test = table.split == "test"
+    print("test docs sent to human:", int(table[is_test].needs_review.sum()), "of", int(is_test.sum()))
+
+
+if __name__ == "__main__":
+    main()

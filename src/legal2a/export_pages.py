@@ -1,17 +1,27 @@
-import sys
+"""Save a few validation pages of every class as PNG files, for trying the app by hand."""
+
+import argparse
 from pathlib import Path
-import pandas as pd
-from datasets import load_dataset
 
-cache = Path(sys.argv[1] if len(sys.argv) > 1 else "data/embeddings")
-per_class = int(sys.argv[2]) if len(sys.argv) > 2 else 1
-sp = pd.read_csv(cache / "split.csv")
-val = sp[sp.split == "val"]
+from legal2a import config
+from legal2a.data import load_benchmark, load_split
 
-ds = load_dataset("getomni-ai/ocr-benchmark", split="test").select_columns(["id", "image"])
-out = Path("test_docs"); out.mkdir(exist_ok=True)
 
-for cls, g in val.groupby("label"):
-    for i in g["id"].head(per_class):
-        ds[int(i)]["image"].convert("RGB").save(out / f"{cls}_{int(i)}.png")
-        print("saved", f"{cls}_{int(i)}.png")
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(prog="python -m legal2a export-pages", description=__doc__)
+    parser.add_argument("cache", nargs="?", type=Path, help="embeddings folder (default: data/embeddings)")
+    parser.add_argument("per_class", nargs="?", type=int, default=1)
+    args = parser.parse_args(argv)
+
+    split = load_split(args.cache)
+    ds = load_benchmark("id", "image")
+    config.TEST_PAGES_DIR.mkdir(parents=True, exist_ok=True)
+    for document_type, group in split[split.split == "val"].groupby("label"):
+        for document_id in group["id"].head(args.per_class):
+            name = f"{document_type}_{int(document_id)}.png"
+            ds[int(document_id)]["image"].convert("RGB").save(config.TEST_PAGES_DIR / name)
+            print("saved", name)
+
+
+if __name__ == "__main__":
+    main()

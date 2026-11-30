@@ -1,49 +1,61 @@
-"""predict(pil_image) -> dict(type, confidence, angle, needs_review). Same logic as classify_and_flag.py."""
-import json
-from pathlib import Path
-import joblib, numpy as np
+"""Classify one page image with the trained classifier: type, confidence, rotation and the review flag."""
+
+import argparse
+
+import joblib
+import pandas as pd
+from PIL import Image
+
+from legal2a import config
+from legal2a.classify import pick_angle
+from legal2a.data import load_benchmark
 from legal2a.embed import embed_image
 
-_art = None
+_artifact = None
 
-EMPTY = 0.30   # filled ratio below this -> human review
-CUT_OFF = "output cut off - table may be incomplete"
-UNREADABLE = "model answer could not be read"
-NO_STRUCTURE = "no fixed structure for this document type"
 
-def freeform_classes():
-    """Classes whose documents share too few fields for a fixed schema (written by build_schemas.py)."""
-    return set(json.loads(Path("schemas/_freeform.json").read_text()))
+def _classifier() -> dict:
+    """Load outputs/classifier.joblib once."""
+    global _artifact
+    if _artifact is None:
+        _artifact = joblib.load(config.require(config.CLASSIFIER, "Run: python -m legal2a classify"))
+    return _artifact
 
-def review_reasons(p, e=None):
-    """Why a person must look at a document (empty list = AUTO). p = predict() result, e = extract() result or None."""
-    reasons = ["predicted Unknown"] if p["type"] == "Unknown" else ["low confidence"] if p["needs_review"] else []
-    if p["type"] in freeform_classes(): reasons.append(NO_STRUCTURE)
-    if e:
-        if e.get("truncated"): reasons.append(CUT_OFF)
-        if e.get("unreadable"): reasons.append(UNREADABLE)
-        if e["filled"] < EMPTY: reasons.append("extraction empty")
-    return reasons
 
-def predict(img):
-    global _art
-    if _art is None: _art = joblib.load("outputs/classifier.joblib")
-    clf = _art["model"]
-    P = clf.predict_proba(embed_image(img))          # (4 angles, classes)
-    a = int(P.max(1).argmax())                        # most confident angle
-    typ, conf = str(clf.classes_[P[a].argmax()]), float(P[a].max())
-    return dict(type=typ, confidence=conf, angle=(0, 90, 180, 270)[a],
-                needs_review=typ == "Unknown" or conf < _art["threshold"])
+def predict(image: Image.Image) -> dict:
+    """dict(type, confidence, angle, needs_review), the same logic as the classify step."""
+    artifact = _classifier()
+    model = artifact["model"]
+    probabilities, best = pick_angle(model.predict_proba(embed_image(image))[:, None])  # one page, 4 angles
+    document_type = str(model.classes_[probabilities[0].argmax()])
+    confidence = float(probabilities[0].max())
+    return dict(
+        type=document_type,
+        confidence=confidence,
+        angle=config.ANGLES[int(best[0])],
+        needs_review=document_type == "Unknown" or confidence < artifact["threshold"],
+    )
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Self-check: live predictions for 10 test pages must match outputs/predictions.csv."""
+    argparse.ArgumentParser(prog="python -m legal2a predict-check", description=main.__doc__).parse_args(argv)
+    saved = pd.read_csv(config.require(config.PREDICTIONS, "Run: python -m legal2a classify"))
+    saved = saved[saved.split == "test"].head(10)
+    ds = load_benchmark("id", "image")
+    matches = 0
+    for _, row in saved.iterrows():
+        live = predict(ds[int(row["id"])]["image"])
+        same = (
+            live["type"] == row.predicted and live["angle"] == row.angle and live["needs_review"] == row.needs_review
+        )
+        matches += same
+        print(
+            f"{row['id']} true={row.true:28s} csv=({row.predicted}, {row.confidence}, {row.angle}) "
+            f"live=({live['type']}, {live['confidence']:.3f}, {live['angle']}) {'OK' if same else 'DIFF'}"
+        )
+    print(matches, "/ 10 match")
+
 
 if __name__ == "__main__":
-    import pandas as pd
-    from datasets import load_dataset
-    ds = load_dataset("getomni-ai/ocr-benchmark", split="test").select_columns(["id", "image"])
-    pr = pd.read_csv("outputs/predictions.csv"); pr = pr[pr.split == "test"].head(10)
-    ids = list(ds["id"]); ok = 0
-    for _, r in pr.iterrows():
-        o = predict(ds[ids.index(r["id"])]["image"])
-        same = o["type"] == r.predicted and o["angle"] == r.angle and o["needs_review"] == r.needs_review
-        ok += same
-        print(f"{r['id']} true={r.true:28s} csv=({r.predicted}, {r.confidence}, {r.angle}) live=({o['type']}, {o['confidence']:.3f}, {o['angle']}) {'OK' if same else 'DIFF'}")
-    print(ok, "/ 10 match")
+    main()

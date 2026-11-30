@@ -1,16 +1,23 @@
-"""Build ONE schema per in-scope class from the dataset's own per-document schemas.
-For each class, the schema contains every field that appears in that class's TRAIN documents (union),
-so the model may only return fields that class's files actually have.
+"""Build ONE extraction schema per class from the dataset's per-page schemas (train split only).
 
-Usage: python build_schemas.py data/embeddings [--min-freq 0.0]
-Writes: schemas/<CLASS>.json and schemas/_report.csv  (class, field path, share of docs having it)
+Each schema keeps the MOST COMMON fields of its class: every field found in at least min_freq of the class's pages,
+but at least min_fields and at most max_fields. A class with fewer than free_below common fields is FREE-FORM:
+its pages share no structure, so they always go to a person.
+Writes schemas/<CLASS>.json, schemas/_freeform.json and schemas/_report.csv (class, field path, share of pages).
 """
-import sys, json, argparse, collections
-from pathlib import Path
-import numpy as np, pandas as pd
 
-def as_dict(s):
-    return json.loads(s) if isinstance(s, str) else s
+import argparse
+import collections
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.cluster.hierarchy import fcluster, linkage
+from scipy.spatial.distance import squareform
+
+from legal2a import config
+from legal2a.data import as_dict, load_benchmark, load_split
 
 VALID = {"string", "number", "integer", "boolean", "object", "array", "null"}
 
@@ -94,9 +101,6 @@ def build(df_schemas, min_freq=0.0, max_fields=None, min_fields=0):
 def split_variants(docs, dist=0.4, min_docs=3, max_variants=4):
     """Group a class's documents by how similar their field lists are (Jaccard distance, average linkage).
     Returns a list of index groups. Small groups are merged into the nearest big one."""
-    import numpy as np
-    from scipy.cluster.hierarchy import linkage, fcluster
-    from scipy.spatial.distance import squareform
     sets = [set(paths(as_dict(s))) for s in docs]; n = len(sets)
     if n < 2 or max_variants < 2: return [list(range(n))]
     D = np.zeros((n, n))
@@ -125,30 +129,76 @@ def build_class(df_schemas, min_freq=0.0, max_fields=None, dist=0.4, min_docs=3,
     for s, _ in built: s = dict(s); s.pop("$schema", None); alts.append(s)
     return {"$schema": "http://json-schema.org/draft-07/schema#", "anyOf": alts}, [f for _, f in built], [len(g) for g in groups]
 
-if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("cache"); ap.add_argument("--min-freq", type=float, default=0.5, help="keep fields that appear in at least this share of the class documents (default 0.5)")
-    ap.add_argument("--free-below", type=int, default=5, help="a class with fewer than this many common fields is FREE-FORM: its documents have no shared structure, so it is always sent to human review")
-    ap.add_argument("--min-fields", type=int, default=20, help="but always keep at least this many of the most common fields (for classes with no common fields)")
-    ap.add_argument("--max-fields", type=int, default=100, help="cap fields per class (keeps the most common); lower it if requests are too large")
-    ap.add_argument("--variant-dist", type=float, default=0.4, help="how different two documents' field lists must be to count as different layouts (0-1)")
-    ap.add_argument("--max-variants", type=int, default=1, help="max layouts per class; 1 = a single schema of the most common fields (default)")
-    ap.add_argument("--splits", default="train", help="which split rows to learn schemas from (default train only: no test leakage)")
-    a = ap.parse_args()
-    from datasets import load_dataset
-    sp = pd.read_csv(Path(a.cache) / "split.csv")
-    ds = load_dataset("getomni-ai/ocr-benchmark", split="test").select_columns(["id", "json_schema"])
-    Path("schemas").mkdir(exist_ok=True); rows = []; freeform = []
-    use = sp[sp.split.isin(a.splits.split(","))]
-    for cls, g in use.groupby("label"):
-        if cls == "Unknown": continue
-        schema, freqs, sizes = build_class([ds[int(i)]["json_schema"] for i in g["id"]], a.min_freq, a.max_fields, a.variant_dist, 3, a.max_variants, a.min_fields)
-        (Path("schemas") / f"{cls}.json").write_text(json.dumps(schema, indent=2))
-        for v, f in enumerate(freqs, 1):
-            rows += [dict(cls=cls, variant=v, variant_docs=sizes[v - 1], path=p, share=round(s, 3)) for p, s in sorted(f.items())]
-        common = sum(s >= a.min_freq for s in freqs[0].values())
-        if common < a.free_below: freeform.append(cls)
-        print(f"{cls:28s} docs {len(g):3d} | fields in all docs {len(freqs[0]):4d} | common (>= {a.min_freq:.0%}) {common:4d} | kept {n_kept(schema):4d} | layouts {len(sizes)}")
-    pd.DataFrame(rows).to_csv("schemas/_report.csv", index=False)
-    Path("schemas/_freeform.json").write_text(json.dumps(sorted(freeform)))
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(prog="python -m legal2a build-schemas", description=__doc__.split("\n")[0])
+    parser.add_argument("cache", nargs="?", type=Path, help="embeddings folder (default: data/embeddings)")
+    parser.add_argument(
+        "--min-freq", type=float, default=config.SCHEMA_MIN_FREQ, help="keep fields in at least this share of pages"
+    )
+    parser.add_argument(
+        "--free-below",
+        type=int,
+        default=config.SCHEMA_FREE_BELOW,
+        help="a class with fewer common fields than this is free-form (always human review)",
+    )
+    parser.add_argument(
+        "--min-fields",
+        type=int,
+        default=config.SCHEMA_MIN_FIELDS,
+        help="always keep at least this many of the most common fields",
+    )
+    parser.add_argument(
+        "--max-fields",
+        type=int,
+        default=config.SCHEMA_MAX_FIELDS,
+        help="cap fields per class; lower it if requests are too large",
+    )
+    parser.add_argument(
+        "--variant-dist",
+        type=float,
+        default=0.4,
+        help="how different two field lists must be to count as different layouts (0-1)",
+    )
+    parser.add_argument(
+        "--max-variants", type=int, default=1, help="max layouts per class; 1 = a single schema (default)"
+    )
+    parser.add_argument("--splits", default="train", help="split rows to learn from (train only: no test leakage)")
+    args = parser.parse_args(argv)
+
+    split = load_split(args.cache)
+    ds = load_benchmark("id", "json_schema")
+    config.SCHEMAS_DIR.mkdir(parents=True, exist_ok=True)
+    rows, freeform = [], []
+    for cls, group in split[split.split.isin(args.splits.split(","))].groupby("label"):
+        if cls == "Unknown":
+            continue
+        schema, freqs, sizes = build_class(
+            [ds[int(i)]["json_schema"] for i in group["id"]],
+            args.min_freq,
+            args.max_fields,
+            args.variant_dist,
+            3,
+            args.max_variants,
+            args.min_fields,
+        )
+        (config.SCHEMAS_DIR / f"{cls}.json").write_text(json.dumps(schema, indent=2))
+        for variant, freq in enumerate(freqs, 1):
+            rows += [
+                dict(cls=cls, variant=variant, variant_docs=sizes[variant - 1], path=path, share=round(share, 3))
+                for path, share in sorted(freq.items())
+            ]
+        common = sum(share >= args.min_freq for share in freqs[0].values())
+        if common < args.free_below:
+            freeform.append(cls)
+        print(
+            f"{cls:28s} docs {len(group):3d} | fields in all docs {len(freqs[0]):4d} | "
+            f"common (>= {args.min_freq:.0%}) {common:4d} | kept {n_kept(schema):4d} | layouts {len(sizes)}"
+        )
+    pd.DataFrame(rows).to_csv(config.SCHEMAS_DIR / "_report.csv", index=False)
+    (config.SCHEMAS_DIR / "_freeform.json").write_text(json.dumps(sorted(freeform)))
     print("free-form classes (always human review):", sorted(freeform) or "none")
     print("wrote schemas/*.json and schemas/_report.csv (column variant = layout number)")
+
+
+if __name__ == "__main__":
+    main()

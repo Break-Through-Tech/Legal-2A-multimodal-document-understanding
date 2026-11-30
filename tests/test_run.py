@@ -1,11 +1,15 @@
-"""Offline check of run_all with a FAKE LLM client (no network calls to any LLM). Usage: python test_run_all.py"""
+"""Offline check of the batch run and review rule with a FAKE model client. Usage: python tests/test_run.py"""
 import json, re, os, tempfile
 from types import SimpleNamespace as NS
 import pandas as pd
-from legal2a import batch as run_all
+from legal2a import batch
+from legal2a import config
+from legal2a import extract as llm
 from PIL import Image
 from legal2a.extract import extract
-from legal2a.pipeline import review_reasons, CUT_OFF, UNREADABLE, NO_STRUCTURE
+from legal2a.review import review_reasons, CUT_OFF, UNREADABLE, NO_STRUCTURE
+
+llm_client = llm.make_client   # the real one, before fakes replace it
 
 def prompt_schema(kw):
     return json.loads(kw["messages"][1]["content"][0]["text"].split("Schema:\n", 1)[1])
@@ -18,11 +22,11 @@ class FakeClient:
         schema = prompt_schema(kw)
         return NS(choices=[NS(message=NS(content=json.dumps({k: "x" for k in schema["properties"]})))])
 
-run_all.make_client = FakeClient
+llm.make_client = FakeClient
 out = os.path.join(tempfile.mkdtemp(), "r.csv")
-run_all.main(["--limit", "4", "--out", out]); n1 = FakeClient.calls
+batch.main(["--limit", "4", "--out", out]); n1 = FakeClient.calls
 r = pd.read_csv(out); assert len(r) == 4
-run_all.main(["--limit", "6", "--out", out]); r = pd.read_csv(out)     # resume: 4 skipped, 6 new -> 10 rows total? no: limit applies to new ones
+batch.main(["--limit", "6", "--out", out]); r = pd.read_csv(out)     # resume: 4 skipped, 6 new -> 10 rows total? no: limit applies to new ones
 assert len(r) == 10 and r.id.is_unique, r.id.tolist()
 assert {"review_reason", "filled", "json_valid"} <= set(r.columns)
 print("fake-client test OK, fake LLM calls:", FakeClient.calls)
@@ -32,8 +36,8 @@ class NullClient(FakeClient):
     def create(self, **kw):
         schema = prompt_schema(kw)
         return NS(choices=[NS(message=NS(content=json.dumps({k: None for k in schema["properties"]})))])
-run_all.make_client = NullClient; out2 = os.path.join(tempfile.mkdtemp(), "r.csv")
-run_all.main(["--limit", "2", "--out", out2]); r2 = pd.read_csv(out2)
+llm.make_client = NullClient; out2 = os.path.join(tempfile.mkdtemp(), "r.csv")
+batch.main(["--limit", "2", "--out", out2]); r2 = pd.read_csv(out2)
 assert r2.review_reason.str.contains("extraction empty", regex=False).any(), r2
 print("empty-extraction rule OK")
 assert r2.json_valid.dropna().astype(bool).all(), r2            # the fake answer really was parsed and validated
@@ -60,8 +64,8 @@ assert review_reasons(ok_doc, e) == [UNREADABLE, "extraction empty"], e
 e = extract(page, schema, cut_client('{"title": "x"}', "stop")(), model="fake")
 assert not e["truncated"] and review_reasons(ok_doc, e) == [], e
 
-run_all.make_client = cut_client('{"title": "x"}', "length"); out3 = os.path.join(tempfile.mkdtemp(), "r.csv")
-run_all.main(["--limit", "2", "--out", out3]); x = pd.read_csv(out3).dropna(subset=["json_valid"])
+llm.make_client = cut_client('{"title": "x"}', "length"); out3 = os.path.join(tempfile.mkdtemp(), "r.csv")
+batch.main(["--limit", "2", "--out", out3]); x = pd.read_csv(out3).dropna(subset=["json_valid"])
 assert len(x) and x.review_reason.str.contains(CUT_OFF, regex=False).all() and x.needs_review.all(), x
 print("cut-off rule OK")
 
@@ -70,14 +74,13 @@ full = dict(filled=1.0, truncated=False)
 for cls in ("CHART", "NUTRITION"):
     assert review_reasons(dict(type=cls, needs_review=False), full) == [NO_STRUCTURE], cls
 assert review_reasons(dict(type="PATENT", needs_review=False), full) == []
-run_all.predict = lambda img: dict(type="CHART", confidence=0.99, angle=0, needs_review=False)
-run_all.make_client = FakeClient; out4 = os.path.join(tempfile.mkdtemp(), "r.csv")
-run_all.main(["--limit", "1", "--out", out4]); y = pd.read_csv(out4)
+batch.predict = lambda img: dict(type="CHART", confidence=0.99, angle=0, needs_review=False)
+llm.make_client = FakeClient; out4 = os.path.join(tempfile.mkdtemp(), "r.csv")
+batch.main(["--limit", "1", "--out", out4]); y = pd.read_csv(out4)
 assert y.needs_review.all() and y.review_reason.str.contains(NO_STRUCTURE, regex=False).all(), y
 print("free-form rule OK")
 
 # provider errors become one short sentence
-from legal2a import extract as llm
 from legal2a.extract import short_error
 for msg in ("Error code: 413 - request too large", "Request is still too large at the smallest size."):
     assert "413" in short_error(RuntimeError(msg)), msg
@@ -113,3 +116,15 @@ try: extract(page, schema, model="fake", max_wait=60)
 except RuntimeError: pass
 assert seen == dict(max_retries=0, timeout=60), seen
 print("rate-limit cap OK")
+
+# missing setup gives a message that says what to do, and the command exits with 1
+from pathlib import Path
+from legal2a.__main__ import main as cli
+config.EMBEDDINGS_DIR = Path(tempfile.mkdtemp()) / "none"
+assert cli(["classify"]) == 1
+for attribute, call, hint in (("SCHEMAS_DIR", lambda: review_reasons(ok_doc), "build-schemas"), ("LLM_API_KEY", llm_client, ".env")):
+    setattr(config, attribute, Path("missing") if attribute.endswith("DIR") else "")
+    try: call()
+    except config.SetupError as ex: assert hint in str(ex), ex
+    else: raise AssertionError(attribute)
+print("setup messages OK")
