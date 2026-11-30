@@ -8,7 +8,6 @@
 ## Extraction quality
 - Use a paid tier or a stronger model for long tables.
 - Make a second call for a cut-off table and join the rows.
-- Decide whether a schema-invalid answer should always go to review (today it does not by itself).
 - Tune the prompt (empty values, number formats, examples) and try structured outputs.
 - Check whether shrinking large images hurts dense pages.
 

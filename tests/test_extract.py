@@ -8,7 +8,7 @@ import pytest
 
 from legal2a import config
 from legal2a import extract as llm
-from legal2a.review import CUT_OFF, UNREADABLE, review_reasons
+from legal2a.review import CUT_OFF, INVALID, UNREADABLE, review_reasons
 
 GOOD = '{"title": "A better hinge", "number": "123"}'
 PAGE_OK = dict(type="PATENT", needs_review=False)
@@ -70,6 +70,7 @@ def test_still_invalid_after_the_retry(page, schema, fake_llm):
     client = fake_llm('{"title": 5}')
     result = llm.extract(page, schema, client)
     assert not result["valid"] and result["errors"] and len(client.requests) == 2
+    assert review_reasons(PAGE_OK, result) == [INVALID]
 
 
 def test_parse_json_accepts_a_code_fence():

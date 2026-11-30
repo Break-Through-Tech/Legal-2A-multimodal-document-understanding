@@ -72,7 +72,7 @@ Fixed split with rotation, from `python -m legal2a classify`:
 
 Read this with care: the rare types behind `Unknown` were also in training. How the rule does on types it never saw was only measured in an [earlier experiment](#earlier-colab-experiments-not-re-run-in-this-repo).
 
-After extraction, more reasons can send a page to review: a free-form class, a cut-off answer, an answer that cannot be read, or fewer than 30% of fields filled. The full table is in the [README](../README.md#when-a-page-goes-to-a-person). All of this lives in `src/legal2a/review.py`, shared by the app and the batch run.
+After extraction, more reasons can send a page to review: a free-form class, a cut-off answer, an answer that cannot be read, an answer that does not fit the schema, or fewer than 30% of fields filled. The full table is in the [README](../README.md#when-a-page-goes-to-a-person). All of this lives in `src/legal2a/review.py`, shared by the app and the batch run.
 
 ## 6. Schema design
 

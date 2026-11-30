@@ -13,10 +13,10 @@ from legal2a import config
 from legal2a import extract as llm
 from legal2a.data import as_dict, load_benchmark, load_schema, load_split
 from legal2a.pipeline import predict
-from legal2a.review import CUT_OFF, NO_STRUCTURE, UNREADABLE, review_reasons
+from legal2a.review import CUT_OFF, INVALID, NO_STRUCTURE, UNREADABLE, review_reasons
 from legal2a.scoring import field_accuracy
 
-REASONS = ("low confidence", "predicted Unknown", NO_STRUCTURE, CUT_OFF, UNREADABLE, "extraction empty")
+REASONS = ("low confidence", "predicted Unknown", NO_STRUCTURE, CUT_OFF, UNREADABLE, INVALID, "extraction empty")
 
 
 def process(page: dict, document_id: int, split: str, label: str, client) -> dict:

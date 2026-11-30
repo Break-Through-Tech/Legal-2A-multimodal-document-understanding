@@ -6,6 +6,7 @@ from legal2a import config
 
 CUT_OFF = "output cut off - table may be incomplete"
 UNREADABLE = "model answer could not be read"
+INVALID = "answer does not fit the schema"
 NO_STRUCTURE = "no fixed structure for this document type"
 
 
@@ -31,6 +32,8 @@ def review_reasons(prediction: dict, extraction: dict | None = None) -> list[str
             reasons.append(CUT_OFF)
         if extraction.get("unreadable"):
             reasons.append(UNREADABLE)
+        elif extraction.get("valid") is False:  # readable, but still wrong after the retry
+            reasons.append(INVALID)
         if extraction["filled"] < config.EMPTY_BELOW:
             reasons.append("extraction empty")
     return reasons

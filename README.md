@@ -23,6 +23,7 @@ flowchart TD
 | no fixed structure for this document type | CHART and NUTRITION, always |
 | output cut off - table may be incomplete | The model stopped at its output limit (900 tokens by default) |
 | model answer could not be read | No usable JSON came back |
+| answer does not fit the schema | The JSON still breaks the class schema after one retry |
 | extraction empty | Less than 30% of the fields were filled |
 
 If the model call itself fails (for example a rate limit), the app says so in the same NEEDS REVIEW box.
@@ -125,7 +126,6 @@ Per-class numbers are in [docs/PROJECT.md](docs/PROJECT.md).
 ## Limitations
 
 - **Wrong values can pass as AUTO.** Strict accuracy is 0.51, and nothing checks for invented or misread values.
-- **A schema-invalid answer does not trigger review by itself.** The app shows "JSON invalid", but the status can still be AUTO.
 - **Free-tier limits.** Requests are rate limited and capped in size. Batch runs wait and retry; the app waits at most about 60 seconds.
 - **Long tables get cut.** The page is flagged for review, but the missing rows are not recovered.
 - **Free-form classes.** CHART and NUTRITION pages share no fields, so their extraction is unreliable and they always go to a person.
