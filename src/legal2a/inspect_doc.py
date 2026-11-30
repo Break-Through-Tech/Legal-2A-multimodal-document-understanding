@@ -4,7 +4,7 @@ Usage: python inspect_doc.py data/embeddings 185        (makes one real LLM call
 import sys, json
 from pathlib import Path
 import pandas as pd
-from extract_grok import extract, flatten, norm, make_client
+from legal2a.extract import extract, flatten, norm, make_client
 
 def show(truth, pred, limit=30):
     t = {k: v for k, v in flatten(truth).items() if v not in (None, "", [], {})}

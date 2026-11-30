@@ -6,7 +6,7 @@ import json, argparse
 from pathlib import Path
 import pandas as pd
 from datasets import load_dataset
-from extract_grok import extract, field_accuracy, value_recall, score_in_schema, make_client
+from legal2a.extract import extract, field_accuracy, value_recall, score_in_schema, make_client
 
 ap = argparse.ArgumentParser(); ap.add_argument("cache"); ap.add_argument("--per-class", type=int, default=3)
 ap.add_argument("--split", default="val"); a = ap.parse_args()

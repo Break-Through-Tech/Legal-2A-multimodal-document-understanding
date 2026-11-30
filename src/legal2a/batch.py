@@ -6,8 +6,8 @@ from pathlib import Path
 import pandas as pd
 from datasets import load_dataset
 from sklearn.metrics import f1_score
-from pipeline import predict, review_reasons, CUT_OFF, UNREADABLE, NO_STRUCTURE
-from extract_grok import extract, make_client, field_accuracy
+from legal2a.pipeline import predict, review_reasons, CUT_OFF, UNREADABLE, NO_STRUCTURE
+from legal2a.extract import extract, make_client, field_accuracy
 
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--split", default="test"); ap.add_argument("--limit", type=int)

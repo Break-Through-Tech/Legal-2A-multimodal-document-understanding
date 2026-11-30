@@ -3,8 +3,8 @@ import json
 from pathlib import Path
 import streamlit as st
 from PIL import Image
-from pipeline import predict, review_reasons, freeform_classes
-from extract_grok import extract, short_error
+from legal2a.pipeline import predict, review_reasons, freeform_classes
+from legal2a.extract import extract, short_error
 
 MAX_WAIT = 60   # seconds the page will wait on a rate limit before giving up
 

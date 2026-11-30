@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 import joblib, numpy as np
-from embed import embed_image
+from legal2a.embed import embed_image
 
 _art = None
 

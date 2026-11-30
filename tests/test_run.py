@@ -1,10 +1,11 @@
 """Offline check of run_all with a FAKE LLM client (no network calls to any LLM). Usage: python test_run_all.py"""
 import json, re, os, tempfile
 from types import SimpleNamespace as NS
-import pandas as pd, run_all
+import pandas as pd
+from legal2a import batch as run_all
 from PIL import Image
-from extract_grok import extract
-from pipeline import review_reasons, CUT_OFF, UNREADABLE, NO_STRUCTURE
+from legal2a.extract import extract
+from legal2a.pipeline import review_reasons, CUT_OFF, UNREADABLE, NO_STRUCTURE
 
 def prompt_schema(kw):
     return json.loads(kw["messages"][1]["content"][0]["text"].split("Schema:\n", 1)[1])
@@ -76,8 +77,8 @@ assert y.needs_review.all() and y.review_reason.str.contains(NO_STRUCTURE, regex
 print("free-form rule OK")
 
 # provider errors become one short sentence
-import extract_grok as llm
-from extract_grok import short_error
+from legal2a import extract as llm
+from legal2a.extract import short_error
 for msg in ("Error code: 413 - request too large", "Request is still too large at the smallest size."):
     assert "413" in short_error(RuntimeError(msg)), msg
 assert short_error(RuntimeError("still rate limited after 6 tries")) == "Rate limit reached, try again in a few minutes."
