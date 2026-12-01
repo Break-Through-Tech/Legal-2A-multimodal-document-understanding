@@ -1,0 +1,171 @@
+{
+  "type": [
+    "null",
+    "object"
+  ],
+  "properties": {
+    "documentNumber": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Unique identifier for the invoice"
+    },
+    "issueDate": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Date the invoice was issued"
+    },
+    "mostRecentShipment": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Shipment with the most recent date (closest to today's date), always the last item in the list",
+      "properties": {
+        "sender": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "properties": {
+            "company": {
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Sender's company name as it appears"
+            },
+            "city": {
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "City of the sender as it appears, excluding zip code"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "shipmentNumber": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Unique identifier for the shipment"
+        },
+        "date": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Date of the shipment"
+        },
+        "recipient": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "properties": {
+            "zipCode": {
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Zip code of the recipient as it appears"
+            },
+            "company": {
+              "type": [
+                "null",
+                "string"
+              ],
+              "description": "Recipient's company name as it appears"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "referenceNumber": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Reference number for the shipment, must return null if not provided"
+        },
+        "serviceType": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Type of shipping service used as it appears"
+        },
+        "additionalCharges": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "Details of additional charges applied to the shipment",
+          "items": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "properties": {
+              "description": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "Description of the additional charge as it appears"
+              },
+              "grossValue": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Gross value of the charge, including VAT"
+              },
+              "amount": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Amount of the additional charge"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "weightInKg": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "Weight of the shipment in kilograms"
+        },
+        "baseCharge": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "Base charge for the shipment"
+        },
+        "numberOfShipments": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "Total number of shipments"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

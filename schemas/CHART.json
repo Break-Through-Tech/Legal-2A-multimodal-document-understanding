@@ -1,0 +1,278 @@
+{
+  "type": [
+    "null",
+    "object"
+  ],
+  "properties": {
+    "constructionLaborForce2022": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "required": [],
+        "properties": {},
+        "additionalProperties": false
+      },
+      "description": "Breakdown of the 2022 construction labor force by occupation category, in percentage terms"
+    },
+    "current": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "required": [],
+      "properties": {},
+      "additionalProperties": false
+    },
+    "builderLaborShortages": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "required": [],
+        "properties": {},
+        "additionalProperties": false
+      },
+      "description": "List of builder/construction occupations and their shortage percentages"
+    },
+    "sampleSize2024": {
+      "type": [
+        "null",
+        "number"
+      ],
+      "description": "Number of respondents in 2024"
+    },
+    "highestPaidOccupations": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "List of highest paid construction occupations in 2023, showing median pay and top 25% pay (annual salaries in USD).",
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "medianPay": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Median annual pay (in USD). If not available, use null."
+          },
+          "top25PercentPay": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Annual pay (in USD) at or above the 75th percentile (top 25%). If not available, use null."
+          },
+          "occupationName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the occupation",
+            "enum": [
+              "ELEVATOR_INSTALLER_REPAIRER",
+              "CONSTRUCTION_SUPERVISOR",
+              "BOILERMAKER",
+              "BUILDING_INSPECTOR",
+              "PILE_DRIVER_OPERATOR",
+              "TAPER",
+              "IRON_STEEL_WORKER",
+              "ELECTRICIAN",
+              "SHEET_METAL_WORKER",
+              "BRICK_BLOCK_MASON",
+              "OPERATING_ENGINEER",
+              "CARPENTER",
+              "DRYWALL_INSTALLER",
+              "STONE_MASON",
+              "Chief Executives",
+              "Lawyers",
+              "Architectural/Engineering Managers",
+              "CIS Managers",
+              "Financial Managers",
+              "Sales Managers",
+              "Human Resources Managers",
+              "Purchasing Managers",
+              "Commercial Pilots",
+              "Compensation/ Benefits Managers",
+              "Marketing Managers",
+              "Industrial Production Managers",
+              null
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "sampleSize": {
+      "type": [
+        "null",
+        "number"
+      ],
+      "description": "Number of respondents (n)"
+    },
+    "byAge": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "required": [],
+        "properties": {},
+        "additionalProperties": false
+      },
+      "description": "2020 termination rates broken down by age group"
+    },
+    "channels": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "sampleSize2023": {
+      "type": [
+        "null",
+        "number"
+      ],
+      "description": "Number of respondents in 2023"
+    },
+    "categoryBreakdown": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "required": [],
+        "properties": {},
+        "additionalProperties": false
+      },
+      "description": "Classification of the most impactful outage on a scale of 1\u20135, along with percentage of total respondents"
+    },
+    "regions": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "averagePUEOverTime": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "required": [],
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    "causeBreakdown": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "required": [],
+        "properties": {},
+        "additionalProperties": false
+      },
+      "description": "List of causes for the most recent impactful outage, with associated percentages"
+    },
+    "byGender": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "required": [],
+        "properties": {},
+        "additionalProperties": false
+      },
+      "description": "2020 termination rates broken down by gender"
+    },
+    "concerns": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "required": [],
+        "properties": {},
+        "additionalProperties": false
+      },
+      "description": "List of data center concerns along with associated concern levels"
+    },
+    "title": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "current_production_efficiency": {
+      "type": [
+        "null",
+        "number"
+      ],
+      "description": ""
+    }
+  },
+  "required": [],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

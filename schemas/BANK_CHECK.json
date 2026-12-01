@@ -1,0 +1,170 @@
+{
+  "type": [
+    "null",
+    "object"
+  ],
+  "properties": {
+    "checks": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "personalInfo": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "properties": {
+              "state": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "firstName": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "address": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "city": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "zip": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "lastName": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "checkInfo": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "properties": {
+              "amountInWords": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "Amount in words, excluding the word 'dollars'"
+              },
+              "memo": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "date": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "Date of the check, formatted as YYYY-MM-DD"
+              },
+              "payee": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "micr": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "properties": {
+                  "checkNumber": {
+                    "type": [
+                      "null",
+                      "number"
+                    ],
+                    "description": "Check number, usually 4 digits"
+                  },
+                  "accountNumber": {
+                    "type": [
+                      "null",
+                      "number"
+                    ],
+                    "description": "Account number, usually 8 - 12 digits"
+                  },
+                  "routingNumber": {
+                    "type": [
+                      "null",
+                      "number"
+                    ],
+                    "description": "Routing number, usually 9 digits"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "amount": {
+                "type": [
+                  "null",
+                  "number"
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "bankInfo": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "properties": {
+              "bank": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "enum": [
+                  "CHASE",
+                  "BANK_OF_AMERICA",
+                  "WELLS_FARGO",
+                  "CITIBANK",
+                  "US_BANK",
+                  null
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

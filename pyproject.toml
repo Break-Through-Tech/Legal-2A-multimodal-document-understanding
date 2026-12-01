@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "legal2a"
+version = "0.1.0"
+description = "Classify scanned documents, flag the ones a person must check, and extract their fields as JSON"
+readme = "README.md"
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 120
+extend-exclude = "^/(ah-clustering-experiment|notebooks|data)/"
+
+[tool.ruff]
+line-length = 120
+# teammates' work, notebooks and downloaded folders are not linted
+extend-exclude = ["ah-clustering-experiment", "notebooks", "data", "legal_idp-*", "*_bench-*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# score_predictions.py sits in the repo root
+pythonpath = ["."]
+# live tests need the real data, model or an API key: run them with  pytest -m live
+addopts = "-m 'not live' --strict-markers"
+markers = ["live: needs the real embeddings, dataset, SigLIP model or an API key"]

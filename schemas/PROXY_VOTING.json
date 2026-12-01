@@ -1,0 +1,214 @@
+{
+  "type": [
+    "null",
+    "object"
+  ],
+  "properties": {
+    "transferAgent": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Name of the transfer agent exactly as it appears, just the name."
+    },
+    "transferAgentState": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "State of the transfer agent exactly as it appears"
+    },
+    "company": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Name of the voting company, exactly as it appears in the page header"
+    },
+    "companyZip": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Zip code of the company's location as it appears"
+    },
+    "signerLastName": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Last name of the signer, located in the signature section"
+    },
+    "meetingDate": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Date of the company's meeting as it appears"
+    },
+    "companyState": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "State of the company exactly as it appears"
+    },
+    "mailDate": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Date the document was mailed as it appears"
+    },
+    "votingBreakdown": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "description": "List of brokers and their votes (for, against, abstain) for proposals as shown in the table. Don't include undefined rows.",
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "proposals": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "Breakdown of votes (for, against, abstain) for each proposal by the broker",
+            "items": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "properties": {
+                "voteToDate": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "description": "Votes to date for the proposal",
+                  "properties": {
+                    "against": {
+                      "type": [
+                        "null",
+                        "number"
+                      ],
+                      "description": "Votes to date against, must return null if not provided"
+                    },
+                    "abstain": {
+                      "type": [
+                        "null",
+                        "number"
+                      ],
+                      "description": "Votes to date abstained, must return null if not provided"
+                    },
+                    "for": {
+                      "type": [
+                        "null",
+                        "number"
+                      ],
+                      "description": "Votes to date for, must return null if not provided"
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "recentVotes": {
+                  "type": [
+                    "null",
+                    "object"
+                  ],
+                  "description": "Votes cast in the most recent session for the proposal (not votes to date)",
+                  "properties": {
+                    "against": {
+                      "type": [
+                        "null",
+                        "number"
+                      ],
+                      "description": "Most recent votes against, must return null if not provided"
+                    },
+                    "abstain": {
+                      "type": [
+                        "null",
+                        "number"
+                      ],
+                      "description": "Most recent votes abstained, must return null if not provided"
+                    },
+                    "for": {
+                      "type": [
+                        "null",
+                        "number"
+                      ],
+                      "description": "Most recent votes for, must return null if not provided"
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false
+                },
+                "proposalId": {
+                  "type": [
+                    "null",
+                    "string"
+                  ],
+                  "description": "Proposal ID exactly as it appears, including any asterisks if present"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "totalSharePositions": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Total shares held by the broker"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "cusipNumber": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Unique identifier for the company's shares"
+    },
+    "signedDate": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Date the document was signed as it appears, must return null if not signed"
+    },
+    "companyAddress": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Street address of the company exactly as it appears, only including number and street"
+    },
+    "recordDate": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Record date for determining voting eligibility as it appears"
+    },
+    "transferAgentZip": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Zip code of the transfer agent's location exactly as it appears"
+    }
+  },
+  "required": [],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

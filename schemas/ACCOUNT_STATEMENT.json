@@ -1,0 +1,177 @@
+{
+  "type": [
+    "null",
+    "object"
+  ],
+  "properties": {
+    "portfolioSummary": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Overview of the portfolio with balances and changes",
+      "properties": {
+        "changes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "Summary of portfolio changes. Include only changes. Do not include starting and ending balance in this list.",
+          "items": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "properties": {
+              "description": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "Description of the change"
+              },
+              "yearToDate": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Amount recorded year to date"
+              },
+              "currentPeriod": {
+                "type": [
+                  "null",
+                  "number"
+                ],
+                "description": "Amount recorded during the current period"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "currentPeriodEndingBalance": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "The current ending balance of the portfolio"
+        },
+        "currentPeriodBeginningBalance": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "The current starting balance of the portfolio"
+        },
+        "ytdEndingBalance": {
+          "type": [
+            "null",
+            "number"
+          ],
+          "description": "The year to date ending balance of the portfolio"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "clientServices": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Client representative",
+      "properties": {
+        "consultantName": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Full name of the client representative"
+        },
+        "consultantId": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Client representative id"
+        },
+        "contactInfo": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Phone number of the client representative"
+        },
+        "address": {
+          "type": [
+            "null",
+            "string"
+          ],
+          "description": "Full address of the client representative"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "institution": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Name of the financial institution"
+    },
+    "accountInfo": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Summary of account settings and investment elections",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "tableData": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "oneDayChange": {
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "ytdPriceChange": {
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "etfName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "assetClass": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

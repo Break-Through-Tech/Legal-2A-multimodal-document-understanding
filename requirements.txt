@@ -1,20 +1,15 @@
-# Core data handling — pinned to what's known to work together (2026-09-27)
+# Packages the code imports, pinned to the versions it was run with
 datasets==5.0.1
-pandas==3.0.6
+joblib==1.6.0
+jsonschema==4.26.0
 numpy==2.5.3
+openai==3.48.0
+pandas==3.0.6
 pillow==12.3.0
-pyarrow==25.0.1
-pyyaml
-
-# EDA / clustering / classical baselines
-matplotlib==3.11.2
+python-dotenv==1.2.4
 scikit-learn==1.9.1
-umap-learn
-
-# Deterministic JSON validation (extraction stage, November)
-jsonschema
-
-# --- Not yet pinned: added when each pipeline stage is built ---
-# torch, transformers, colpali-engine   -> embeddings stage (see src/embeddings/)
-# pytesseract or easyocr                -> OCR-text channel (sandbox-only per Sept scope decision,
-#                                           see src/ingestion/scope_policy.md)
+scipy==1.18.1
+sentencepiece==0.2.3  # needed by the SigLIP processor
+streamlit==1.67.0
+torch==2.14.0
+transformers==5.17.0

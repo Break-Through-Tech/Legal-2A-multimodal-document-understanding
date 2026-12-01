@@ -1,0 +1,138 @@
+{
+  "type": [
+    "null",
+    "object"
+  ],
+  "properties": {
+    "checkpoints": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "category": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "items": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "properties": {
+                "checkpoint": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "notes": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "status": {
+                  "type": [
+                    "null",
+                    "string"
+                  ],
+                  "enum": [
+                    "functional",
+                    "needsService",
+                    "defective",
+                    "pass",
+                    "fail",
+                    "na",
+                    null
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "equipmentInfo": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "inspectionDate": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "inspector": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "equipmentId": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "model": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "department": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "overallStatus": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "passedInspection": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "nextInspectionDue": {
+          "type": [
+            "null",
+            "string"
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

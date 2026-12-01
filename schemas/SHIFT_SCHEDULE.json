@@ -1,0 +1,107 @@
+{
+  "type": [
+    "null",
+    "object"
+  ],
+  "properties": {
+    "facility": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "employees": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "shifts": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "null",
+                "object"
+              ],
+              "properties": {
+                "notes": {
+                  "type": [
+                    "null",
+                    "string"
+                  ],
+                  "description": "Notes for the shift. Only required for Leave."
+                },
+                "type": {
+                  "type": [
+                    "null",
+                    "string"
+                  ],
+                  "enum": [
+                    "Morning",
+                    "Afternoon",
+                    "Night",
+                    "Leave",
+                    "empty",
+                    null
+                  ]
+                },
+                "hours": {
+                  "type": [
+                    "null",
+                    "string"
+                  ],
+                  "description": "Shift hours, ex. 07:00-15:00. Only required for Morning, Afternoon, and Night."
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "employeeName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "employeeId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "department": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "weekStartDate": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "title": {
+      "type": [
+        "null",
+        "string"
+      ]
+    }
+  },
+  "required": [],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

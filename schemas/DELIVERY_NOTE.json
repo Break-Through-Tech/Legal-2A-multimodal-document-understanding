@@ -1,0 +1,324 @@
+{
+  "type": [
+    "null",
+    "object"
+  ],
+  "properties": {
+    "header": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "properties": {
+        "projectName": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "date": {
+          "type": [
+            "null",
+            "string"
+          ]
+        },
+        "to": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "properties": {
+            "vatNumber": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "attention": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "location": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "email": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "reference": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "companyName": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "tel": {
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "from": {
+          "type": [
+            "null",
+            "object"
+          ],
+          "properties": {
+            "vatNumber": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "location": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "email": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "reference": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "companyName": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "tel": {
+              "type": [
+                "null",
+                "string"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "items": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "productSpecsJson": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "properties": {
+              "physical": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "properties": {
+                  "mountingType": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "enum": [
+                      "surface",
+                      "recessed",
+                      "track",
+                      null
+                    ]
+                  },
+                  "material": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "enum": [
+                      "aluminum",
+                      "steel",
+                      "plastic",
+                      null
+                    ]
+                  },
+                  "weight": {
+                    "type": [
+                      "null",
+                      "number"
+                    ]
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "ratings": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "properties": {
+                  "protection": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "enum": [
+                      "ip65",
+                      "ip66",
+                      "ip67",
+                      null
+                    ]
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              "power": {
+                "type": [
+                  "null",
+                  "object"
+                ],
+                "properties": {
+                  "inputVoltage": {
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "enum": [
+                      "100-240v",
+                      "100-277v",
+                      "220-240v",
+                      null
+                    ]
+                  },
+                  "efficiency": {
+                    "type": [
+                      "null",
+                      "number"
+                    ],
+                    "description": "Efficiency in percentage, 0-100"
+                  },
+                  "powerFactor": {
+                    "type": [
+                      "null",
+                      "number"
+                    ]
+                  },
+                  "watts": {
+                    "type": [
+                      "null",
+                      "number"
+                    ]
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "quantity": {
+            "type": [
+              "null",
+              "number"
+            ]
+          },
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "enum": [
+              "LED Luminaire",
+              "Power Supply",
+              "Control System",
+              "Mounting Bracket",
+              "LED Driver",
+              "Cable Assembly",
+              "Junction Box",
+              "Sensor Module",
+              null
+            ]
+          },
+          "unit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "enum": [
+              "pcs",
+              "set",
+              "unit",
+              null
+            ]
+          },
+          "brand": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "enum": [
+              "Philips",
+              "Osram",
+              "Schneider Electric",
+              "Siemens",
+              "ABB",
+              "Lutron",
+              "Legrand",
+              "Mean Well",
+              null
+            ]
+          },
+          "reference": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sn": {
+            "type": [
+              "null",
+              "number"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

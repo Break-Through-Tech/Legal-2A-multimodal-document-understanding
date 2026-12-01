@@ -1,0 +1,118 @@
+{
+  "type": [
+    "null",
+    "object"
+  ],
+  "properties": {
+    "manager": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "date": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "title": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "distNumber": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "consultants": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "sales": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "BB Sales"
+          },
+          "puerReturns": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Puer Returns"
+          },
+          "puerSales": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Puer Sales"
+          },
+          "returns": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "BB Returns"
+          },
+          "consultantName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "idNumber": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "total": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "BB Total"
+          },
+          "puerTotal": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Puer Total"
+          },
+          "sfmCode": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "grandTotal": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Grand Total"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

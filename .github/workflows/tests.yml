@@ -1,0 +1,25 @@
+name: tests
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      # the CPU build of torch: far smaller than the default one, and the tests never run a model
+      - run: pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-dev.txt
+      - run: pip install -e . --no-deps
+      # settings in pyproject.toml leave ah-clustering-experiment/ out of all three
+      - run: ruff check .
+      - run: black --check .
+      - run: pytest

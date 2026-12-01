@@ -1,0 +1,171 @@
+{
+  "type": [
+    "null",
+    "object"
+  ],
+  "properties": {
+    "isNewTherapy": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Indicates if requested medicine is new, must return true or false"
+    },
+    "firstName": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Patient's first name"
+    },
+    "spouseName": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Spouse's name"
+    },
+    "city": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Patient's city as it appears"
+    },
+    "reviewOfSymptoms": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Indicates if specific symptoms are present or not",
+      "properties": {
+        "chills": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Indicates if patient has experienced chills, must return true or false"
+        },
+        "excessiveBruising": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Indicates if patient has experienced excessive bruising, must return true or false"
+        },
+        "irregularHeartRate": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Indicates if patient has experienced an irregular heart rate, must return true or false"
+        },
+        "hearingLoss": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Indicates if patient has experienced hearing loss, must return true or false"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "maritalStatus": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Patient's marital status"
+    },
+    "isHospitalized": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Indicates if patient has been hospitalized in the past year, must return true or false"
+    },
+    "state": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Patient's state as it appears"
+    },
+    "previousHealthHistory": {
+      "type": [
+        "null",
+        "object"
+      ],
+      "description": "Details of patient's previous health history",
+      "properties": {
+        "overTheCounterDrugs": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "List of over-the-counter drugs that patient uses, must return null if not provided",
+          "items": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "accidentsOrInjuries": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "List of accidents or injuries that patient has experienced, must return null if not provided",
+          "items": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "address": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Street address of the patient as it appears, only including number and street"
+    },
+    "lastName": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Patient's last name"
+    },
+    "dob": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Patient's date of birth as it appears"
+    },
+    "zip": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Patient's ZIP code as it appears"
+    },
+    "spousePhone": {
+      "type": [
+        "null",
+        "string"
+      ],
+      "description": "Spouse's phone number as it appear"
+    }
+  },
+  "required": [],
+  "additionalProperties": false,
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
