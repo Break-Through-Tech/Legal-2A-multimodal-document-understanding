@@ -30,6 +30,8 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# score_predictions.py sits in the repo root
+pythonpath = ["."]
 # live tests need the real data, model or an API key: run them with  pytest -m live
 addopts = "-m 'not live' --strict-markers"
 markers = ["live: needs the real embeddings, dataset, SigLIP model or an API key"]

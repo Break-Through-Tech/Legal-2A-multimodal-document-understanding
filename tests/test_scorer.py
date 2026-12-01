@@ -2,6 +2,7 @@
 
 Covers the five required cases plus the edge cases found while probing malformed inputs.
 """
+
 import os
 import tempfile
 import unittest
@@ -10,12 +11,20 @@ from types import SimpleNamespace as NS
 
 import pandas as pd
 from jsonschema import Draft7Validator
+from jsonschema.exceptions import SchemaError
 from PIL import Image
 
-from extract_grok import (extract, field_accuracy, filled_ratio, flatten, norm,
-                          parse_json, value_recall)
-from score_predictions import (compare, filled_of, load_predictions, load_schemas,
-                               score_from_results_csv, score_record, summarise)
+from legal2a.extract import extract, parse_json
+from legal2a.scoring import field_accuracy, filled_ratio, flatten, norm, value_recall
+from score_predictions import (
+    compare,
+    filled_of,
+    load_predictions,
+    load_schemas,
+    score_from_results_csv,
+    score_record,
+    summarise,
+)
 
 SCHEMA = {
     "$schema": "http://json-schema.org/draft-07/schema#",
@@ -54,8 +63,7 @@ def record(data=None, error=None, document_id=1, cls="INVOICE", drop_data=False)
 
 
 def score(data=None, error=None, truth=True, cls="INVOICE"):
-    return score_record(record(data, error, cls=cls), SCHEMAS,
-                        {1: TRUTH} if truth else None)
+    return score_record(record(data, error, cls=cls), SCHEMAS, {1: TRUTH} if truth else None)
 
 
 class Validator(unittest.TestCase):
@@ -116,8 +124,13 @@ class Scorer(unittest.TestCase):
 
     def test_self_comparison_on_a_real_shaped_truth_scores_one(self):
         # Shape taken from the dataset: nested objects, a list of objects, mixed types.
-        reference = {"id": 4, "date": "2024-01-01", "amount": 12.5, "paid": True,
-                     "lines": [{"desc": "A", "qty": 2}, {"desc": "B", "qty": 1}]}
+        reference = {
+            "id": 4,
+            "date": "2024-01-01",
+            "amount": 12.5,
+            "paid": True,
+            "lines": [{"desc": "A", "qty": 2}, {"desc": "B", "qty": 1}],
+        }
         row = score_record(record(reference), SCHEMAS, {1: reference})
         self.assertAlmostEqual(row["field_accuracy"], 1.0, places=9)
         self.assertAlmostEqual(row["value_recall"], 1.0, places=9)
@@ -213,16 +226,22 @@ class BrokenSchema(unittest.TestCase):
     """Finding 2: a schema can itself be invalid, which is not the model's fault."""
 
     def test_enum_is_not_a_valid_draft7_type(self):
-        broken = {"type": ["null", "object"],
-                  "properties": {"x": {"type": ["enum", "null"], "enum": ["A", None]}},
-                  "required": [], "additionalProperties": False}
-        with self.assertRaises(Exception):
+        broken = {
+            "type": ["null", "object"],
+            "properties": {"x": {"type": ["enum", "null"], "enum": ["A", None]}},
+            "required": [],
+            "additionalProperties": False,
+        }
+        with self.assertRaises(SchemaError):
             Draft7Validator.check_schema(broken)
 
     def test_broken_schema_is_surfaced_not_scored_as_a_model_error(self):
-        broken = {"type": ["null", "object"],
-                  "properties": {"bank": {"type": ["enum", "null"], "enum": ["A", None]}},
-                  "required": [], "additionalProperties": False}
+        broken = {
+            "type": ["null", "object"],
+            "properties": {"bank": {"type": ["enum", "null"], "enum": ["A", None]}},
+            "required": [],
+            "additionalProperties": False,
+        }
         # The class name must match the schema key, or the record is malformed instead.
         row = score_record(record({"bank": "A"}, cls="BROKEN"), {"BROKEN": broken}, {1: {"bank": "A"}})
         self.assertTrue(row["errors"], row)
@@ -240,8 +259,7 @@ class Loading(unittest.TestCase):
         return path
 
     def test_duplicate_ids_are_rejected(self):
-        path = self.write('{"id": 1, "class": "INVOICE", "data": {}}\n'
-                          '{"id": 1, "class": "INVOICE", "data": {}}\n')
+        path = self.write('{"id": 1, "class": "INVOICE", "data": {}}\n' '{"id": 1, "class": "INVOICE", "data": {}}\n')
         with self.assertRaises(SystemExit) as raised:
             load_predictions(path)
         self.assertIn("one record per document", str(raised.exception))
@@ -261,7 +279,7 @@ class Loading(unittest.TestCase):
 
     def test_non_object_line_is_rejected(self):
         with self.assertRaises(SystemExit):
-            load_predictions(self.write('[1, 2, 3]\n'))
+            load_predictions(self.write("[1, 2, 3]\n"))
 
     def test_missing_file_is_named(self):
         with self.assertRaises(SystemExit) as raised:
@@ -292,44 +310,45 @@ class ExtractContract(unittest.TestCase):
     def fake_client(self, raw):
         def create(**kwargs):
             return NS(choices=[NS(message=NS(content=raw))])
+
         return NS(chat=NS(completions=NS(create=create)))
 
     def image(self):
         return Image.new("RGB", (32, 32), "white")
 
     def schema(self):
-        return {"type": ["null", "object"],
-                "properties": {"vendor": {"type": ["null", "string"]}},
-                "required": [], "additionalProperties": False}
+        return {
+            "type": ["null", "object"],
+            "properties": {"vendor": {"type": ["null", "string"]}},
+            "required": [],
+            "additionalProperties": False,
+        }
 
     def test_returns_the_five_expected_keys(self):
-        result = extract(self.image(), self.schema(), self.fake_client('{"vendor": "A"}'),
-                         model="fake", retries=0)
-        self.assertEqual(set(result), {"data", "valid", "errors", "raw", "filled"})
+        result = extract(self.image(), self.schema(), self.fake_client('{"vendor": "A"}'), model="fake", retries=0)
+        # extract() later gained "truncated" and "unreadable"; the original five must stay.
+        self.assertLessEqual({"data", "valid", "errors", "raw", "filled"}, set(result))
 
     def test_correct_dict_validates_with_filled_one(self):
-        result = extract(self.image(), self.schema(), self.fake_client('{"vendor": "A"}'),
-                         model="fake", retries=0)
+        result = extract(self.image(), self.schema(), self.fake_client('{"vendor": "A"}'), model="fake", retries=0)
         self.assertTrue(result["valid"])
         self.assertEqual(result["filled"], 1.0)
 
     def test_empty_object_validates_with_filled_zero(self):
-        result = extract(self.image(), self.schema(), self.fake_client("{}"),
-                         model="fake", retries=0)
+        result = extract(self.image(), self.schema(), self.fake_client("{}"), model="fake", retries=0)
         self.assertTrue(result["valid"])
         self.assertEqual(result["filled"], 0.0)
 
     def test_bare_string_is_invalid_but_extract_reports_filled_one(self):
-        result = extract(self.image(), self.schema(), self.fake_client('"Acme"'),
-                         model="fake", retries=0)
+        result = extract(self.image(), self.schema(), self.fake_client('"Acme"'), model="fake", retries=0)
         self.assertFalse(result["valid"])
-        self.assertEqual(result["filled"], 1.0)     # extract() reports 1.0 ...
-        self.assertEqual(filled_of(result["data"]), 0.0)   # ... scorer reports 0.0
+        self.assertEqual(result["filled"], 1.0)  # extract() reports 1.0 ...
+        self.assertEqual(filled_of(result["data"]), 0.0)  # ... scorer reports 0.0
 
     def test_extra_field_is_invalid_and_agrees_on_fill(self):
-        result = extract(self.image(), self.schema(),
-                         self.fake_client('{"vendor": "A", "bogus": 1}'),
-                         model="fake", retries=0)
+        result = extract(
+            self.image(), self.schema(), self.fake_client('{"vendor": "A", "bogus": 1}'), model="fake", retries=0
+        )
         self.assertFalse(result["valid"])
         self.assertEqual(result["filled"], 1.0)
 
@@ -366,11 +385,13 @@ class ResultsCsv(unittest.TestCase):
     """The recorded aggregate path. results.csv does not keep the extracted JSON."""
 
     def test_aggregates_recorded_columns(self):
-        frame = pd.DataFrame([
-            {"id": 1, "json_valid": True, "filled": 0.8, "field_accuracy": 0.9},
-            {"id": 2, "json_valid": False, "filled": 0.0, "field_accuracy": None},
-            {"id": 3, "json_valid": None, "filled": None, "field_accuracy": None},
-        ])
+        frame = pd.DataFrame(
+            [
+                {"id": 1, "json_valid": True, "filled": 0.8, "field_accuracy": 0.9},
+                {"id": 2, "json_valid": False, "filled": 0.0, "field_accuracy": None},
+                {"id": 3, "json_valid": None, "filled": None, "field_accuracy": None},
+            ]
+        )
         path = os.path.join(tempfile.mkdtemp(), "results.csv")
         frame.to_csv(path, index=False)
         summary = score_from_results_csv(path)
@@ -401,10 +422,12 @@ class Comparability(unittest.TestCase):
 
     def test_mismatched_denominators_raise_a_warning(self):
         left = summarise([score_record(record(TRUTH, document_id=1), SCHEMAS, {1: TRUTH})])
-        right = summarise([
-            score_record(record(TRUTH, document_id=1), SCHEMAS, {1: TRUTH}),
-            score_record(record(TRUTH, document_id=2), SCHEMAS, {2: TRUTH}),
-        ])
+        right = summarise(
+            [
+                score_record(record(TRUTH, document_id=1), SCHEMAS, {1: TRUTH}),
+                score_record(record(TRUTH, document_id=2), SCHEMAS, {2: TRUTH}),
+            ]
+        )
         text = "\n".join(compare(left, right, "a", "b"))
         self.assertIn("WARNING", text)
         self.assertIn("not directly comparable", text)

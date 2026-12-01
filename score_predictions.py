@@ -3,6 +3,7 @@
 Reads a JSONL of {"id", "class", "data"} or {"id", "class", "error"} records. A record
 is answered, a failure, or malformed; the three are never mixed into one rate.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -13,7 +14,7 @@ from pathlib import Path
 import pandas as pd
 from jsonschema import Draft7Validator
 
-from extract_grok import field_accuracy, filled_ratio, value_recall
+from legal2a.scoring import field_accuracy, filled_ratio, value_recall
 
 REQUIRED_RESULT_COLUMNS = ("json_valid", "filled", "field_accuracy")
 
@@ -108,29 +109,36 @@ def schema_errors(data, schema: dict) -> tuple[bool, list[str]]:
     """Validate one prediction against its class schema."""
     try:
         validator = Draft7Validator(schema)
-        errors = [f"{'/'.join(map(str, e.path)) or '<root>'}: {e.message}"
-                  for e in validator.iter_errors(data)]
+        errors = [f"{'/'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in validator.iter_errors(data)]
         return not errors, errors
-    except Exception as error:                     # the schema is broken, not the answer
+    except Exception as error:  # the schema is broken, not the answer
         return False, [f"SCHEMA PROBLEM: {str(error)[:200]}"]
 
 
-def score_record(record: dict, schemas: dict[str, dict],
-                 truth: dict[int, object] | None = None) -> dict:
+def score_record(record: dict, schemas: dict[str, dict], truth: dict[int, object] | None = None) -> dict:
     """Score one prediction. Failure, malformed and answered are distinct states."""
     document_id = int(record["id"])
-    row = {"id": document_id, "class": record.get("class"), "state": "answered",
-           "failure_reason": "", "malformed_reason": "",
-           "valid": False, "errors": [], "filled": 0.0, "object_answer": False,
-           "field_accuracy": None, "value_recall": None, "has_truth": False}
+    row = {
+        "id": document_id,
+        "class": record.get("class"),
+        "state": "answered",
+        "failure_reason": "",
+        "malformed_reason": "",
+        "valid": False,
+        "errors": [],
+        "filled": 0.0,
+        "object_answer": False,
+        "field_accuracy": None,
+        "value_recall": None,
+        "has_truth": False,
+    }
 
     if record.get("error") is not None:
         row.update(state="failure", failure_reason=str(record["error"])[:120])
         return row
 
     if "data" not in record:
-        row.update(state="malformed",
-                   malformed_reason="record has neither 'data' nor 'error'")
+        row.update(state="malformed", malformed_reason="record has neither 'data' nor 'error'")
         return row
 
     data = record["data"]
@@ -140,8 +148,7 @@ def score_record(record: dict, schemas: dict[str, dict],
         return row
 
     valid, errors = schema_errors(data, schema)
-    row.update(valid=valid, errors=errors, filled=filled_of(data),
-               object_answer=isinstance(data, dict))
+    row.update(valid=valid, errors=errors, filled=filled_of(data), object_answer=isinstance(data, dict))
 
     reference = (truth or {}).get(document_id)
     row["has_truth"] = reference is not None
@@ -183,8 +190,7 @@ def summarise(rows: list[dict]) -> dict:
         "schema_pass_rate": (sum(1 for r in answered if r["valid"]) / len(answered)) if answered else None,
         "schema_pass_denominator": len(answered),
         "schema_failures": sum(1 for r in answered if not r["valid"]),
-        "schema_problem": sum(1 for r in answered
-                              if any(str(e).startswith("SCHEMA PROBLEM") for e in r["errors"])),
+        "schema_problem": sum(1 for r in answered if any(str(e).startswith("SCHEMA PROBLEM") for e in r["errors"])),
         "non_object_answers": sum(1 for r in answered if not r["object_answer"]),
         "mean_field_accuracy": _mean([r["field_accuracy"] for r in scored]),
         "mean_value_recall": _mean([r["value_recall"] for r in scored]),
@@ -253,8 +259,9 @@ def format_report(summary: dict, per_class: dict | None = None) -> str:
     if summary.get("schema_problem"):
         lines.append(f"    of which broken schema : {summary['schema_problem']}")
     if summary.get("non_object_answers"):
-        lines.append(f"non-object answers     : {summary['non_object_answers']}"
-                     "  (a string or number, not a JSON object)")
+        lines.append(
+            f"non-object answers     : {summary['non_object_answers']}" "  (a string or number, not a JSON object)"
+        )
     lines += [
         f"mean field accuracy    : {_num(summary['mean_field_accuracy'])}"
         f"  (over {summary['field_accuracy_denominator']} with truth)",
@@ -273,15 +280,24 @@ def format_report(summary: dict, per_class: dict | None = None) -> str:
             lines.append(
                 f"{name:<30}{block['records']:>5}{_pct(block['schema_pass_rate']):>8}"
                 f"{_num(block['mean_field_accuracy']):>11}{_num(block['mean_filled']):>9}"
-                f"{block['failures']:>6}{block['malformed']:>5}")
+                f"{block['failures']:>6}{block['malformed']:>5}"
+            )
     return "\n".join(lines)
 
 
 def compare(left: dict, right: dict, left_name: str, right_name: str) -> list[str]:
     """Side-by-side, with the denominators that make a difference readable or misleading."""
-    keys = ("records", "answered", "failures", "malformed", "schema_pass_rate",
-            "schema_pass_denominator", "mean_field_accuracy", "field_accuracy_denominator",
-            "mean_filled")
+    keys = (
+        "records",
+        "answered",
+        "failures",
+        "malformed",
+        "schema_pass_rate",
+        "schema_pass_denominator",
+        "mean_field_accuracy",
+        "field_accuracy_denominator",
+        "mean_filled",
+    )
     lines = [f"{'metric':<32}{left_name:>16}{right_name:>16}", "-" * 64]
     for key in keys:
         a, b = left.get(key), right.get(key)
@@ -293,12 +309,14 @@ def compare(left: dict, right: dict, left_name: str, right_name: str) -> list[st
         warnings.append(
             f"schema pass rate uses different denominators "
             f"({left['schema_pass_denominator']} vs {right['schema_pass_denominator']}); "
-            "the two rates are not directly comparable")
+            "the two rates are not directly comparable"
+        )
     if left["field_accuracy_denominator"] != right["field_accuracy_denominator"]:
         warnings.append(
             f"field accuracy uses different denominators "
             f"({left['field_accuracy_denominator']} vs {right['field_accuracy_denominator']}); "
-            "the two means are not directly comparable")
+            "the two means are not directly comparable"
+        )
     if left["mean_field_accuracy"] is not None and right["mean_field_accuracy"] is not None:
         delta = right["mean_field_accuracy"] - left["mean_field_accuracy"]
         lines.append(f"field accuracy delta (right - left): {delta:+.4f}")
@@ -324,25 +342,28 @@ def _score_file(args, path: Path) -> tuple[dict, dict | None, list[dict]]:
         for name in sorted({r["class"] or "<unknown>" for r in rows}):
             subset = [r for r in rows if (r["class"] or "<unknown>") == name]
             block = summarise(subset)
-            per_class[name] = {"records": block["records"],
-                               "schema_pass_rate": block["schema_pass_rate"],
-                               "mean_field_accuracy": block["mean_field_accuracy"],
-                               "mean_filled": block["mean_filled"],
-                               "failures": block["failures"],
-                               "malformed": block["malformed"]}
+            per_class[name] = {
+                "records": block["records"],
+                "schema_pass_rate": block["schema_pass_rate"],
+                "mean_field_accuracy": block["mean_field_accuracy"],
+                "mean_filled": block["mean_filled"],
+                "failures": block["failures"],
+                "malformed": block["malformed"],
+            }
     return summary, per_class, rows
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__,
-                                     formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--predictions", type=Path, required=True,
-                        help="JSONL prediction file, or results.csv with --from-csv")
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument(
+        "--predictions", type=Path, required=True, help="JSONL prediction file, or results.csv with --from-csv"
+    )
     parser.add_argument("--schemas", type=Path, default=Path("schemas"))
-    parser.add_argument("--truth", type=Path, help="JSONL of {\"id\":..,\"truth\":{..}}")
+    parser.add_argument("--truth", type=Path, help='JSONL of {"id":..,"truth":{..}}')
     parser.add_argument("--compare", type=Path, help="Second JSONL prediction file to compare")
-    parser.add_argument("--from-csv", action="store_true",
-                        help="Treat --predictions as run_all.py results.csv (aggregate only)")
+    parser.add_argument(
+        "--from-csv", action="store_true", help="Treat --predictions as run_all.py results.csv (aggregate only)"
+    )
     parser.add_argument("--per-class", action="store_true")
     parser.add_argument("--out", type=Path, help="Write the full report as JSON")
     args = parser.parse_args(argv)

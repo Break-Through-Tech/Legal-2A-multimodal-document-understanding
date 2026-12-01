@@ -2,19 +2,18 @@
 
 Reads only the id and true_json_output columns; no images are decoded.
 """
+
 import json
 import sys
 
 from datasets import load_dataset
 
-from extract_grok import field_accuracy, flatten, value_recall
-
-DATASET = "getomni-ai/ocr-benchmark"
+from legal2a.config import DATASET
+from legal2a.scoring import field_accuracy, flatten, value_recall
 
 
 def main():
-    stream = load_dataset(DATASET, split="test", streaming=True).select_columns(
-        ["id", "true_json_output"])
+    stream = load_dataset(DATASET, split="test", streaming=True).select_columns(["id", "true_json_output"])
 
     roots, self_failures, recall_failures, empty_truth, leaves = {}, [], [], 0, []
     seen = 0
@@ -52,11 +51,14 @@ def main():
     print(f"value_recall != 1.0   : {len(recall_failures)} {recall_failures[:10]}")
     if leaves:
         leaves.sort()
-        print(f"leaves per truth      : min={leaves[0]} median={leaves[len(leaves) // 2]} "
-              f"max={leaves[-1]}")
+        print(f"leaves per truth      : min={leaves[0]} median={leaves[len(leaves) // 2]} " f"max={leaves[-1]}")
 
-    failures = len(self_failures) + len(recall_failures) + empty_truth + sum(
-        count for kind, count in roots.items() if kind != "dict")
+    failures = (
+        len(self_failures)
+        + len(recall_failures)
+        + empty_truth
+        + sum(count for kind, count in roots.items() if kind != "dict")
+    )
     return 1 if failures else 0
 
 

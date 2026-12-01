@@ -4,6 +4,9 @@ Covers the November verification issue: check the JSON Schema validator and the 
 scorer against known examples, document how the scorer treats missing values and which
 records count toward each metric, and provide a scoring command for prediction files.
 
+Note: the scorer checks below cover the all-values accuracy (`field_accuracy` with no schema filter,
+the old measure kept for comparison). Coverage and the in-schema scores are tested in `tests/test_scoring.py`.
+
 Two defects in the committed schemas are reported under Findings; neither is fixed here,
 because they belong to the extraction code and its generated artifacts. Eight defects
 found in the scoring command during this verification were fixed and are listed under
@@ -15,7 +18,7 @@ dataset's `true_json_output` column to confirm the scorer against real truth.
 ## Reproduce
 
 ```text
-python test_scorer.py
+python -m pytest tests/test_scorer.py
 python verify_scorer_on_dataset.py
 python score_predictions.py --predictions preds.jsonl --schemas schemas/ --per-class
 python score_predictions.py --predictions preds.jsonl --truth truth.jsonl --schemas schemas/ --per-class
@@ -23,7 +26,7 @@ python score_predictions.py --predictions a.jsonl --compare b.jsonl --schemas sc
 python score_predictions.py --predictions results.csv --from-csv
 ```
 
-`test_scorer.py` runs 51 checks in about 0.07 s and needs no network. It imports Pillow
+`tests/test_scorer.py` runs 51 checks in under a second and needs no network. It imports Pillow
 only to exercise `extract()` with a fake client, still making no model call.
 `verify_scorer_on_dataset.py` reads the dataset's `id` and `true_json_output` columns and
 is the only command here that uses the network.
