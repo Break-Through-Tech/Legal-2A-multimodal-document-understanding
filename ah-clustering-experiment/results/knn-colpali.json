@@ -843,7 +843,7 @@
   ],
   "similarity_artifact": "similarities-3a73eea732676da37fd9",
   "similarity_identity_sha256": "3a73eea732676da37fd96d1bb45796acc07b9b91aa287345cd63f676f1e8b0f6",
-  "split_file": "E:\\Project\\ColPali similarity-based classifier-oa77\\repo\\data\\split.csv",
+  "split_file": "data/split.csv",
   "vote_definition": {
     "abstain": "never; every query receives one of its neighbours' labels",
     "k_values": [

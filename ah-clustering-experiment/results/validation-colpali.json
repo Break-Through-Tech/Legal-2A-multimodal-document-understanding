@@ -1,11 +1,11 @@
 {
   "cost": {
     "pooled_vector_bytes": 512000,
-    "pooling_elapsed_seconds": 0.24933930000042892,
-    "retained_vector_bytes": 190275072,
-    "similarity_elapsed_seconds": 75.14955220000002,
-    "storage_ratio": 371.631,
-    "tokens_per_document_median": 752
+    "pooling_elapsed_seconds": 0.33891769999991084,
+    "retained_vector_bytes": 263808000,
+    "similarity_elapsed_seconds": 101.59508140000003,
+    "storage_ratio": 515.25,
+    "tokens_per_document_median": 1030
   },
   "definitions": {
     "pooling": {
@@ -31,23 +31,23 @@
       "vote": "plurality of the k neighbour labels"
     }
   },
-  "embedding_artifact": "embeddings-17d7e1b5ec380770c824",
-  "embedding_identity_sha256": "17d7e1b5ec380770c824783cb6a151d2fe93145f0db9dbeec664d9c72650b361",
+  "embedding_artifact": "embeddings-d987f31cbdb073fed394",
+  "embedding_identity_sha256": "d987f31cbdb073fed394cc24e84e2d55dc9b76310a7c255119dcb478b7af62ea",
   "label_column": "label",
   "query_count": 150,
   "query_split": "val",
   "rows": [
     {
-      "accuracy": 0.9733333333333334,
+      "accuracy": 0.9866666666666667,
       "arm": "pooled",
-      "fit_predict_seconds": 0.0096,
-      "macro_f1": 0.9753930280246069,
+      "fit_predict_seconds": 0.0161,
+      "macro_f1": 0.9870583403225751,
       "method": "logistic_regression (C=1)",
       "per_label": {
         "ACCOUNT_STATEMENT": {
-          "f1": 1.0,
+          "f1": 0.9333333333333333,
           "precision": 1.0,
-          "recall": 1.0,
+          "recall": 0.875,
           "support": 8
         },
         "BANK_CHECK": {
@@ -57,9 +57,9 @@
           "support": 8
         },
         "CHART": {
-          "f1": 0.7142857142857143,
-          "precision": 0.7142857142857143,
-          "recall": 0.7142857142857143,
+          "f1": 0.923076923076923,
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
           "support": 7
         },
         "COMMERCIAL_LEASE_AGREEMENT": {
@@ -69,8 +69,8 @@
           "support": 8
         },
         "CREDIT_CARD_STATEMENT": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
           "recall": 1.0,
           "support": 8
         },
@@ -153,25 +153,25 @@
           "support": 7
         },
         "Unknown": {
-          "f1": 0.8181818181818182,
-          "precision": 0.8181818181818182,
-          "recall": 0.8181818181818182,
+          "f1": 0.9565217391304348,
+          "precision": 0.9166666666666666,
+          "recall": 1.0,
           "support": 11
         }
       },
       "representation": "mean-pool -> 1 x 128"
     },
     {
-      "accuracy": 0.98,
+      "accuracy": 0.9866666666666667,
       "arm": "pooled",
-      "fit_predict_seconds": 0.0095,
-      "macro_f1": 0.9809892624537934,
+      "fit_predict_seconds": 0.0081,
+      "macro_f1": 0.9870583403225751,
       "method": "logistic_regression (C=10)",
       "per_label": {
         "ACCOUNT_STATEMENT": {
-          "f1": 1.0,
+          "f1": 0.9333333333333333,
           "precision": 1.0,
-          "recall": 1.0,
+          "recall": 0.875,
           "support": 8
         },
         "BANK_CHECK": {
@@ -181,9 +181,9 @@
           "support": 8
         },
         "CHART": {
-          "f1": 0.7692307692307692,
-          "precision": 0.8333333333333334,
-          "recall": 0.7142857142857143,
+          "f1": 0.923076923076923,
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
           "support": 7
         },
         "COMMERCIAL_LEASE_AGREEMENT": {
@@ -193,8 +193,8 @@
           "support": 8
         },
         "CREDIT_CARD_STATEMENT": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
           "recall": 1.0,
           "support": 8
         },
@@ -277,25 +277,25 @@
           "support": 7
         },
         "Unknown": {
-          "f1": 0.8695652173913043,
-          "precision": 0.8333333333333334,
-          "recall": 0.9090909090909091,
+          "f1": 0.9565217391304348,
+          "precision": 0.9166666666666666,
+          "recall": 1.0,
           "support": 11
         }
       },
       "representation": "mean-pool -> 1 x 128"
     },
     {
-      "accuracy": 0.9733333333333334,
+      "accuracy": 0.9666666666666667,
       "arm": "pooled",
-      "fit_predict_seconds": 0.1553,
-      "macro_f1": 0.9763157894736842,
+      "fit_predict_seconds": 0.1606,
+      "macro_f1": 0.9697110423116616,
       "method": "nearest_centroid",
       "per_label": {
         "ACCOUNT_STATEMENT": {
-          "f1": 1.0,
+          "f1": 0.9333333333333333,
           "precision": 1.0,
-          "recall": 1.0,
+          "recall": 0.875,
           "support": 8
         },
         "BANK_CHECK": {
@@ -317,8 +317,8 @@
           "support": 8
         },
         "CREDIT_CARD_STATEMENT": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
           "recall": 1.0,
           "support": 8
         },
@@ -410,10 +410,10 @@
       "representation": "mean-pool -> 1 x 128"
     },
     {
-      "accuracy": 0.9733333333333334,
+      "accuracy": 0.9666666666666667,
       "arm": "retained",
-      "fit_predict_seconds": 0.0036,
-      "macro_f1": 0.975188897789517,
+      "fit_predict_seconds": 0.0039,
+      "macro_f1": 0.9696214219759927,
       "method": "top-1 vote",
       "per_label": {
         "ACCOUNT_STATEMENT": {
@@ -429,8 +429,8 @@
           "support": 8
         },
         "CHART": {
-          "f1": 0.7692307692307692,
-          "precision": 0.8333333333333334,
+          "f1": 0.8333333333333333,
+          "precision": 1.0,
           "recall": 0.7142857142857143,
           "support": 7
         },
@@ -477,8 +477,8 @@
           "support": 7
         },
         "PATENT": {
-          "f1": 0.9411764705882353,
-          "precision": 0.8888888888888888,
+          "f1": 1.0,
+          "precision": 1.0,
           "recall": 1.0,
           "support": 8
         },
@@ -501,14 +501,14 @@
           "support": 8
         },
         "PROXY_VOTING": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.8421052631578948,
+          "precision": 0.7272727272727273,
           "recall": 1.0,
           "support": 8
         },
         "REAL_ESTATE": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9473684210526316,
+          "precision": 0.9,
           "recall": 1.0,
           "support": 9
         },
@@ -525,24 +525,24 @@
           "support": 7
         },
         "Unknown": {
-          "f1": 0.8181818181818182,
-          "precision": 0.8181818181818182,
-          "recall": 0.8181818181818182,
+          "f1": 0.7999999999999999,
+          "precision": 0.8888888888888888,
+          "recall": 0.7272727272727273,
           "support": 11
         }
       },
-      "representation": "752 x 128"
+      "representation": "1030 x 128"
     },
     {
       "accuracy": 0.9466666666666667,
       "arm": "retained",
-      "fit_predict_seconds": 0.0036,
-      "macro_f1": 0.9483623920482319,
+      "fit_predict_seconds": 0.0035,
+      "macro_f1": 0.9473245161407129,
       "method": "top-3 vote",
       "per_label": {
         "ACCOUNT_STATEMENT": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.888888888888889,
+          "precision": 0.8,
           "recall": 1.0,
           "support": 8
         },
@@ -601,20 +601,20 @@
           "support": 7
         },
         "PATENT": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 8
+        },
+        "PATIENT_INTAKE": {
           "f1": 0.9411764705882353,
           "precision": 0.8888888888888888,
           "recall": 1.0,
           "support": 8
         },
-        "PATIENT_INTAKE": {
-          "f1": 0.8421052631578948,
-          "precision": 0.7272727272727273,
-          "recall": 1.0,
-          "support": 8
-        },
         "PAY_IN_SHEET": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
           "recall": 1.0,
           "support": 8
         },
@@ -625,8 +625,8 @@
           "support": 8
         },
         "PROXY_VOTING": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.888888888888889,
+          "precision": 0.8,
           "recall": 1.0,
           "support": 8
         },
@@ -643,43 +643,43 @@
           "support": 8
         },
         "SHIPPING_INVOICE": {
-          "f1": 0.9333333333333333,
-          "precision": 0.875,
+          "f1": 1.0,
+          "precision": 1.0,
           "recall": 1.0,
           "support": 7
         },
         "Unknown": {
-          "f1": 0.5882352941176471,
-          "precision": 0.8333333333333334,
+          "f1": 0.625,
+          "precision": 1.0,
           "recall": 0.45454545454545453,
           "support": 11
         }
       },
-      "representation": "752 x 128"
+      "representation": "1030 x 128"
     },
     {
-      "accuracy": 0.94,
+      "accuracy": 0.9333333333333333,
       "arm": "retained",
-      "fit_predict_seconds": 0.0037,
-      "macro_f1": 0.9381161883035763,
+      "fit_predict_seconds": 0.0038,
+      "macro_f1": 0.9303814231140287,
       "method": "top-5 vote",
       "per_label": {
         "ACCOUNT_STATEMENT": {
+          "f1": 0.888888888888889,
+          "precision": 0.8,
+          "recall": 1.0,
+          "support": 8
+        },
+        "BANK_CHECK": {
           "f1": 0.9411764705882353,
           "precision": 0.8888888888888888,
           "recall": 1.0,
           "support": 8
         },
-        "BANK_CHECK": {
-          "f1": 1.0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "support": 8
-        },
         "CHART": {
-          "f1": 0.8571428571428571,
-          "precision": 0.8571428571428571,
-          "recall": 0.8571428571428571,
+          "f1": 0.8333333333333333,
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
           "support": 7
         },
         "COMMERCIAL_LEASE_AGREEMENT": {
@@ -725,20 +725,20 @@
           "support": 7
         },
         "PATENT": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 8
+        },
+        "PATIENT_INTAKE": {
           "f1": 0.9411764705882353,
           "precision": 0.8888888888888888,
           "recall": 1.0,
           "support": 8
         },
-        "PATIENT_INTAKE": {
-          "f1": 0.8421052631578948,
-          "precision": 0.7272727272727273,
-          "recall": 1.0,
-          "support": 8
-        },
         "PAY_IN_SHEET": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
           "recall": 1.0,
           "support": 8
         },
@@ -749,8 +749,8 @@
           "support": 8
         },
         "PROXY_VOTING": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.888888888888889,
+          "precision": 0.8,
           "recall": 1.0,
           "support": 8
         },
@@ -779,10 +779,10 @@
           "support": 11
         }
       },
-      "representation": "752 x 128"
+      "representation": "1030 x 128"
     }
   ],
-  "similarity_artifact": "similarities-b2b547ad87293124058d",
-  "split_file": "E:\\Project\\ColPali similarity-based classifier-oa77\\repo\\data\\split.csv",
+  "similarity_artifact": "similarities-3a73eea732676da37fd9",
+  "split_file": "data/split.csv",
   "train_count": 700
 }

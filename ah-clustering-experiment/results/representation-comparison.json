@@ -1,7 +1,7 @@
 {
   "cost": {
     "pooled_vector_bytes": 512000,
-    "pooling_elapsed_seconds": 0.33891769999991084,
+    "pooling_elapsed_seconds": 0.3394772000001467,
     "retained_vector_bytes": 263808000,
     "similarity_elapsed_seconds": 101.59508140000003,
     "storage_ratio": 515.25,
@@ -35,32 +35,32 @@
   "embedding_identity_sha256": "d987f31cbdb073fed394cc24e84e2d55dc9b76310a7c255119dcb478b7af62ea",
   "label_column": "label",
   "query_count": 150,
-  "query_split": "val",
+  "query_split": "test",
   "rows": [
     {
-      "accuracy": 0.9866666666666667,
+      "accuracy": 0.9666666666666667,
       "arm": "pooled",
-      "fit_predict_seconds": 0.0161,
-      "macro_f1": 0.9870583403225751,
+      "fit_predict_seconds": 0.0163,
+      "macro_f1": 0.9686569364587939,
       "method": "logistic_regression (C=1)",
       "per_label": {
         "ACCOUNT_STATEMENT": {
-          "f1": 0.9333333333333333,
-          "precision": 1.0,
-          "recall": 0.875,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
           "support": 8
         },
         "BANK_CHECK": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "CHART": {
-          "f1": 0.923076923076923,
+          "f1": 0.8571428571428571,
           "precision": 1.0,
-          "recall": 0.8571428571428571,
-          "support": 7
+          "recall": 0.75,
+          "support": 8
         },
         "COMMERCIAL_LEASE_AGREEMENT": {
           "f1": 1.0,
@@ -69,40 +69,40 @@
           "support": 8
         },
         "CREDIT_CARD_STATEMENT": {
-          "f1": 0.9411764705882353,
-          "precision": 0.8888888888888888,
+          "f1": 1.0,
+          "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "DELIVERY_NOTE": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "EQUIPMENT_INSPECTION": {
-          "f1": 1.0,
+          "f1": 0.9333333333333333,
           "precision": 1.0,
-          "recall": 1.0,
-          "support": 7
+          "recall": 0.875,
+          "support": 8
         },
         "FORM_1040": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "GLOSSARY": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "NUTRITION": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "PATENT": {
           "f1": 1.0,
@@ -120,19 +120,19 @@
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "PETITION_FORM": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9333333333333333,
+          "precision": 0.875,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "PROXY_VOTING": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "REAL_ESTATE": {
           "f1": 1.0,
@@ -150,41 +150,41 @@
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "Unknown": {
-          "f1": 0.9565217391304348,
-          "precision": 0.9166666666666666,
-          "recall": 1.0,
+          "f1": 0.8571428571428572,
+          "precision": 0.9,
+          "recall": 0.8181818181818182,
           "support": 11
         }
       },
       "representation": "mean-pool -> 1 x 128"
     },
     {
-      "accuracy": 0.9866666666666667,
+      "accuracy": 0.96,
       "arm": "pooled",
       "fit_predict_seconds": 0.0081,
-      "macro_f1": 0.9870583403225751,
+      "macro_f1": 0.9619794034654716,
       "method": "logistic_regression (C=10)",
       "per_label": {
         "ACCOUNT_STATEMENT": {
-          "f1": 0.9333333333333333,
-          "precision": 1.0,
-          "recall": 0.875,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
           "support": 8
         },
         "BANK_CHECK": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "CHART": {
-          "f1": 0.923076923076923,
+          "f1": 0.7692307692307693,
           "precision": 1.0,
-          "recall": 0.8571428571428571,
-          "support": 7
+          "recall": 0.625,
+          "support": 8
         },
         "COMMERCIAL_LEASE_AGREEMENT": {
           "f1": 1.0,
@@ -193,40 +193,40 @@
           "support": 8
         },
         "CREDIT_CARD_STATEMENT": {
-          "f1": 0.9411764705882353,
-          "precision": 0.8888888888888888,
+          "f1": 1.0,
+          "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "DELIVERY_NOTE": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "EQUIPMENT_INSPECTION": {
-          "f1": 1.0,
+          "f1": 0.9333333333333333,
           "precision": 1.0,
-          "recall": 1.0,
-          "support": 7
+          "recall": 0.875,
+          "support": 8
         },
         "FORM_1040": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "GLOSSARY": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "NUTRITION": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "PATENT": {
           "f1": 1.0,
@@ -244,19 +244,19 @@
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "PETITION_FORM": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9333333333333333,
+          "precision": 0.875,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "PROXY_VOTING": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "REAL_ESTATE": {
           "f1": 1.0,
@@ -274,41 +274,41 @@
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "Unknown": {
-          "f1": 0.9565217391304348,
-          "precision": 0.9166666666666666,
-          "recall": 1.0,
+          "f1": 0.8181818181818182,
+          "precision": 0.8181818181818182,
+          "recall": 0.8181818181818182,
           "support": 11
         }
       },
       "representation": "mean-pool -> 1 x 128"
     },
     {
-      "accuracy": 0.9666666666666667,
+      "accuracy": 0.96,
       "arm": "pooled",
-      "fit_predict_seconds": 0.1606,
-      "macro_f1": 0.9697110423116616,
+      "fit_predict_seconds": 0.1594,
+      "macro_f1": 0.962641898864809,
       "method": "nearest_centroid",
       "per_label": {
         "ACCOUNT_STATEMENT": {
-          "f1": 0.9333333333333333,
-          "precision": 1.0,
-          "recall": 0.875,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
           "support": 8
         },
         "BANK_CHECK": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "CHART": {
-          "f1": 0.75,
-          "precision": 0.6666666666666666,
-          "recall": 0.8571428571428571,
-          "support": 7
+          "f1": 0.7999999999999999,
+          "precision": 0.8571428571428571,
+          "recall": 0.75,
+          "support": 8
         },
         "COMMERCIAL_LEASE_AGREEMENT": {
           "f1": 1.0,
@@ -317,40 +317,40 @@
           "support": 8
         },
         "CREDIT_CARD_STATEMENT": {
-          "f1": 0.9411764705882353,
-          "precision": 0.8888888888888888,
+          "f1": 1.0,
+          "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "DELIVERY_NOTE": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "EQUIPMENT_INSPECTION": {
-          "f1": 1.0,
+          "f1": 0.9333333333333333,
           "precision": 1.0,
-          "recall": 1.0,
-          "support": 7
+          "recall": 0.875,
+          "support": 8
         },
         "FORM_1040": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "GLOSSARY": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "NUTRITION": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "PATENT": {
           "f1": 1.0,
@@ -368,19 +368,19 @@
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "PETITION_FORM": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9333333333333333,
+          "precision": 0.875,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "PROXY_VOTING": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "REAL_ESTATE": {
           "f1": 1.0,
@@ -398,7 +398,7 @@
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "Unknown": {
           "f1": 0.7999999999999999,
@@ -410,15 +410,15 @@
       "representation": "mean-pool -> 1 x 128"
     },
     {
-      "accuracy": 0.9666666666666667,
+      "accuracy": 0.9733333333333334,
       "arm": "retained",
-      "fit_predict_seconds": 0.0039,
-      "macro_f1": 0.9696214219759927,
+      "fit_predict_seconds": 0.004,
+      "macro_f1": 0.9745098039215686,
       "method": "top-1 vote",
       "per_label": {
         "ACCOUNT_STATEMENT": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
           "recall": 1.0,
           "support": 8
         },
@@ -426,13 +426,13 @@
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "CHART": {
-          "f1": 0.8333333333333333,
+          "f1": 0.9333333333333333,
           "precision": 1.0,
-          "recall": 0.7142857142857143,
-          "support": 7
+          "recall": 0.875,
+          "support": 8
         },
         "COMMERCIAL_LEASE_AGREEMENT": {
           "f1": 1.0,
@@ -444,37 +444,37 @@
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "DELIVERY_NOTE": {
-          "f1": 1.0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "support": 7
-        },
-        "EQUIPMENT_INSPECTION": {
-          "f1": 1.0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "support": 7
-        },
-        "FORM_1040": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
           "recall": 1.0,
           "support": 8
+        },
+        "EQUIPMENT_INSPECTION": {
+          "f1": 0.9333333333333333,
+          "precision": 1.0,
+          "recall": 0.875,
+          "support": 8
+        },
+        "FORM_1040": {
+          "f1": 0.9333333333333333,
+          "precision": 0.875,
+          "recall": 1.0,
+          "support": 7
         },
         "GLOSSARY": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "NUTRITION": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "PATENT": {
           "f1": 1.0,
@@ -492,23 +492,23 @@
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "PETITION_FORM": {
+          "f1": 0.9333333333333333,
+          "precision": 0.875,
+          "recall": 1.0,
+          "support": 7
+        },
+        "PROXY_VOTING": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
-        },
-        "PROXY_VOTING": {
-          "f1": 0.8421052631578948,
-          "precision": 0.7272727272727273,
-          "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "REAL_ESTATE": {
-          "f1": 0.9473684210526316,
-          "precision": 0.9,
+          "f1": 1.0,
+          "precision": 1.0,
           "recall": 1.0,
           "support": 9
         },
@@ -522,27 +522,27 @@
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "Unknown": {
-          "f1": 0.7999999999999999,
-          "precision": 0.8888888888888888,
-          "recall": 0.7272727272727273,
+          "f1": 0.9,
+          "precision": 1.0,
+          "recall": 0.8181818181818182,
           "support": 11
         }
       },
       "representation": "1030 x 128"
     },
     {
-      "accuracy": 0.9466666666666667,
+      "accuracy": 0.9733333333333334,
       "arm": "retained",
       "fit_predict_seconds": 0.0035,
-      "macro_f1": 0.9473245161407129,
+      "macro_f1": 0.9745098039215686,
       "method": "top-3 vote",
       "per_label": {
         "ACCOUNT_STATEMENT": {
-          "f1": 0.888888888888889,
-          "precision": 0.8,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
           "recall": 1.0,
           "support": 8
         },
@@ -550,13 +550,13 @@
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "CHART": {
-          "f1": 0.8333333333333333,
+          "f1": 0.9333333333333333,
           "precision": 1.0,
-          "recall": 0.7142857142857143,
-          "support": 7
+          "recall": 0.875,
+          "support": 8
         },
         "COMMERCIAL_LEASE_AGREEMENT": {
           "f1": 1.0,
@@ -568,37 +568,37 @@
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "DELIVERY_NOTE": {
-          "f1": 1.0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "support": 7
-        },
-        "EQUIPMENT_INSPECTION": {
-          "f1": 1.0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "support": 7
-        },
-        "FORM_1040": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
           "recall": 1.0,
           "support": 8
         },
-        "GLOSSARY": {
+        "EQUIPMENT_INSPECTION": {
+          "f1": 0.9333333333333333,
+          "precision": 1.0,
+          "recall": 0.875,
+          "support": 8
+        },
+        "FORM_1040": {
           "f1": 0.9333333333333333,
           "precision": 0.875,
           "recall": 1.0,
           "support": 7
         },
+        "GLOSSARY": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 8
+        },
         "NUTRITION": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "PATENT": {
           "f1": 1.0,
@@ -607,32 +607,32 @@
           "support": 8
         },
         "PATIENT_INTAKE": {
-          "f1": 0.9411764705882353,
-          "precision": 0.8888888888888888,
-          "recall": 1.0,
-          "support": 8
-        },
-        "PAY_IN_SHEET": {
-          "f1": 0.9411764705882353,
-          "precision": 0.8888888888888888,
-          "recall": 1.0,
-          "support": 8
-        },
-        "PETITION_FORM": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
           "support": 8
         },
-        "PROXY_VOTING": {
-          "f1": 0.888888888888889,
-          "precision": 0.8,
+        "PAY_IN_SHEET": {
+          "f1": 1.0,
+          "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
+        },
+        "PETITION_FORM": {
+          "f1": 0.9333333333333333,
+          "precision": 0.875,
+          "recall": 1.0,
+          "support": 7
+        },
+        "PROXY_VOTING": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 7
         },
         "REAL_ESTATE": {
-          "f1": 0.9473684210526316,
-          "precision": 0.9,
+          "f1": 1.0,
+          "precision": 1.0,
           "recall": 1.0,
           "support": 9
         },
@@ -646,41 +646,41 @@
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "Unknown": {
-          "f1": 0.625,
+          "f1": 0.9,
           "precision": 1.0,
-          "recall": 0.45454545454545453,
+          "recall": 0.8181818181818182,
           "support": 11
         }
       },
       "representation": "1030 x 128"
     },
     {
-      "accuracy": 0.9333333333333333,
+      "accuracy": 0.9533333333333334,
       "arm": "retained",
-      "fit_predict_seconds": 0.0038,
-      "macro_f1": 0.9303814231140287,
+      "fit_predict_seconds": 0.0037,
+      "macro_f1": 0.9549363605091159,
       "method": "top-5 vote",
       "per_label": {
         "ACCOUNT_STATEMENT": {
-          "f1": 0.888888888888889,
-          "precision": 0.8,
-          "recall": 1.0,
-          "support": 8
-        },
-        "BANK_CHECK": {
           "f1": 0.9411764705882353,
           "precision": 0.8888888888888888,
           "recall": 1.0,
           "support": 8
         },
-        "CHART": {
-          "f1": 0.8333333333333333,
+        "BANK_CHECK": {
+          "f1": 1.0,
           "precision": 1.0,
-          "recall": 0.7142857142857143,
+          "recall": 1.0,
           "support": 7
+        },
+        "CHART": {
+          "f1": 0.9333333333333333,
+          "precision": 1.0,
+          "recall": 0.875,
+          "support": 8
         },
         "COMMERCIAL_LEASE_AGREEMENT": {
           "f1": 1.0,
@@ -692,37 +692,37 @@
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
         },
         "DELIVERY_NOTE": {
-          "f1": 1.0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "support": 7
-        },
-        "EQUIPMENT_INSPECTION": {
-          "f1": 1.0,
-          "precision": 1.0,
-          "recall": 1.0,
-          "support": 7
-        },
-        "FORM_1040": {
-          "f1": 1.0,
-          "precision": 1.0,
+          "f1": 0.9411764705882353,
+          "precision": 0.8888888888888888,
           "recall": 1.0,
           "support": 8
         },
-        "GLOSSARY": {
+        "EQUIPMENT_INSPECTION": {
+          "f1": 0.9333333333333333,
+          "precision": 1.0,
+          "recall": 0.875,
+          "support": 8
+        },
+        "FORM_1040": {
           "f1": 0.9333333333333333,
           "precision": 0.875,
           "recall": 1.0,
           "support": 7
         },
+        "GLOSSARY": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 8
+        },
         "NUTRITION": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "PATENT": {
           "f1": 1.0,
@@ -731,32 +731,32 @@
           "support": 8
         },
         "PATIENT_INTAKE": {
-          "f1": 0.9411764705882353,
-          "precision": 0.8888888888888888,
-          "recall": 1.0,
-          "support": 8
-        },
-        "PAY_IN_SHEET": {
-          "f1": 0.9411764705882353,
-          "precision": 0.8888888888888888,
-          "recall": 1.0,
-          "support": 8
-        },
-        "PETITION_FORM": {
           "f1": 1.0,
           "precision": 1.0,
           "recall": 1.0,
           "support": 8
         },
-        "PROXY_VOTING": {
-          "f1": 0.888888888888889,
-          "precision": 0.8,
+        "PAY_IN_SHEET": {
+          "f1": 1.0,
+          "precision": 1.0,
           "recall": 1.0,
-          "support": 8
+          "support": 7
+        },
+        "PETITION_FORM": {
+          "f1": 0.9333333333333333,
+          "precision": 0.875,
+          "recall": 1.0,
+          "support": 7
+        },
+        "PROXY_VOTING": {
+          "f1": 0.9333333333333333,
+          "precision": 0.875,
+          "recall": 1.0,
+          "support": 7
         },
         "REAL_ESTATE": {
-          "f1": 0.9473684210526316,
-          "precision": 0.9,
+          "f1": 1.0,
+          "precision": 1.0,
           "recall": 1.0,
           "support": 9
         },
@@ -767,15 +767,15 @@
           "support": 8
         },
         "SHIPPING_INVOICE": {
-          "f1": 0.9333333333333333,
-          "precision": 0.875,
+          "f1": 0.888888888888889,
+          "precision": 0.8,
           "recall": 1.0,
-          "support": 7
+          "support": 8
         },
         "Unknown": {
-          "f1": 0.42857142857142855,
+          "f1": 0.7058823529411764,
           "precision": 1.0,
-          "recall": 0.2727272727272727,
+          "recall": 0.5454545454545454,
           "support": 11
         }
       },
@@ -783,6 +783,6 @@
     }
   ],
   "similarity_artifact": "similarities-3a73eea732676da37fd9",
-  "split_file": "E:\\Project\\ColPali similarity-based classifier-oa77\\repo\\data\\split.csv",
+  "split_file": "data/split.csv",
   "train_count": 700
 }

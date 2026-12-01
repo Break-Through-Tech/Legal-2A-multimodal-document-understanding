@@ -205,3 +205,20 @@ In the embedding explorer, select PCA or UMAP, choose a color mapping, and click
 The app blocks encoder and fitting imports and never recomputes embeddings, clustering, metrics or coordinates. It caches reads for up to 30 seconds; **Refresh saved results** immediately rechecks the files. Missing or corrupt outputs are shown as unavailable, and an absent image does not hide its document record. OCR-mode results are included. Standard retained-vector K-means remains unsupported for ColPali and ColQwen2.
 
 The independent AppTest checks and raw artifact audit are documented in [Step 8 verification](reports/STEP_8_VERIFICATION.md), alongside the real browser evidence. Results interpretation and a findings report remain Step 9.
+
+## Step 9: compare retained-vector and pooled-vector classification
+
+```powershell
+ah-clustering-experiment/.venv/Scripts/python.exe experiments/run_clustering.py --models colpali colqwen2 --cohort all --similarity-device cuda:0
+ah-clustering-experiment/.venv/Scripts/python.exe experiments/run_representation_comparison.py --embedding-id embeddings-d987f31cbdb073fed394 --similarity-id similarities-3a73eea732676da37fd9 --label-column label --C 1.0 10.0 --out results/representation-comparison.json
+ah-clustering-experiment/.venv/Scripts/python.exe experiments/run_template_aware_comparison.py --embedding-id embeddings-d987f31cbdb073fed394 --similarity-id similarities-3a73eea732676da37fd9 --label-column label --thresholds 0.80 0.85 0.90 --out results/template-aware-comparison.json
+ah-clustering-experiment/.venv/Scripts/python.exe experiments/run_bootstrap_ci.py --embedding-id embeddings-d987f31cbdb073fed394 --similarity-id similarities-3a73eea732676da37fd9 --label-column label --mode random --replicates 2000 --out results/bootstrap-colpali-random.json
+```
+
+Pass `--embedding-id embeddings-17d7e1b5ec380770c824 --similarity-id similarities-b2b547ad87293124058d` to score ColQwen2 instead of ColPali.
+
+This step answers one question: does keeping every attended image token, rather than collapsing each document to a single vector, improve document-type classification enough to justify the cost? For each held-out document the retained arm ranks the 700 training documents by similarity and takes the plurality label of the top *k* neighbours, for *k* = 1, 3 and 5. The pooled arm averages the same selected tokens into one vector and fits a logistic-regression or nearest-centroid boundary. Both arms share the token-selection rule, so representation and decision rule are the only differences.
+
+`run_representation_comparison.py` prints both arms with accuracy and per-label detail, plus the vector count, vector bytes and preparation time for each representation. `run_template_aware_comparison.py` groups documents that are near-duplicates of each other inside one label and assigns whole groups to a single side, then re-scores both arms; it also reports how many test documents share a template with training under the shared random split. `run_bootstrap_ci.py` gives paired 95 % intervals for the retained-minus-pooled difference, resampling stratified by label.
+
+The split file, the `label` column and the macro-F1 definition are fixed in [Step 9 classification](reports/STEP_9_CLASSIFICATION_KNN.md). That report also records the validation-split scores, the cost table and the limitations. Both similarity artifacts are built with `--cohort all`, so the `directed` matrix covers training and held-out documents in one pass; using `--cohort train` would produce a matrix that cannot score any held-out document.
