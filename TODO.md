@@ -1,7 +1,8 @@
 # What is left to do
 
 ## Measure
-- Run extraction on the full test split (150 pages). Today there is one validation page per class.
+- Finish extraction on the test split: 49 of 150 pages are done (partial run, 2026-12-01). Resume with the same `run` command; it needs a paid tier or several days on the free tier.
+- Re-check the Pay-In Sheet page in the app: it should show NEEDS REVIEW with "output cut off - table may be incomplete" when the model stops at its token limit. Not checked yet.
 - Add a metric for invented values (values the model returns that are not on the page).
 - Turn the template-aware evaluation into a script; it only exists as a notebook.
 

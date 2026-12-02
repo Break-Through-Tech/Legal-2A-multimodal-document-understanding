@@ -107,7 +107,18 @@ Run them as `python -m legal2a <command>`; add `--help` for options. The old com
 
 ### Extraction
 
-Model `qwen/qwen3.8-27b` on the Groq free tier. 16 classes scored, **one validation page per class**, so treat every number as rough.
+**Partial run: 49 of 150 test pages, 2026-12-01.** The run stopped because of Groq free-tier limits and speed. The 49 are the first 51 test pages by id, minus 2 that were rate limited and left unsaved. All 19 classes appear, with 1 to 6 pages each, so this is a first look and not a full test result. Model `qwen/qwen3.8-27b`.
+
+| Measure | Value |
+|---|---|
+| Pages run / pages with extraction | 49 / 44 (5 predicted Unknown go straight to review) |
+| JSON valid against the schema | 44 of 44 |
+| Pages sent to review | 30 of 49 (61%) |
+| Accuracy on all answer-key values (39 scored pages, CHART and NUTRITION excluded) | 0.55 per page, 0.53 averaged over 16 classes |
+
+Review reasons (a page can have more than one): output cut off 20, predicted Unknown 5, free-form class 5, extraction empty 4, low confidence 1. The run saves only each page's score, not its answer, so coverage, strict accuracy and order-free recall were not computed for this run.
+
+Older check, **one validation page per class** (16 classes), so treat every number as rough:
 
 | Measure | Value |
 |---|---|
@@ -129,7 +140,7 @@ Per-class numbers are in [docs/PROJECT.md](docs/PROJECT.md).
 - **Free-tier limits.** Requests are rate limited and capped in size. Batch runs wait and retry; the app waits at most about 60 seconds.
 - **Long tables get cut.** The page is flagged for review, but the missing rows are not recovered.
 - **Free-form classes.** CHART and NUTRITION pages share no fields, so their extraction is unreliable and they always go to a person.
-- **Thin evidence for extraction.** One validation page per class.
+- **Thin evidence for extraction.** The full test-split run was not completed: 49 of 150 pages were run, and the other numbers use one validation page per class.
 - **Out-of-scope detection** was measured here only on rare types that were also in training. The test on unseen types comes from an earlier experiment that this repo cannot re-run.
 - **Not a legal corpus.** The dataset is general business documents, only part of them legal.
 

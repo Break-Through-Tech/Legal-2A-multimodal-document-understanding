@@ -108,7 +108,42 @@ The page image and the class schema go to a vision language model (`qwen/qwen3.8
 | Order-free recall | Of the covered values, the share that appear anywhere in the answer |
 | Accuracy on all values | Strict accuracy over the whole answer key, covered or not |
 
-Results, one validation page per class (measured with `test-extraction`; the saved CSV is not in git):
+### Partial test-split run (49 of 150 pages, 2026-12-01)
+
+`python -m legal2a run --split test --out outputs/test_full` was stopped because of Groq free-tier limits and speed. The saved CSV is not in git. Scored offline from that CSV.
+
+- **Which pages.** The first 51 test pages by id, minus 2 (ids 364 and 365) that were rate limited and left unsaved. This is not a stratified sample: classes have 1 to 6 pages (REAL_ESTATE 6, five classes 1), and all 19 classes are present.
+- **Classification on these pages.** 48 of 49 correct; one CHART page was predicted NUTRITION.
+- **Extraction.** 44 pages were extracted (5 predicted Unknown go to review with no extraction). All 44 were valid JSON.
+- **Review.** 30 of 49 pages (61%) went to review. Reasons, where a page can have several: output cut off 20, predicted Unknown 5, free-form class 5, extraction empty 4, low confidence 1. 19 pages were AUTO.
+- **What was not computed.** The run CSV stores each page's "Filled" and "Accuracy on all values" but not the answer, so coverage, strict accuracy and order-free recall are missing for this run. Getting them needs the answers again, which means new model calls.
+
+Accuracy on all answer-key values, 39 scored pages (CHART and NUTRITION excluded): **0.55 per page; 0.53 averaged over the 16 classes**. Mean filled share 0.87.
+
+| Class | Pages scored | Accuracy on all values | Pages cut off |
+|---|---|---|---|
+| ACCOUNT_STATEMENT | 2 | 0.35 | 2 |
+| BANK_CHECK | 3 | 0.62 | 1 |
+| COMMERCIAL_LEASE_AGREEMENT | 2 | 0.72 | 0 |
+| CREDIT_CARD_STATEMENT | 4 | 0.06 | 4 |
+| DELIVERY_NOTE | 3 | 0.84 | 2 |
+| EQUIPMENT_INSPECTION | 1 | 0.75 | 1 |
+| FORM_1040 | 2 | 0.69 | 0 |
+| GLOSSARY | 1 | 0.05 | 0 |
+| PATENT | 3 | 1.00 | 0 |
+| PATIENT_INTAKE | 1 | 0.28 | 0 |
+| PAY_IN_SHEET | 3 | 0.45 | 3 |
+| PETITION_FORM | 1 | 0.39 | 1 |
+| PROXY_VOTING | 2 | 0.34 | 2 |
+| REAL_ESTATE | 6 | 0.91 | 0 |
+| SHIFT_SCHEDULE | 4 | 0.10 | 4 |
+| SHIPPING_INVOICE | 1 | 0.86 | 0 |
+
+Many of the weak classes are the ones whose pages were cut off at the token limit (CREDIT_CARD_STATEMENT, SHIFT_SCHEDULE, PAY_IN_SHEET). With 1 to 6 pages per class, per-class numbers are rough.
+
+### Older check, one validation page per class
+
+Results (measured with `test-extraction`; the saved CSV is not in git):
 
 | Class | Filled | Coverage | Strict | Recall | All values |
 |---|---|---|---|---|---|
@@ -151,7 +186,7 @@ Reading it: a high "Filled" with low accuracy means the model returned values th
 
 ## 9. Next steps
 
-See [TODO.md](../TODO.md). The most useful ones: score the full test split, measure invented values, try a stronger model or paid tier on long tables, and make a second call when a table is cut off.
+See [TODO.md](../TODO.md). The most useful ones: finish the full test-split run (only 49 of 150 pages were run), measure invented values, try a stronger model or paid tier on long tables, and make a second call when a table is cut off.
 
 ## Earlier Colab experiments (not re-run in this repo)
 
