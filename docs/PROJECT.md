@@ -169,6 +169,28 @@ All 16 answers were valid JSON. CHART and NUTRITION are not scored; their schema
 
 Reading it: a high "Filled" with low accuracy means the model returned values that are wrong or misplaced. A large gap between recall and strict accuracy (SHIPPING_INVOICE) means values were found but put in the wrong field or row.
 
+### Credit card page: higher token limit (2026-12-08)
+
+Validation page 85, the CREDIT_CARD_STATEMENT page in the table above, was run again. A higher token limit did not fix it, so the default stays at 900.
+
+| Run | finish_reason | JSON valid | Coverage | Strict | All values |
+|---|---|---|---|---|---|
+| Earlier check (900 limit) | not saved | yes | 1.00 | 0.00 | 0.00 |
+| 3000 limit | `length` (used all 3000) | yes | 1.00 | 0.00 | 0.00 |
+| 6000 limit + full-size image | `length` (used all 6000) | yes | 1.00 | 0.16 | 0.16 |
+
+One extra call at the 3000 limit finished without being cut off but invented content: the period came back as August to September 2018, where the answer key says August to October 2016, and the transaction dates and amounts compared did not match. "JSON valid" means the answer fits the schema, not that it is complete or correct.
+
+**Likely cause, not proven:** the page is very tall (1772 x 5082) and is shrunk to 1600 px on its longest side, about 558 px wide, so the text is tiny. The full-size image helped a little (0.00 to 0.16), but the token limit changed in the same run, it is a single run, and the reported input token count did not change, so the service may resize the image itself.
+
+Not checked:
+
+- The 4 credit card test pages.
+- Other long-table classes at a 3000 limit.
+- A higher limit uses up the Groq free tier faster; one run was rate limited.
+
+Commands are in [the check report](../reports/CREDIT_CARD_TOKEN_LIMIT_CHECK.md).
+
 ## 8. Decisions and mistakes we corrected
 
 | Problem | What we did |

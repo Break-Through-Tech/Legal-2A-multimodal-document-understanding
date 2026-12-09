@@ -130,7 +130,7 @@ Older check, **one validation page per class** (16 classes), so treat every numb
 
 - **Strong (strict accuracy 0.88 or higher, rounded):** PATENT, FORM_1040, ACCOUNT_STATEMENT, EQUIPMENT_INSPECTION, COMMERCIAL_LEASE_AGREEMENT. PATIENT_INTAKE scores 0.89 too, but its schema covers only 0.26 of that page's values.
 - **In between (0.42 to 0.55):** PROXY_VOTING, PAY_IN_SHEET, REAL_ESTATE.
-- **Weak (0.31 or lower):** CREDIT_CARD_STATEMENT, GLOSSARY, SHIFT_SCHEDULE, SHIPPING_INVOICE, BANK_CHECK, DELIVERY_NOTE, PETITION_FORM. These are mostly long tables or digit-heavy pages. Their schemas cover 0.76 to 1.00 of the answer key, so the schema is not the main limit; the likely causes are the free-tier model and its token limits.
+- **Weak (0.31 or lower):** CREDIT_CARD_STATEMENT, GLOSSARY, SHIFT_SCHEDULE, SHIPPING_INVOICE, BANK_CHECK, DELIVERY_NOTE, PETITION_FORM. These are mostly long tables or digit-heavy pages. Their schemas cover 0.76 to 1.00 of the answer key, so the schema is not the main limit; the likely causes are the free-tier model and its limits. For the credit card page, a higher token limit did not fix it.
 
 Per-class numbers are in [docs/PROJECT.md](docs/PROJECT.md).
 
@@ -139,6 +139,7 @@ Per-class numbers are in [docs/PROJECT.md](docs/PROJECT.md).
 - **Wrong values can pass as AUTO.** Strict accuracy is 0.51, and nothing checks for invented or misread values.
 - **Free-tier limits.** Requests are rate limited and capped in size. Batch runs wait and retry; the app waits at most about 60 seconds.
 - **Long tables get cut.** The page is flagged for review, but the missing rows are not recovered.
+- **Very tall pages** (credit card statements) extract poorly; raising the token limit does not fix it. The likely cause, not proven, is that the page is shrunk until the text is tiny.
 - **Free-form classes.** CHART and NUTRITION pages share no fields, so their extraction is unreliable and they always go to a person.
 - **Thin evidence for extraction.** The full test-split run was not completed: 49 of 150 pages were run, and the other numbers use one validation page per class.
 - **Out-of-scope detection** was measured here only on rare types that were also in training. The test on unseen types comes from an earlier experiment that this repo cannot re-run.

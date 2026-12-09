@@ -8,6 +8,7 @@
 
 ## Extraction quality
 - Use a paid tier or a stronger model for long tables.
+- Credit card statements: try splitting tall pages into overlapping pieces and merging rows; try a stronger model; test on the 4 credit card test pages.
 - Make a second call for a cut-off table and join the rows.
 - Tune the prompt (empty values, number formats, examples) and try structured outputs.
 - Check whether shrinking large images hurts dense pages.
