@@ -26,15 +26,21 @@ def screen(monkeypatch, page, fake_llm, clock):  # fake clock: a broken wait lim
         result = dict(type=document_type, confidence=0.99, angle=90, needs_review=document_type == "Unknown")
         monkeypatch.setattr(pipeline, "predict", lambda image: result)
         monkeypatch.setattr(llm, "make_client", lambda **options: fake_llm(reply))
-        app = AppTest.from_file(APP, default_timeout=30).run()
-        assert not app.exception
-        return app
+        return run_page("Review a page")
 
     return show
 
 
+def run_page(name):
+    app = AppTest.from_file(APP, default_timeout=30)
+    app.session_state["page"] = name
+    app.run()
+    assert not app.exception
+    return app
+
+
 def text(app):
-    return " ".join(element.value for element in app.markdown)
+    return " ".join(element.value for element in [*app.markdown, *app.caption])
 
 
 def test_auto_shows_one_status_box(screen):
@@ -69,8 +75,8 @@ def test_missing_classifier_says_what_to_run(monkeypatch, page):
     upload = io.BytesIO()
     page.save(upload, format="PNG")
     monkeypatch.setattr(streamlit, "file_uploader", lambda *args, **kwargs: upload)
-    app = AppTest.from_file(APP, default_timeout=30).run()
-    assert not app.exception and "python -m legal2a classify" in app.error[0].value
+    app = run_page("Review a page")
+    assert "python -m legal2a classify" in app.error[0].value
 
 
 def test_app_command_binds_to_localhost_and_turns_off_the_file_watcher(monkeypatch):
@@ -81,3 +87,8 @@ def test_app_command_binds_to_localhost_and_turns_off_the_file_watcher(monkeypat
     assert cli(["app", "--server.port", "9000"]) == 0
     options = ["--server.address=127.0.0.1", "--server.fileWatcherType=none", "--server.port", "9000"]
     assert started[0][3:] == ["run", APP, *options]
+
+
+def test_home_and_about_render_without_a_classifier():
+    assert run_page("Home").button[0].label == "Review a page"
+    assert run_page("About").warning
