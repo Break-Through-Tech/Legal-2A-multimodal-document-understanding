@@ -8,7 +8,7 @@ import limits
 import pytest
 import streamlit
 from streamlit.testing.v1 import AppTest
-from ui import field_tables, flatten
+from ui import field_tables, fields_html, flatten, pretty, steps_html
 
 from legal2a import config, embed, pipeline
 from legal2a import extract as llm
@@ -173,6 +173,26 @@ def test_flatten_and_field_tables_handle_nesting():
     assert ("address.city", "X") in flatten(data) and ("items[1].sku", "2") in flatten(data)
     singles, tables = field_tables(data)
     assert singles.Value.tolist() == ["A", "X", "a, b"] and list(tables) == ["items"] and len(tables["items"]) == 2
+
+
+def test_pretty_names_are_readable_and_the_keys_stay_in_the_tooltip():
+    assert (
+        pretty("latestPatent.date") == "Latest patent · Date" and pretty("items[0].unit_price") == "Items · Unit price"
+    )
+    singles, tables = field_tables({"latestPatent": {"date": "9/1968"}})
+    table = fields_html(singles, tables)
+    assert "Latest patent · Date" in table and 'title="latestPatent.date"' in table
+
+
+def test_model_output_cannot_inject_html():
+    singles, tables = field_tables({"note": "<script>alert(1)</script>", "rows": [{"a": "<b>x</b>"}]})
+    table = fields_html(singles, tables)
+    assert "<script>" not in table and "<b>x</b>" not in table and "&lt;script&gt;" in table
+
+
+def test_stepper_marks_done_active_and_skipped_steps():
+    steps = steps_html(3, (2,))
+    assert steps.count("step done") == 2 and steps.count("step active") == 1 and steps.count("step skipped") == 1
 
 
 def test_app_command_binds_to_localhost_and_turns_off_the_file_watcher(monkeypatch):

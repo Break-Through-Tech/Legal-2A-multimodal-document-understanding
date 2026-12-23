@@ -7,7 +7,18 @@ import limits
 import pandas as pd
 import streamlit as st
 from PIL import Image
-from ui import SAMPLES, confidence_bar, field_tables, flatten, sample_label, samples
+from ui import (
+    confidence_bar,
+    dropzone_html,
+    field_tables,
+    fields_html,
+    flatten,
+    preview_html,
+    sample_label,
+    samples,
+    steps_html,
+    thumbnails_css,
+)
 
 from legal2a import config
 from legal2a.data import load_schema
@@ -24,23 +35,26 @@ def load_models() -> None:
     embed._load()
 
 
-def review_page(image: Image.Image, status) -> dict:
-    """Classify, extract and apply the review rules, reporting each step in `status`."""
-    status.write("Classifying the page...")
+def review_page(image: Image.Image, progress) -> dict:
+    """Classify, extract and apply the review rules. `progress(step, skipped)` is called as each step starts."""
+    progress(0)
     load_models()
+    progress(1)
     prediction = predict(image)
     freeform = freeform_classes()
     document_type = prediction["type"]
     extraction = failure = None
-    if document_type != "Unknown":
-        status.write("Extracting fields...")
+    if document_type == "Unknown":
+        progress(3, (2,))
+    else:
+        progress(2)
         failure = limits.try_reserve()
         if not failure:
             try:
                 extraction = extract(image, load_schema(document_type), max_wait=config.APP_MAX_WAIT)
             except Exception as error:
                 failure = short_error(error)
-    status.write("Applying the review rules...")
+        progress(3)
     reasons = review_reasons(prediction, extraction) + ([failure] if failure else [])
     return dict(prediction=prediction, extraction=extraction, reasons=reasons, freeform=document_type in freeform)
 
@@ -51,7 +65,7 @@ def show_result(image: Image.Image, result: dict) -> None:
     unknown = document_type == "Unknown"
     # for Unknown all 4 rotations score about the same, so the angle means nothing
     angle = "n/a" if unknown else f"{prediction['angle']}°"
-    left, right = st.columns(2, gap="large")
+    left, right = st.columns([5, 6], gap="large")  # side by side on wide screens, stacked on phones
     with left:
         st.image(image if unknown else image.rotate(prediction["angle"], expand=True), width="stretch")
         if not unknown and prediction["angle"]:
@@ -75,23 +89,16 @@ def show_result(image: Image.Image, result: dict) -> None:
                 st.write(f":material/check_circle: JSON valid · filled {extraction['filled']:.0%}")
             else:
                 st.write(f":material/cancel: JSON invalid {extraction['errors'][:1]}")
-
-    if extraction:
-        st.subheader("Extracted fields")
-        singles, tables = field_tables(extraction["data"])
-        if not singles.empty:
-            st.dataframe(singles, hide_index=True, width="stretch")
-        for name, table in tables.items():
-            st.caption(name)
-            st.dataframe(table, hide_index=True, width="stretch")
-        with st.expander("Raw JSON"):
-            st.json(extraction["data"], expanded=2)
-        csv = pd.DataFrame(flatten(extraction["data"]), columns=["field", "value"]).to_csv(index=False)
-        json_column, csv_column, _ = st.columns([1, 1, 3])
-        json_column.download_button(
-            "Download JSON", json.dumps(extraction["data"], indent=2), f"{document_type}.json", "application/json"
-        )
-        csv_column.download_button("Download CSV", csv, f"{document_type}.csv", "text/csv")
+            st.subheader("Extracted fields")
+            st.html(fields_html(*field_tables(extraction["data"])))
+            with st.expander("Raw JSON"):
+                st.json(extraction["data"], expanded=2)
+            csv = pd.DataFrame(flatten(extraction["data"]), columns=["field", "value"]).to_csv(index=False)
+            json_column, csv_column = st.columns(2)
+            json_column.download_button(
+                "Download JSON", json.dumps(extraction["data"], indent=2), f"{document_type}.json", "application/json"
+            )
+            csv_column.download_button("Download CSV", csv, f"{document_type}.csv", "text/csv")
 
 
 st.title("Review a page")
@@ -101,10 +108,28 @@ st.warning(
     "Do not upload confidential or personal documents.",
     icon=":material/shield:",
 )
-upload = st.file_uploader("Scanned page", type=["png", "jpg", "jpeg", "tif", "tiff"], label_visibility="collapsed")
+loaded = bool(st.session_state.get("page_upload") or st.session_state.get("sample"))
+with st.container(key="uploader"):
+    st.html(dropzone_html(loaded))
+    upload = st.file_uploader(
+        "Scanned page", type=["png", "jpg", "jpeg", "tif", "tiff"], key="page_upload", label_visibility="collapsed"
+    )
 pages = {path.name: path for path in samples()}
 if pages and not upload:
-    st.pills("Or try a sample page", list(pages), format_func=lambda name: sample_label(SAMPLES / name), key="sample")
+    st.html(thumbnails_css(tuple(str(path) for path in pages.values())))
+    # once a sample is loaded the thumbnails fold away, so the result gets the space
+    with st.expander("Other sample pages") if loaded else st.container():
+        if not loaded:
+            st.caption("Or try a sample page")
+        with st.container(key="thumbs", horizontal=True, gap="small"):
+            for name, path in pages.items():
+                st.button(
+                    sample_label(path),
+                    key=f"thumb_{path.stem}",
+                    type="primary" if st.session_state.get("sample") == name else "secondary",
+                    on_click=st.session_state.__setitem__,
+                    args=("sample", name),
+                )
 
 source = (("upload", upload.name, upload.size, upload) if upload else None) or (
     ("sample", st.session_state.get("sample"), 0, pages.get(st.session_state.get("sample"))) if pages else None
@@ -126,14 +151,24 @@ except Exception:
 
 key = (kind, name, size)
 results = st.session_state.setdefault("results", {})
+# Always created, in the same place, so the results below keep their position (and do not replay their animation)
+working = st.empty()
 if key not in results:  # a rerun (a download click, a tab change) must not call the model again
+    with working.container():
+        preview, stepper = st.columns(2, gap="large")
+        preview.html(preview_html(image))
+        steps = stepper.empty()
+
+    def progress(step, skipped=()):
+        steps.html(steps_html(step, skipped))
+
     try:
-        with st.status("Reviewing the page...", expanded=True) as status:
-            results[key] = review_page(image, status)
-            status.update(label="Done", state="complete", expanded=False)
+        results[key] = review_page(image, progress)
     except config.SetupError as error:
+        working.empty()
         st.error(str(error))
         st.stop()
+    working.empty()
     for old in list(results)[:-5]:
         del results[old]
     prediction = results[key]["prediction"]

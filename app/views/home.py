@@ -51,7 +51,7 @@ pages = samples()
 if pages:
     st.subheader("Try a sample page")
     for column, path in zip(st.columns(len(pages[:4])), pages[:4], strict=False):
-        with column, st.container(border=True):
+        with column, st.container(border=True, key=f"sample_{path.stem}"):
             st.image(str(path), width="stretch")
             st.caption(sample_label(path))
             if st.button("Open", key=f"open_{path.stem}", width="stretch"):

@@ -3,8 +3,8 @@
 import streamlit as st
 from ui import ASSETS, CSS
 
-st.set_page_config(page_title="Legal Document Intake", page_icon=str(ASSETS / "harvey.png"), layout="wide")
-st.logo(str(ASSETS / "lockup.png"), icon_image=str(ASSETS / "harvey.png"), size="large")
+st.set_page_config(page_title="Legal Document Intake", page_icon=str(ASSETS / "favicon.png"), layout="wide")
+st.logo(str(ASSETS / "lockup.png"), icon_image=str(ASSETS / "favicon.png"), size="large")
 st.html(CSS)
 
 navigation = st.navigation(
