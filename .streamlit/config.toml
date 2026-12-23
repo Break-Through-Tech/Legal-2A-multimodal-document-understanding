@@ -1,0 +1,23 @@
+# Run the app from the repository root so Streamlit finds this file.
+[theme]
+base = "light"
+primaryColor = "#8F6F24"
+backgroundColor = "#F7F5F0"
+secondaryBackgroundColor = "#EFECE4"
+textColor = "#111111"
+font = "sans-serif"
+headingFont = "serif"
+
+[theme.sidebar]
+backgroundColor = "#EFECE4"
+secondaryBackgroundColor = "#E4E0D4"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+maxUploadSize = 10  # MB
+fileWatcherType = "none"  # the watcher imports every transformers submodule, which fails without torchvision
+
+[browser]
+gatherUsageStats = false
